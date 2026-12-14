@@ -1,0 +1,20 @@
+cmake_minimum_required(VERSION 3.16)
+project(yandex_parser LANGUAGES CXX)
+
+find_package(LibXml2 REQUIRED)
+find_package(nlohmann_json 3.9 CONFIG REQUIRED)
+find_package(OpenSSL REQUIRED)
+find_package(cpr CONFIG QUIET)
+if(NOT cpr_FOUND)
+    include(FetchContent)
+    set(CPR_USE_SYSTEM_CURL ON)
+    set(CPR_BUILD_TESTS OFF)
+    FetchContent_Declare(cpr GIT_REPOSITORY https://github.com/libcpr/cpr.git
+                             GIT_TAG 1.12.0 GIT_SHALLOW TRUE)
+    FetchContent_MakeAvailable(cpr)
+endif()
+
+add_executable(parser parser.cpp)
+target_compile_features(parser PRIVATE cxx_std_17)
+target_compile_options(parser PRIVATE -Wall -Wextra -Wpedantic)
+target_link_libraries(parser PRIVATE cpr::cpr LibXml2::LibXml2 nlohmann_json::nlohmann_json)
