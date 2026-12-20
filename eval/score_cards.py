@@ -689,7 +689,7 @@ def request_stage(db, client, stage, data, record_id=None, pair=None):
     raise ValueError(f"{name}, две неуспешные попытки: {error}")
 
 
-def score_pair(db, client, pair, record_id, sid, plan_attempt):
+def score_pair(db, client, pair, record_id, sid, plan_attempt, annotation_writer=None):
     """В журнале хранится каждая подзадача, в qwen_scores — собранная пара по §7."""
     parts = split_card(pair["card"]["raw_text"])
     task = {"operation": pair["operation"], "object": pair["object"], "fragments": parts}
@@ -729,7 +729,14 @@ def score_pair(db, client, pair, record_id, sid, plan_attempt):
     with db:
         result, number, _ = save_attempt(db, client, "score", key, pair, record_id, pair,
                                          number, encode(raw), "valid", None, answer)
-        save_legacy_annotation(db, sid, pair["card"], reviewer, result)
+        if annotation_writer is None:
+            save_legacy_annotation(
+                db, sid, pair["card"], reviewer, result
+            )
+        else:
+            annotation_writer(
+                db, client, pair, result, number, encode(raw)
+            )
     return result, number
 
 
