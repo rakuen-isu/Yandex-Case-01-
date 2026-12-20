@@ -47,20 +47,134 @@
 
 ## Быстрый старт
 
-1. **Клонирование репозитория:**
-   ```bash
-   git clone https://github.com/rakuen-isu/Yandex-Case-01-.git
-   cd Yandex-Case-01-
-   ```
-2. **Сбор выдачи (`parser/`):** сборка и параметры запуска описаны в [parser/README-parser.md](https://www.google.com/search?q=parser%2FREADME-parser.md).
-3. **Хранение и выгрузка (`storage/`):**
-   ```bash
-   sqlite3 data/test_v32.sqlite < storage/schema.sql
-   python3 storage/export.py data/test_v32.sqlite
-   ```
-4. **Оценка карточек (`eval/`):** параметры запуска `eval/score_cards.py` описаны в [eval/README.md](https://www.google.com/search?q=eval%2FREADME.md).
+Для работы с хранилищем необходимы Python 3.9+
+и SQLite. Дополнительные пакеты Python не требуются.
+
+Все команды выполняются из корня репозитория.
+
+### 1. Создание базы данных
+
+```bash
+sqlite3 data/project.sqlite < storage/schema.sql
+```
+
+### 2. Импорт сценариев
+
+```bash
+python3 storage/import_scenarios.py \
+  --db data/project.sqlite \
+  --ods docs/Scenarios.ods \
+  --metadata data/scenario_metadata.json
+```
+
+### 3. Сбор и импорт выдачи
+
+Инструкция по сборке и запуску парсера:
+[parser/README-parser.md](parser/README-parser.md).
+
+Пример импорта готового архива:
+
+```bash
+python3 storage/import_snapshot.py \
+  --db data/project.sqlite \
+  --folder snapshots/yandex/2026-12-20
+
+python3 storage/import_snapshot.py \
+  --db data/project.sqlite \
+  --folder snapshots/2gis/2026-12-20
+```
+
+Путь к архиву и дата выбираются в соответствии
+с фактическим расположением данных.
+
+Импортер проверяет контрольные суммы HTML,
+сохраняет карточки, рекламу и журнал попыток.
+Повторный импорт идентичных данных не создаёт дубликатов.
+
+### 4. Экспорт пар для разметки
+
+```bash
+python3 storage/export.py \
+  --db data/project.sqlite \
+  --serp-out data/result.json \
+  --pairs-out data/pairs.jsonl
+```
+
+В выборку входят только органические карточки.
+Не менее 25% пар в каждой страте выделяются
+для независимой двойной разметки.
+Назначенные ранее группы сохраняются.
+
+### 5. Импорт ручных и эталонных оценок
+
+```bash
+python3 storage/import_annotations.py \
+  --db data/project.sqlite \
+  --input data/annotations.jsonl
+```
+
+Входной JSONL должен содержать оценки
+с существующими `pair_id`.
+
+### 6. Автоматическая оценка через Qwen
+
+Проверка загрузки пар без запуска модели:
+
+```bash
+python3 eval/run_scoring.py \
+  --db data/project.sqlite \
+  --dry-run
+```
+
+Запуск оценки:
+
+```bash
+python3 eval/run_scoring.py \
+  --db data/project.sqlite \
+  --model qwen3:8b
+```
+
+Для реальной оценки необходима запущенная Ollama.
+Подробности: [eval/README.md](eval/README.md).
+
+### 7. Тестирование
+
+```bash
+python3 -m unittest discover -s storage -p "test_*.py" -v
+python3 -m unittest discover -s eval -p "test_*.py" -v
+```
+
+Интеграционные тесты Qwen используют копию
+`/tmp/spb-integration.sqlite` и пропускаются,
+если эта база отсутствует.
+
+## Результаты интеграционной проверки
+
+На архиве SPb_first_slice_final от 20.12.2026:
+
+| Показатель | Значение |
+|---|---:|
+| Поисковые сценарии | 24 |
+| Платформы | 2 |
+| Снимки | 48 |
+| Успешные снимки | 47 |
+| Ошибки разбора | 1 |
+| Органические карточки по данным парсера | 235 |
+| Рекламные карточки по данным парсера | 80 |
+| Пары двойной разметки | 61 |
+| Доля двойной разметки | 25,96% |
+| Пройденные тесты хранилища | 33/33 |
+| Пройденные тесты адаптера Qwen | 13/13 |
+
+Повторный импорт и экспорт не создают дубликатов.
+Проверки целостности SQLite пройдены.
+
+Интеграция Qwen проверена с имитацией ответов модели.
+Полноценная оценка реальной выдачи ещё не проводилась.
 
 ## Документация и методика
 
-- Правила разметки, шкала `2 / 1 / 0 / unknown`, ограничения, контракт JSON и метрики описаны в [docs/Критерии\_качества\_поиска\_исполнителей.pdf](https://www.google.com/search?q=docs%2F%D0%9A%D1%80%D0%B8%D1%82%D0%B5%D1%80%D0%B8%D0%B8_%D0%BA%D0%B0%D1%87%D0%B5%D1%81%D1%82%D0%B2%D0%B0_%D0%BF%D0%BE%D0%B8%D1%81%D0%BA%D0%B0_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D0%BD%D0%B8%D1%82%D0%B5%D0%BB%D0%B5%D0%B9.pdf).
-- Список сценариев зафиксирован в [docs/Scenarios.ods](https://www.google.com/search?q=doc
+- [Список сценариев](docs/Scenarios.ods).
+- [Критерии качества поиска исполнителей](docs/Критерии_качества_поиска_исполнителей.pdf).
+- [Документация парсера](parser/README-parser.md).
+- [Документация Qwen](eval/README.md).
