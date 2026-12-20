@@ -5,6 +5,7 @@ import unittest
 
 from pathlib import Path
 from unittest.mock import patch
+from contextlib import closing
 
 from score_cards import score_pair
 from storage_adapter import load_jobs, save_annotation
@@ -52,7 +53,7 @@ class TestStorageAdapter(unittest.TestCase):
         self.db = sqlite3.connect(":memory:")
         self.addCleanup(self.db.close)
 
-        with sqlite3.connect(path) as source:
+        with closing(sqlite3.connect(path)) as source:
             source.backup(self.db)
 
         self.db.execute("PRAGMA foreign_keys = ON")
