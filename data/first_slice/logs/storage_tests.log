@@ -1,0 +1,82 @@
+test_ads_excluded (test_export.TestExport.test_ads_excluded) ... ok
+test_different_seed (test_export.TestExport.test_different_seed) ... ok
+test_empty_database (test_export.TestExport.test_empty_database) ... ok
+test_incremental (test_export.TestExport.test_incremental) ... ok
+test_json_matches_database (test_export.TestExport.test_json_matches_database) ... ok
+test_repeat_export (test_export.TestExport.test_repeat_export) ... ok
+test_rounding (test_export.TestExport.test_rounding) ... ok
+test_serp_ads (test_export.TestExport.test_serp_ads) ... ok
+test_stratification (test_export.TestExport.test_stratification) ... ok
+test_conflict (test_import_annotations.TestImportAnnotations.test_conflict) ... ok
+test_duplicate (test_import_annotations.TestImportAnnotations.test_duplicate) ... ok
+test_foreign_keys (test_import_annotations.TestImportAnnotations.test_foreign_keys) ... ok
+test_gold (test_import_annotations.TestImportAnnotations.test_gold) ... ok
+test_import_human (test_import_annotations.TestImportAnnotations.test_import_human) ... ok
+test_invalid_full_match (test_import_annotations.TestImportAnnotations.test_invalid_full_match) ... ok
+test_invalid_quote (test_import_annotations.TestImportAnnotations.test_invalid_quote) ... ok
+test_invalid_score (test_import_annotations.TestImportAnnotations.test_invalid_score) ... ok
+test_missing_constraint (test_import_annotations.TestImportAnnotations.test_missing_constraint) ... ok
+test_rollback (test_import_annotations.TestImportAnnotations.test_rollback) ... ok
+test_two_annotators (test_import_annotations.TestImportAnnotations.test_two_annotators) ... ok
+test_unknown_constraint (test_import_annotations.TestImportAnnotations.test_unknown_constraint) ... ok
+test_unknown_pair (test_import_annotations.TestImportAnnotations.test_unknown_pair) ... ok
+test_wrong_expected_value (test_import_annotations.TestImportAnnotations.test_wrong_expected_value) ... ok
+test_conflict (test_import_snapshot.TestImportSnapshot.test_conflict) ... ok
+test_duplicate (test_import_snapshot.TestImportSnapshot.test_duplicate) ... ok
+test_hash (test_import_snapshot.TestImportSnapshot.test_hash) ... ok
+test_import_ok (test_import_snapshot.TestImportSnapshot.test_import_ok) ... ok
+test_invalid_rank (test_import_snapshot.TestImportSnapshot.test_invalid_rank) ... ok
+test_pending (test_import_snapshot.TestImportSnapshot.test_pending) ... ok
+test_retry (test_import_snapshot.TestImportSnapshot.test_retry) ... ok
+test_rollback (test_import_snapshot.TestImportSnapshot.test_rollback) ... ok
+test_stale (test_import_snapshot.TestImportSnapshot.test_stale) ... ok
+test_unknown_scenario (test_import_snapshot.TestImportSnapshot.test_unknown_scenario) ... ok
+
+----------------------------------------------------------------------
+Ran 33 tests in 0.631s
+
+OK
+Всего пар: 5
+Новых пар: 5
+Двойная разметка: 2
+Доля двойной разметки: 40.00%
+Всего пар: 5
+Новых пар: 5
+Двойная разметка: 2
+Доля двойной разметки: 40.00%
+Всего пар: 5
+Новых пар: 0
+Двойная разметка: 2
+Доля двойной разметки: 40.00%
+Всего пар: 0
+Новых пар: 0
+Двойная разметка: 0
+Доля двойной разметки: 0.00%
+Всего пар: 5
+Новых пар: 5
+Двойная разметка: 2
+Доля двойной разметки: 40.00%
+Всего пар: 9
+Новых пар: 4
+Двойная разметка: 3
+Доля двойной разметки: 33.33%
+Всего пар: 5
+Новых пар: 5
+Двойная разметка: 2
+Доля двойной разметки: 40.00%
+Всего пар: 5
+Новых пар: 5
+Двойная разметка: 2
+Доля двойной разметки: 40.00%
+Всего пар: 5
+Новых пар: 0
+Двойная разметка: 2
+Доля двойной разметки: 40.00%
+Всего пар: 9
+Новых пар: 9
+Двойная разметка: 3
+Доля двойной разметки: 33.33%
+Всего пар: 10
+Новых пар: 10
+Двойная разметка: 4
+Доля двойной разметки: 40.00%
