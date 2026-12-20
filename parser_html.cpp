@@ -90,10 +90,21 @@ std::u32string query_key(const string& query) {
 }
 
 void check_query(xmlNode* root, const string& platform, json& result) {
-    if (platform == "profi" || result.at("mode") == "replay") return;
-    const bool gis = platform == "2gis";
+    if (result.at("mode") == "replay") return;
     const auto links = find_nodes(root, "//link[@rel='canonical' and @href]");
     const string url = links.size() == 1 ? attribute(links.front(), "href") : "";
+    if (platform == "profi") {
+        if (result.at("mode") == "single" || url.empty()) return;
+        const auto without_slash = [](std::string_view address) {
+            if (!address.empty() && address.back() == '/') address.remove_suffix(1);
+            return address;
+        };
+        const auto& expected = result.at("source_url").get_ref<const string&>();
+        if (without_slash(url) != without_slash(expected))
+            throw std::runtime_error("Другая рубрика Профи.ру в canonical: " + url);
+        return;
+    }
+    const bool gis = platform == "2gis";
     const string prefix = gis ? "https://2gis.ru/spb/search/" :
                                 "https://uslugi.yandex.ru/2-saint-petersburg/";
     if (!url.empty() && url.rfind(prefix, 0) != 0)
@@ -150,7 +161,17 @@ json profi_profiles(xmlNode* root, size_t count) {
     for (const auto& block : blocks) {
         if (block.value("id", "") != "PREP_DESCRIPTIONS_THEMSELVES") continue;
         const auto& profiles = block.at("descriptions");
-        if (profiles.is_array() && profiles.size() == count) return profiles;
+        if (!profiles.is_array()) continue;
+        if (profiles.size() == count) return profiles;
+        // Рубрика может не выводить карточку, если HTML описания пуст.
+        json rendered = json::array();
+        for (const auto& entry : profiles) {
+            const auto& profile = entry.at("profile");
+            const auto ugc = profile.find("ugc2");
+            if (ugc != profile.end() && ugc->is_object() && ugc->value("html", json{}) == "") continue;
+            rendered.push_back(entry);
+        }
+        if (rendered.size() == count) return rendered;
     }
     throw std::runtime_error("Не совпадает количество карточек Профи.ру");
 }
@@ -206,7 +227,7 @@ void parse_cards(xmlNode* root, json& result, const string& platform) {
         "normalize-space()='Исполнители не найдены')]").empty())
         throw std::runtime_error("Не удалось распознать выдачу");
 
-    json top = json::array(), ads = json::array();
+    json top = json::array(), ads = json::array(), unnamed = json::array();
     int rank = 0;
     for (auto* card : cards) {
         ++rank;
@@ -223,18 +244,25 @@ void parse_cards(xmlNode* root, json& result, const string& platform) {
             if (!text.empty()) text += ' ';
             text += line;
         }
-        if (!ad && top.size() == 5) continue;
         string name, href;
         if (platform == "profi") {
             const auto names = find_nodes(card, ".//*[contains(@class,'PrepDescriptionThemselfCard_profileName__')]");
             const auto& profile = profiles.at(rank - 1).at("profile");
+            if (names.size() != 1 || (name = compact(content(names.front()))) !=
+                compact(profile.at("abbreviatedName").get<string>()))
+                throw std::runtime_error("Не совпадает имя профиля в карточке " + std::to_string(rank));
+            if (name.empty() && !ad) {
+                unnamed.push_back(rank);
+                continue;
+            }
+            if (!ad && top.size() == 5) continue;
             const string id = profile.at("id");
-            if (names.size() != 1 || (name = compact(content(names.front()))).empty() ||
-                compact(profile.at("abbreviatedName").get<string>()) != name || id.empty() ||
+            if (name.empty() || id.empty() ||
                 id.find_first_not_of("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_-") != string::npos)
                 throw std::runtime_error("Не удалось сопоставить профиль " + std::to_string(rank));
             href = "https://profi.ru/profile/" + id + "/";
         } else {
+            if (!ad && top.size() == 5) continue;
             auto profile = linked_profile(card, platform == "2gis", rank);
             name = std::move(profile.first);
             href = std::move(profile.second);
@@ -246,6 +274,9 @@ void parse_cards(xmlNode* root, json& result, const string& platform) {
         item["profile_url"] = std::move(href);
         item["raw_text"] = std::move(text);
     }
+    if (!unnamed.empty() && top.empty() && ads.empty())
+        throw std::runtime_error("В рубрике Профи.ру нет карточек с именем");
+    if (!unnamed.empty()) result["unnamed_card_ranks"] = std::move(unnamed);
     result["top5"] = std::move(top);
     result["ads"] = std::move(ads);
     result["status"] = cards.empty() ? "empty" : "ok";

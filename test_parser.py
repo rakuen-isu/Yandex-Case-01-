@@ -200,20 +200,75 @@ def test_ods(folder, ods):
     print("PASS ODS conversion, 24 URLs, repeat 8 and expansion 100/200")
 
 
+def test_profi(binary, folder):
+    conf = folder / "profi.json"
+    scenarios = read(ROOT / "scenarios-profi.json")
+    original = list(read(ROOT / "scenarios.json"))
+    assert list(scenarios) == [query for query in original if query in scenarios]
+    assert len(scenarios) == len(set(scenarios.values())) and len(scenarios) > 1
+    assert all(url.startswith("https://profi.ru/geo-spb/remont/") and "?" not in url and "#" not in url
+               for url in scenarios.values())
+
+    queries = ["Ремонт стиральной машины", "Установка смесителя"]
+    write(conf, {query: scenarios[query] for query in queries})
+    descriptions = [
+        {"profile": {"id": profile_id, "abbreviatedName": name, "ugc2": {"html": description}}}
+        for profile_id, name, description in (
+            ("test-profile", "Имя М.", "Описание"),
+            ("hidden-profile", "Скрытый С.", ""),
+            ("unnamed-profile", "", "Описание без имени"),
+            ("another-profile", "Мастер К.", "Описание"),
+        )
+    ]
+    blocks = [{"id": "PREP_DESCRIPTIONS_THEMSELVES", "descriptions": descriptions}]
+    data = {"props": {"pageProps": {"legoData": {"legoLandingData": {"blocks": blocks}}}}}
+    cards = "".join(
+        '<div class="PrepDescriptionThemselfCard_card__test">'
+        f'<span class="PrepDescriptionThemselfCard_profileName__test">{name}</span></div>'
+        for name in ("Имя М.", "", "Мастер К.")
+    )
+    markup = (
+        f'<link rel="canonical" href="{scenarios[queries[0]]}">'
+        f"{cards}"
+        f'<script id="__NEXT_DATA__">{json.dumps(data, ensure_ascii=False)}</script>'
+    )
+    for query in queries:
+        (folder / (query + ".html")).write_text(markup, encoding="utf-8")
+    run([binary, "--profi", "--import", conf, folder], folder, 1)
+    snap = snapshot(folder, "profi")
+    records = read(snap / "result.json")
+    ranks(records[queries[0]], "ok", [1, 3], [])
+    assert [item["profile_url"] for item in records[queries[0]]["top5"]] == [
+        "https://profi.ru/profile/test-profile/", "https://profi.ru/profile/another-profile/"
+    ]
+    ranks(records[queries[1]], "parse_error", [], [])
+    entries = [json.loads(line) for line in (snap / "downloads.jsonl").read_text().splitlines()]
+    assert all(entry["source_kind"] == "showcase" for entry in entries)
+    assert next(entry for entry in entries if entry["query"] == queries[0])["unnamed_card_ranks"] == [2]
+    assert any("canonical" in entry.get("error", "") for entry in entries)
+    run(CHECK + [snap, "--scenarios", conf], folder)
+    run(CHECK + [snap, "--export-eval", "invalid-profi.json"], folder, 1)
+    print("PASS Profi categories, canonical, profile mapping, showcase export guard")
+
+
 def test_import(binary, folder, gis):
     query = "Услуги сантехника"
+    other = "Замена смесителя"
+    scenarios = read(ROOT / "scenarios-2gis.json")
     conf = folder / "import.json"
-    write(conf, {query: read(ROOT / "scenarios-2gis.json")[query]})
+    write(conf, {query: scenarios[query]})
     source = folder / (query + ".html")
+    top, ads = [6, 7, 8, 10, 11], [1, 2, 3, 4, 5, 9]
     if gis:
         source.write_bytes(gis.read_bytes())
-        top, ads = [6, 7, 8, 10, 11], [1, 2, 3, 4, 5, 9]
     else:
-        source.write_text('<input enterkeyhint="search" value="Услуги сантехника">' +
-                          ''.join(f'<div><div><a href="/spb/firm/{i}"><span><span>{i}</span></span></a>'
-                                  '</div>' + ('<span>Реклама</span>' if i == 1 else '') +
-                                  '</div>' for i in (1, 2)) + '<footer>Реклама</footer>')
-        top, ads = [2], [1]
+        source.write_text(
+            '<input enterkeyhint="search" value="Услуги сантехника">' +
+            ''.join(f'<div><div><a href="/spb/firm/{i}"><span><span>{i}</span></span></a>'
+                    '</div>' + ('<span>Реклама</span>' if i in ads else '') +
+                    '</div>' for i in range(1, 13)) +
+            '<footer><a href="/spb/firm/99">Реклама</a></footer>', encoding="utf-8")
+    run([binary, "--2gis"], folder, 1)
     run([binary, "--2gis", "--batch", conf], folder, 1)
     run([binary, "--batch", conf], folder, 1)
     command = [binary, "--2gis", "--import", conf, folder, "--captured-on"]
@@ -226,13 +281,17 @@ def test_import(binary, folder, gis):
     ranks(read(snap / "result.json")[query], "ok", top, ads)
     run(CHECK + [snap, "--scenarios", conf, "--export-eval", "enriched.json"], folder)
     assert read(folder / "enriched.json")[query]["platform"] == "2ГИС"
+    saved = {path: path.read_bytes() for path in (snap / "result.json", snap / "downloads.jsonl")}
+    write(conf, {name: scenarios[name] for name in (query, other)})
+    run(command + [day], folder, 1)
+    assert all(path.read_bytes() == data for path, data in saved.items())
+    assert len(list((snap / "raw").glob("*.html"))) == 1
     # При наличии текста в форме нельзя присвоить HTML чужому сценарию.
-    other = "Замена смесителя"
-    write(conf, {other: read(ROOT / "scenarios-2gis.json")[other]})
     (folder / (other + ".html")).write_bytes(source.read_bytes())
     run(command + [day], folder, 1)
     ranks(read(snap / "result.json")[other], "parse_error", [], [])
-    print("PASS 2GIS search, ads, offline import, source matching, platform metadata")
+    run(CHECK + [snap, "--scenarios", conf], folder)
+    print("PASS 2GIS ads and ranks, offline batch resume, source matching, raw integrity")
 
 
 def test_replay(binary, folder, source, count, config):
@@ -274,6 +333,7 @@ def main():
         test_html(binary, folder)
         test_ods(folder, args.ods.resolve() if args.ods else None)
         test_import(binary, folder, args.gis)
+        test_profi(binary, folder)
         if args.profi:
             run([binary, "--profi", args.profi.resolve()], folder)
             record, = read(snapshot(folder, "profi", "single") / "result.json").values()

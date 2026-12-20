@@ -107,10 +107,16 @@ def check_attempt(folder, entry):
         check(entry["mode"] in ("online", "import", "replay"), f"{query}: неверный режим")
     if "source_kind" in entry:
         check(entry["source_kind"] in ("search", "showcase"), f"{query}: неверный тип источника")
+    if "unnamed_card_ranks" in entry:
+        ranks = entry["unnamed_card_ranks"]
+        check(entry.get("platform_id") == "profi" and entry.get("source_kind") == "showcase" and
+              status == "ok" and isinstance(ranks, list) and ranks and
+              all(type(rank) is int and rank > 0 for rank in ranks) and ranks == sorted(set(ranks)),
+              f"{query}: неверные позиции карточек без имени")
     check_raw(folder, entry)
 
 
-def check_cards(query, record):
+def check_cards(query, record, unnamed):
     top, ads = record["top5"], record["ads"]
     check(isinstance(top, list) and isinstance(ads, list) and len(top) <= 5,
           f"{query}: нужны массивы top5 (до 5 мест) и ads")
@@ -128,6 +134,8 @@ def check_cards(query, record):
             check_url(card["profile_url"], f"{query}, позиция {rank}")
             ranks.add(rank)
             last = rank
+    check(ranks.isdisjoint(unnamed), f"{query}: позиция карточки без имени занята")
+    ranks.update(unnamed)
     # После пятой органической карточки в результате остаётся только реклама.
     limit = top[-1]["source_rank"] if len(top) == 5 else max(ranks, default=0)
     check(sum(rank <= limit for rank in ranks) == limit, f"{query}: пропуск позиций до {limit}")
@@ -169,7 +177,7 @@ def main(folder, scenarios=None, export_eval=None):
               f"{query}: поля выдачи не совпадают с 7.1")
         for key in ("status", "parsed_at", "source_url", "city"):
             check(attempts[query][key] == result[key], f"{query}: расходится {key}")
-        check_cards(query, result)
+        check_cards(query, result, attempts[query].get("unnamed_card_ranks", []))
         counts[result["status"]] += 1
         organic += len(result["top5"])
     if scenarios is not None:

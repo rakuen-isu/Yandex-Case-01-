@@ -226,6 +226,7 @@ bool blocked(const json& result) {
 void extract(json& result, const string& html) {
     result["top5"] = json::array();
     result["ads"] = json::array();
+    result.erase("unnamed_card_ranks");
     if (success(result) || result.at("status") == "parse_error") {
         result["status"] = "parse_error";
         result.erase("error");
