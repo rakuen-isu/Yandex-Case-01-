@@ -1,0 +1,8 @@
+/build/
+/parser
+*.o
+__pycache__/
+*.tmp
+/single/
+/snapshots/
+/replays/
