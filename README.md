@@ -244,16 +244,3 @@ python3 -m unittest discover -s eval -p "test_*.py" -v
 
   * финальные отчёт, дашборд и презентация.
 
-## Документация
-
-* [Список сценариев](https://www.google.com/search?q=docs%2FScenarios.ods)
-
-* [Критерии качества поиска исполнителей](https://www.google.com/search?q=docs%2F%D0%9A%D1%80%D0%B8%D1%82%D0%B5%D1%80%D0%B8%D0%B8_%D0%BA%D0%B0%D1%87%D0%B5%D1%81%D1%82%D0%B2%D0%B0_%D0%BF%D0%BE%D0%B8%D1%81%D0%BA%D0%B0_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D0%BD%D0%B8%D1%82%D0%B5%D0%BB%D0%B5%D0%B9.pdf)
-
-* [Документация парсера](https://www.google.com/search?q=parser%2FREADME-parser.md)
-
-* [Документация слепой разметки](https://www.google.com/search?q=storage%2FREADME-blind.md)
-
-* [Документация LLM-оценки (Qwen)](https://www.google.com/search?q=eval%2FREADME.md)
-
-* [Сводка повторного среза](https://www.google.com/search?q=data%2Frepeat_slice%2FREADME.md)
