@@ -1,0 +1,25 @@
+﻿ID;Запрос;Статус;Тип источника;Карточки подборки;Метки рекламы;URL;Время получения UTC;Примечание
+S01;Услуги сантехника;ok;showcase;5;0;https://profi.ru/geo-spb/remont/santehnika/;2026-12-20T17:08:45Z;
+S02;Услуги сантехника в Санкт-Петербурге;no_confirmed_url;;;;;;Отдельная рубрика не подтверждена
+S03;Вызов сантехника;no_confirmed_url;;;;;;Отдельная рубрика не подтверждена
+S04;Ремонт стиральной машины;ok;showcase;5;0;https://profi.ru/geo-spb/remont/byttehnika/remont-bytovoi-tehniki/remont-stiralnyh-mashin/;2026-12-20T17:08:39Z;
+S05;Замена смесителя;ok;showcase;5;0;https://profi.ru/geo-spb/remont/zamena-smesitelya/;2026-12-20T17:04:39Z;
+S06;Установка смесителя;ok;showcase;5;0;https://profi.ru/geo-spb/remont/santehnika/montazh-santehnicheskogo-oborudovaniya/ustanovka-smesitelei/;2026-12-20T17:04:42Z;
+S07;Установка смесителя в Санкт-Петербурге;no_confirmed_url;;;;;;Отдельная рубрика не подтверждена
+S08;Установка смесителя в СПб;no_confirmed_url;;;;;;Отдельная рубрика не подтверждена
+S09;Замена труб водоснабжения;ok;showcase;5;0;https://profi.ru/geo-spb/remont/zamena_trub_vodosnabzhenija_i_kanalizatsii_v_kvartire/;2026-12-20T17:08:31Z;Частичное соответствие рубрики запросу
+S10;Установка ванны;ok;showcase;5;0;https://profi.ru/geo-spb/remont/vanny/;2026-12-20T17:08:48Z;
+S11;Сантехник недорого;no_confirmed_url;;;;;;Отдельная рубрика не подтверждена
+S12;Сантехник на дом;no_confirmed_url;;;;;;Отдельная рубрика не подтверждена
+S13;Срочный вызов сантехника;ok;showcase;5;0;https://profi.ru/geo-spb/remont/santehnika/avariinyi-vyezd-santehnika/;2026-12-20T17:08:42Z;Частичное соответствие рубрики запросу
+S14;Сантехник круглосуточно;no_confirmed_url;;;;;;Отдельная рубрика не подтверждена
+S15;Подключение стиральной машины;ok;showcase;5;0;https://profi.ru/geo-spb/remont/byttehnika/podklyuchenie-bytovoi-tehniki/podklyuchenie-stiralnyh-mashin/;2026-12-20T17:08:36Z;
+S16;Подключение посудомоечной машины;ok;showcase;5;0;https://profi.ru/geo-spb/remont/byttehnika/podklyuchenie-bytovoi-tehniki/podklyuchenie-posudomoechnoi-mashiny/;2026-12-20T17:08:33Z;
+S17;Установка счётчиков воды;ok;showcase;5;0;https://profi.ru/geo-spb/remont/schetchiki-vody/;2026-12-20T17:08:51Z;
+S18;Устранение засора раковины;ok;showcase;5;0;https://profi.ru/geo-spb/remont/prochistka-kanalizacii/;2026-12-20T17:08:53Z;Частичное соответствие рубрики запросу
+S19;Установка смесителя Grohe;no_confirmed_url;;;;;;Отдельная рубрика не подтверждена
+S20;Установка смесителя Grohe в Санкт-Петербурге;no_confirmed_url;;;;;;Отдельная рубрика не подтверждена
+S21;Срочная установка смесителя;no_confirmed_url;;;;;;Отдельная рубрика не подтверждена
+S22;Сантехник для частного дома;no_confirmed_url;;;;;;Отдельная рубрика не подтверждена
+S23;Установка ванны недорого;no_confirmed_url;;;;;;Отдельная рубрика не подтверждена
+S24;Сантехник для дачи;no_confirmed_url;;;;;;Отдельная рубрика не подтверждена

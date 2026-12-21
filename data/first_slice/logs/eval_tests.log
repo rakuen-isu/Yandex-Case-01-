@@ -1,0 +1,18 @@
+test_ads_excluded (test_storage_adapter.TestStorageAdapter.test_ads_excluded) ... ok
+test_constraints_format (test_storage_adapter.TestStorageAdapter.test_constraints_format) ... ok
+test_duplicate_score (test_storage_adapter.TestStorageAdapter.test_duplicate_score) ... ok
+test_integrity (test_storage_adapter.TestStorageAdapter.test_integrity) ... ok
+test_load_jobs (test_storage_adapter.TestStorageAdapter.test_load_jobs) ... ok
+test_pair_id_preserved (test_storage_adapter.TestStorageAdapter.test_pair_id_preserved) ... ok
+test_parsed_at (test_storage_adapter.TestStorageAdapter.test_parsed_at) ... ok
+test_qwen_scores_view (test_storage_adapter.TestStorageAdapter.test_qwen_scores_view) ... ok
+test_repeat_load (test_storage_adapter.TestStorageAdapter.test_repeat_load) ... ok
+test_save_constraints (test_storage_adapter.TestStorageAdapter.test_save_constraints) ... ok
+test_save_score (test_storage_adapter.TestStorageAdapter.test_save_score) ... ok
+test_source_records (test_storage_adapter.TestStorageAdapter.test_source_records) ... ok
+test_unique_pairs (test_storage_adapter.TestStorageAdapter.test_unique_pairs) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.212s
+
+OK
