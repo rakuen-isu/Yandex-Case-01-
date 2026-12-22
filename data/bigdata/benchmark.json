@@ -1,0 +1,141 @@
+{
+  "measured_at_utc": "2026-12-22T15:44:15+00:00",
+  "system": "Linux x86_64, Python 3.14.10",
+  "snapshot_dates": [
+    "2026-12-20",
+    "2026-12-21",
+    "2026-12-22"
+  ],
+  "experiment_batches": [
+    {
+      "batch_id": "experiment-d07",
+      "observations": 100,
+      "actual_date": "2026-12-22",
+      "anchor_date": "2026-12-22",
+      "experiment_date": "2026-12-29",
+      "offset_days": 7
+    },
+    {
+      "batch_id": "experiment-d14",
+      "observations": 100,
+      "actual_date": "2026-12-22",
+      "anchor_date": "2026-12-22",
+      "experiment_date": "2027-01-05",
+      "offset_days": 14
+    }
+  ],
+  "measurements": [
+    {
+      "name": "one_date",
+      "provenance": "snapshot",
+      "observations": 24,
+      "elapsed_sec": 0.149154,
+      "peak_rss_mib": 24.492
+    },
+    {
+      "name": "whole_archive",
+      "provenance": "snapshot",
+      "observations": 132,
+      "elapsed_sec": 0.192098,
+      "peak_rss_mib": 24.531
+    },
+    {
+      "name": "incremental_add",
+      "provenance": "snapshot",
+      "observations": 100,
+      "elapsed_sec": 0.183592,
+      "peak_rss_mib": 25.16
+    },
+    {
+      "name": "full_rebuild",
+      "provenance": "snapshot",
+      "observations": 132,
+      "elapsed_sec": 0.193401,
+      "peak_rss_mib": 25.543
+    },
+    {
+      "name": "reparse_one_date",
+      "provenance": "snapshot",
+      "observations": 24,
+      "elapsed_sec": 1.309786,
+      "peak_rss_mib": 25.16
+    },
+    {
+      "name": "parse_replay-full",
+      "provenance": "replay",
+      "observations": 100,
+      "elapsed_sec": 0.268819,
+      "peak_rss_mib": 25.16
+    },
+    {
+      "name": "parse_replay-short",
+      "provenance": "replay",
+      "observations": 100,
+      "elapsed_sec": 0.233007,
+      "peak_rss_mib": 25.16
+    },
+    {
+      "name": "parse_replay-empty",
+      "provenance": "replay",
+      "observations": 100,
+      "elapsed_sec": 0.142711,
+      "peak_rss_mib": 25.16
+    },
+    {
+      "name": "one_batch",
+      "provenance": "replay",
+      "observations": 100,
+      "elapsed_sec": 0.145595,
+      "peak_rss_mib": 25.16
+    },
+    {
+      "name": "incremental_add",
+      "provenance": "replay",
+      "observations": 100,
+      "elapsed_sec": 0.150754,
+      "peak_rss_mib": 25.16
+    },
+    {
+      "name": "full_rebuild",
+      "provenance": "replay",
+      "observations": 300,
+      "elapsed_sec": 0.196369,
+      "peak_rss_mib": 25.16
+    },
+    {
+      "name": "parse_experiment-d07",
+      "provenance": "experiment",
+      "observations": 100,
+      "elapsed_sec": 0.223425,
+      "peak_rss_mib": 25.16
+    },
+    {
+      "name": "parse_experiment-d14",
+      "provenance": "experiment",
+      "observations": 100,
+      "elapsed_sec": 0.264703,
+      "peak_rss_mib": 25.16
+    },
+    {
+      "name": "one_batch",
+      "provenance": "experiment",
+      "observations": 100,
+      "elapsed_sec": 0.156749,
+      "peak_rss_mib": 25.16
+    },
+    {
+      "name": "incremental_add",
+      "provenance": "experiment",
+      "observations": 100,
+      "elapsed_sec": 0.154911,
+      "peak_rss_mib": 25.16
+    },
+    {
+      "name": "full_rebuild",
+      "provenance": "experiment",
+      "observations": 200,
+      "elapsed_sec": 0.182477,
+      "peak_rss_mib": 25.16
+    }
+  ]
+}

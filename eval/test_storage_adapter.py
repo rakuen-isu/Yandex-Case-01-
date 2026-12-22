@@ -12,6 +12,7 @@ from unittest.mock import patch
 import run_scoring
 from score_cards import score_pair
 from storage_adapter import load_jobs, save_annotation
+from demo.render_dashboard import score_section
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -124,21 +125,24 @@ def fake_request_stage(
 class TestStorageAdapter(unittest.TestCase):
 
     def setUp(self):
+        path = Path(os.environ.get("CASE01_TEST_DB", "/tmp/spb-integration.sqlite"))
+
+        if not path.is_file():
+            self.skipTest("Нет интеграционной БД")
+
         self.db = sqlite3.connect(":memory:")
         self.addCleanup(self.db.close)
-        external = os.environ.get("CASE01_TEST_DB")
-        if external:
-            uri = Path(external).resolve().as_uri() + "?mode=ro"
-            with closing(sqlite3.connect(uri, uri=True)) as source:
-                source.backup(self.db)
-        else:
-            fixture(self.db)
 
-        self.db.executescript((HERE / "schema.sql").read_text(encoding="utf-8"))
-        # Очистка касается только копии в памяти.
-        with self.db:
-            for table in ("annotation_constraint", "annotation", "llm_attempt", "source_record"):
-                self.db.execute(f"DELETE FROM {table}")
+        with closing(sqlite3.connect(path)) as source:
+            source.backup(self.db)
+
+        self.db.executescript(Path(__file__).with_name("schema.sql").read_text(encoding="utf-8"))
+        self.db.execute("PRAGMA foreign_keys = ON")
+
+        self.db.execute("DELETE FROM annotation_constraint")
+        self.db.execute("DELETE FROM annotation")
+        self.db.execute("DELETE FROM llm_attempt")
+        self.db.commit()
 
         self.jobs = load_jobs(self.db)
         self.client = FakeClient()
@@ -249,20 +253,18 @@ class TestStorageAdapter(unittest.TestCase):
         self.score(self.jobs[0])
         self.assertEqual(self.count("qwen_scores"), 1)
 
-    # demo/ есть в demo-bigdata, но отсутствует в PashaBranch.
-    if HAS_DASHBOARD:
-        def test_dashboard_links_score_to_pair(self):
-            pair_id = self.jobs[0][2]["pair_id"]
-            self.assertIn("пока нет результатов", dashboard.score_section(self.db, self.client.model))
-            self.score(self.jobs[0])
-            html = dashboard.score_section(self.db, self.client.model)
-            self.assertIn(f"Пар с валидной оценкой: 1/{len(self.jobs)}.", html)
-            self.assertIn(f"<td>{pair_id}</td>", html)
-            self.assertIn("<td>unknown</td>", html)
-            self.db.execute("UPDATE annotation SET validation_status='retried_valid' WHERE pair_id=?", (pair_id,))
-            self.assertIn(f"Пар с валидной оценкой: 1/{len(self.jobs)}.",
-                          dashboard.score_section(self.db, self.client.model))
-            self.assertIn("пока нет результатов", dashboard.score_section(self.db, "qwen3:8b"))
+    def test_dashboard_links_score_to_pair(self):
+        pair_id = self.jobs[0][2]["pair_id"]
+        self.assertIn("пока нет результатов", score_section(self.db, self.client.model))
+        self.score(self.jobs[0])
+        html = score_section(self.db, self.client.model)
+        self.assertIn(f"Пар с валидной оценкой: 1/{len(self.jobs)}.", html)
+        self.assertIn(f"<td>{pair_id}</td>", html)
+        self.assertIn("<td>unknown</td>", html)
+        self.db.execute("UPDATE annotation SET validation_status='retried_valid' WHERE pair_id=?", (pair_id,))
+        self.assertIn(f"Пар с валидной оценкой: 1/{len(self.jobs)}.",
+                      score_section(self.db, self.client.model))
+        self.assertIn("пока нет результатов", score_section(self.db, "qwen3:8b"))
 
     def test_pair_id_preserved(self):
         job = self.jobs[0]
