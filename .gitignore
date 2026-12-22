@@ -8,3 +8,8 @@ data/project.sqlite
 data/project.sqlite-wal
 data/project.sqlite-shm
 data/project.sqlite-journal
+/data/demo/
+/data/bigdata/snapshots/
+/data/bigdata/replays/
+/SPb_first_slice_yandex.zip
+/snapshots/

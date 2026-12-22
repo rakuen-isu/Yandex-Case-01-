@@ -185,7 +185,7 @@ json context(const Platform& platform, const string& name, const string& url, co
 }
 
 // Сетевой этап не занимается извлечением карточек. Сохраняем и ответы с ошибками.
-string download(json& meta) {
+string download(json& meta, bool follow_redirects = true) {
     meta["user_agent"] = user_agent;
     meta["accept_language"] = "ru";
     meta["timeout_seconds"] = 30;
@@ -193,14 +193,17 @@ string download(json& meta) {
     meta["status"] = "network_error";
     try {
         auto response = cpr::Get(cpr::Url{meta.at("source_url").get<string>()},
-                                 cpr::Timeout{30000}, cpr::Redirect{5L},
+                                 cpr::Timeout{30000},
+                                 cpr::Redirect{5L, follow_redirects, false, cpr::PostRedirectFlags::POST_ALL},
                                  cpr::Header{{"Accept-Language", "ru"}, {"User-Agent", user_agent}});
         meta["fetched_at"] = now_utc();
         meta["http_status"] = response.status_code;
         meta["final_url"] = response.url.str();
         if (response.error.code != cpr::ErrorCode::OK)
             meta["error"] = response.error.message;
-        if (response.url.str().find("/showcaptcha") != string::npos)
+        const auto location = response.header.find("location");
+        if (response.url.str().find("/showcaptcha") != string::npos ||
+            (location != response.header.end() && location->second.find("/showcaptcha") != string::npos))
             meta["status"] = "captcha";
         else if (response.status_code != 0 && response.status_code != 200)
             meta["status"] = "http_" + std::to_string(response.status_code);
@@ -350,7 +353,7 @@ bool restore(const fs::path& dir, json& output, json& latest) {
 }
 
 int batch(const Platform& platform, const fs::path& config, const string& mode,
-          const fs::path& source = {}, const string& captured_on = {}) {
+          const fs::path& source = {}, const string& captured_on = {}, unsigned daily_limit = 0) {
     const auto scenarios = scenarios_from(config, platform, mode);
     const auto date = captured_on.empty() ? now_utc().substr(0, 10) : captured_on;
     const auto dir = fs::path(mode == "replay" ? "replays" : "snapshots") / platform.id / date;
@@ -361,6 +364,20 @@ int batch(const Platform& platform, const fs::path& config, const string& mode,
     if (!output.is_object()) throw std::runtime_error("Некорректный result.json");
     auto latest = history_from(dir, platform, mode);
     const auto pending = dir / "pending.json";
+    const auto quota = dir / "daily-requests.json";
+    unsigned used = 0;
+    if (fs::exists(quota)) {
+        if (!daily_limit) throw std::runtime_error("Для этого среза укажите --daily-limit");
+        used = parse_json(read_file(quota)).get<unsigned>();
+    } else if (daily_limit && (!latest.empty() || fs::exists(pending))) {
+        throw std::runtime_error("Для существующего среза без счётчика дневной расход неизвестен");
+    }
+
+    if (daily_limit) {
+        for (const auto& entry : latest) {
+            if (blocked(entry)) throw std::runtime_error("Доступ площадки ограничен, сбор остановлен");
+        }
+    }
 
     // Проверяем весь план до первого запроса, даже если изменился только последний URL.
     for (const auto& [name, url] : scenarios.items()) {
@@ -413,9 +430,21 @@ int batch(const Platform& platform, const fs::path& config, const string& mode,
         } else {
             string html;
             if (mode == "online") {
-                if (requested) std::this_thread::sleep_for(std::chrono::seconds(2));
+                if (daily_limit && used >= daily_limit) {
+                    std::cerr << "Достигнут дневной лимит: " << used << '\n';
+                    return 1;
+                }
+                if (requested || used) std::this_thread::sleep_for(std::chrono::seconds(2));
+                if (daily_limit) {
+                    if (now_utc().substr(0, 10) != date) {
+                        std::cerr << "День UTC закончился, запустите новую партию\n";
+                        return 1;
+                    }
+                    // Резервируем попытку до обращения к серверу. Обрыв расходует слот.
+                    write_json(quota, ++used);
+                }
                 requested = true;
-                html = download(result);
+                html = download(result, !daily_limit);
             } else {
                 const auto input = mode == "import" ? source / (name + ".html") : source;
                 if (mode == "import" && !fs::is_regular_file(input)) {
@@ -502,12 +531,22 @@ int main(int argc, char** argv) {
         if (platform == &gis && (argc == 1 || command == "--batch"))
             throw std::runtime_error("2ГИС: используйте разрешённые локальные HTML и --import");
         if (argc == 3 && command == "--batch") return batch(*platform, argv[2], "online");
+        if (argc == 5 && command == "--batch" && string(argv[3]) == "--daily-limit") {
+            const string limit = argv[4];
+            if (limit.empty() || limit.find_first_not_of("0123456789") != string::npos)
+                throw std::runtime_error("--daily-limit: ожидается положительное целое число");
+            const auto value = std::stoul(limit);
+            if (value == 0 || value > UINT_MAX)
+                throw std::runtime_error("--daily-limit: число вне диапазона");
+            return batch(*platform, argv[2], "online", {}, {}, static_cast<unsigned>(value));
+        }
         if (argc == 4 && command == "--replay" && *argv[3]) return batch(*platform, argv[2], "replay", argv[3]);
         if (command == "--import" && (argc == 4 || (argc == 6 && string(argv[4]) == "--captured-on")) && *argv[3])
             return batch(*platform, argv[2], "import", argv[3], argc == 6 ? capture_date(argv[5]) : "");
         if (argc == 1 || (argc == 2 && !command.empty() && command.rfind("--", 0) != 0))
             return single(*platform, command);
-        throw std::runtime_error("Запуск: parser [--profi | --2gis] [page.html | --batch config.json | "
+        throw std::runtime_error("Запуск: parser [--profi | --2gis] "
+                                 "[page.html | --batch config.json [--daily-limit N] | "
                                  "--import config.json каталог [--captured-on YYYY-MM-DD] | --replay config.json page.html]");
     } catch (const std::exception& e) {
         std::cerr << e.what() << '\n';
