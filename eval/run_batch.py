@@ -12,12 +12,13 @@ from contextlib import closing, redirect_stderr, redirect_stdout
 from datetime import datetime, timezone
 from pathlib import Path
 
+import evidence as rules
 import score_cards as sc
 from storage_adapter import load_jobs, save_annotation
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
-CODE = ("score_cards.py", "storage_adapter.py", "schema.sql", "run_scoring.py",
+CODE = ("score_cards.py", "evidence.py", "storage_adapter.py", "schema.sql", "run_scoring.py",
         "run_batch.py", "README.md", "start.sh", "start.cmd", ".gitignore")
 SCHEMA = (HERE / "schema.sql").read_text(encoding="utf-8")
 
@@ -129,6 +130,13 @@ def validate(db, jobs, selected, model, settings, complete=False):
                 set(conditions) == {c['type'] for c in wanted}, "Неверные условия " + pid)
         result = sc.assemble(pair, operation, [conditions[c['type']] for c in wanted])
         require((result, raw) == log[pid] and match == result["full_match"], "Расхождение " + pid)
+        if settings.get("postprocess") == rules.VERSION:
+            original = json.loads(raw).get("before_review", result)
+            base = {k: original[k] for k in ("operation_score", "operation_reason", "operation_evidence")}
+            require(sc.assemble(pair, base, original["constraints"]) == original,
+                    "Повреждена оценка до проверки " + pid)
+            reviewed = rules.review(pair, base, original["constraints"])
+            require(sc.assemble(pair, *reviewed) == result, "Ошибка проверки доказательств " + pid)
         matches[match] += 1
         count += len(cs)
     return {"pairs": len(selected), "constraints": count, "full_match": dict(matches)}
@@ -260,13 +268,15 @@ def batch(directory, baseline, source_hash, source_id, client):
                       pilot_ids=ids, pilot_constraints=result["constraints"], repeat_unchanged=True,
                       integrity="ok", duplicate_pairs=0, source_tables_unchanged=True,
                       source_snapshot_sha256=source_id, **result_all)
+        if hasattr(client, "origin"):
+            report["origin"] = client.origin
         report["attempts_by_status"] = dict(db.execute(
             "SELECT validation_status,count(*) FROM llm_attempt GROUP BY validation_status"))
         deliver(db, directory, report)
         print("Готово", output)
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--db", type=Path, help="База проекта, по умолчанию data/project.sqlite")
     mode = parser.add_mutually_exclusive_group()
@@ -276,7 +286,7 @@ def main():
     parser.add_argument("--model", default="qwen3:8b")
     parser.add_argument("--max-tokens", type=int, default=192)
     parser.add_argument("--timeout", type=int, default=90)
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     if args.verify:
         require(not args.db, "Для проверки архива укажи только --verify и путь к ZIP")
         verify(args.verify)
@@ -317,6 +327,7 @@ def main():
                     except Exception as exc:
                         print("Прогон прерван.", exc, file=log)
                         raise
+        return directory
 
 
 if __name__ == "__main__":

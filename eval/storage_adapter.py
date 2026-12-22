@@ -1,4 +1,3 @@
-
 import json
 
 from score_cards import (
@@ -12,7 +11,8 @@ from score_cards import (
 )
 
 
-def load_jobs(db):
+def load_jobs(db, *, register_sources=True):
+    """Для --dry-run читаем только таблицы storage, без схемы eval и транзакций записи."""
     rows = db.execute("""
         SELECT
             p.pair_id,
@@ -52,98 +52,85 @@ def load_jobs(db):
     """).fetchall()
 
     jobs = []
+    sources = {}
+    for row in rows:
+        (
+            pair_id, sid, query, platform,
+            city, source_url, round_date,
+            operation, obj, constraints_json,
+            source_rank, name, profile_url,
+            raw_text, parsed_at
+        ) = row
 
-    with db:
-        for row in rows:
-            (
-                pair_id, sid, query, platform,
-                city, source_url, round_date,
-                operation, obj, constraints_json,
-                source_rank, name, profile_url,
-                raw_text, parsed_at
-            ) = row
+        if not parsed_at:
+            raise ValueError(
+                f"Отсутствует parsed_at: {pair_id}"
+            )
 
-            if not parsed_at:
-                raise ValueError(
-                    f"Отсутствует parsed_at: {pair_id}"
-                )
-
-            constraints = [
-                {
-                    "type": item["key"],
-                    "value": item["value"],
-                }
-                for item in json.loads(constraints_json)
-            ]
-
-            plan = {
-                "operation": operation,
-                "object": obj,
-                "constraints": constraints,
+        constraints = [
+            {
+                "type": item["key"],
+                "value": item["value"],
             }
+            for item in json.loads(constraints_json)
+        ]
 
-            check_shape(plan, PLAN_SCHEMA)
+        plan = {
+            "operation": operation,
+            "object": obj,
+            "constraints": constraints,
+        }
+        check_shape(plan, PLAN_SCHEMA)
+        keys = [item["type"] for item in constraints]
+        if len(keys) != len(set(keys)):
+            raise ValueError(
+                f"Повторяющийся тип ограничения: {pair_id}"
+            )
 
-            keys = [item["type"] for item in constraints]
+        context = {
+            "platform": platform,
+            "city": city,
+            "source_url": source_url,
+            "parsed_at": parsed_at,
+            "round_date": round_date,
+        }
 
-            if len(keys) != len(set(keys)):
-                raise ValueError(
-                    f"Повторяющийся тип ограничения: {pair_id}"
-                )
+        source = {
+            **context,
+            "query": query,
+            "snapshot_id": sid,
+            "status": "ok",
+        }
 
-            context = {
-                "platform": platform,
-                "city": city,
-                "source_url": source_url,
-                "parsed_at": parsed_at,
-            }
+        record_id = digest(source)
+        if register_sources and record_id not in sources:
+            sources[record_id] = (
+                record_id, sid, query, source_url, parsed_at, "ok", encode(source),
+            )
 
-            source = {
-                **context,
-                "round_date": round_date,
-                "query": query,
-                "snapshot_id": sid,
-                "status": "ok",
-            }
+        pair = {
+            "pair_id": pair_id,
+            "query": query,
+            **plan,
+            "card": {
+                "source_rank": source_rank,
+                "name": name,
+                "profile_url": profile_url,
+                "raw_text": raw_text,
+            },
+            "context": context,
+        }
 
-            record_id = digest(source)
+        jobs.append((record_id, sid, pair))
 
-            db.execute("""
+    if sources:
+        with db:
+            db.executemany("""
                 INSERT INTO source_record (
-                    record_id,
-                    snapshot_id,
-                    query,
-                    source_url,
-                    parsed_at,
-                    status,
-                    raw_json
-                )
-                VALUES (?, ?, ?, ?, ?, ?, ?)
+                    record_id, snapshot_id, query, source_url, parsed_at, status, raw_json
+                ) VALUES (?, ?, ?, ?, ?, ?, ?)
                 ON CONFLICT(record_id) DO NOTHING
-            """, (
-                record_id,
-                sid,
-                query,
-                source_url,
-                parsed_at,
-                "ok",
-                encode(source),
-            ))
-
-            pair = {
-                "pair_id": pair_id,
-                "query": query,
-                **plan,
-                "card": {
-                    "source_rank": source_rank,
-                    "name": name,
-                    "profile_url": profile_url,
-                    "raw_text": raw_text,
-                },
-                "context": context,
-            }
-
-            jobs.append((record_id, sid, pair))
+            """, sources.values())
 
     return jobs
 

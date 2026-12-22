@@ -169,6 +169,8 @@ python3 storage/import_annotations.py \
 
 ### 6. Автоматическая оценка через Qwen
 
+[Сравнение до и после проверки доказательств](reports/qwen_review.md) основано на ответах первого прогона и 61 паре с gold. Для выполнения обновлённого кода скопируйте весь каталог `eval/`, включая `evidence.py`. Инструкции по воспроизведению есть в [eval/README.md](eval/README.md).
+
 ```
 python3 eval/run_scoring.py \
   --db data/project.sqlite \

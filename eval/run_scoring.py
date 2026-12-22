@@ -18,7 +18,7 @@ def main():
     parser.add_argument("--db", required=True, type=Path)
     parser.add_argument("--host", default="http://127.0.0.1:11434")
     parser.add_argument("--model", default="qwen3:8b")
-    parser.add_argument("--timeout", type=int, default=30)
+    parser.add_argument("--timeout", type=int, default=90)
     parser.add_argument("--max-tokens", type=int, default=192)
     parser.add_argument("--limit", type=int)
     parser.add_argument("--dry-run", action="store_true")
@@ -34,6 +34,14 @@ def main():
     if args.limit is not None and args.limit <= 0:
         parser.error("limit должен быть положительным")
 
+    if args.dry_run:
+        uri = args.db.resolve().as_uri() + "?mode=ro"
+        with closing(sqlite3.connect(uri, uri=True, timeout=15)) as db:
+            jobs = load_jobs(db, register_sources=False)
+        print(f"Пар для оценки: {len(jobs[:args.limit])}")
+        print("Проверка загрузки завершена. Модель не вызывается.")
+        return 0
+
     schema = Path(__file__).with_name("schema.sql")
 
     with closing(sqlite3.connect(args.db, timeout=15)) as db:
@@ -46,10 +54,6 @@ def main():
             jobs = jobs[:args.limit]
 
         print(f"Пар для оценки: {len(jobs)}")
-
-        if args.dry_run:
-            print("Проверка загрузки завершена. Модель не вызывается.")
-            return 0
 
         if not jobs:
             return 0

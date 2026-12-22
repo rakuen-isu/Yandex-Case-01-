@@ -12,6 +12,7 @@ python3 eval/score_cards.py --check
 """
 
 import argparse
+import evidence as evidence_rules
 import hashlib
 import json
 import re
@@ -823,7 +824,7 @@ class Ollama:
         self.host = args.host.rstrip("/")
         self.model = args.model
         self.timeout = args.timeout
-        self.settings = {**SETTINGS, "options": dict(OPTIONS)}
+        self.settings = {**SETTINGS, "options": dict(OPTIONS), "postprocess": evidence_rules.VERSION}
         if args.max_tokens:
             self.settings["options"]["num_predict"] = args.max_tokens
         self.opener = build_opener(ProxyHandler({}))
@@ -853,6 +854,14 @@ class Ollama:
             return response.read().decode("utf-8", errors="replace")
 
 
+def stage_settings(client, stage):
+    # Проверка доказательств не меняет запрос к Ollama. Её версия входит
+    # в идентификатор итоговой оценки, но не в ключ исходного ответа.
+    if stage == "score":
+        return client.settings
+    return {k: v for k, v in client.settings.items() if k not in ("postprocess", "archive_sha256")}
+
+
 def save_attempt(db, client, stage, key, data, record_id, pair, attempt, raw,
                  status, error, result):
     card = pair.get("card", {})
@@ -867,7 +876,7 @@ def save_attempt(db, client, stage, key, data, record_id, pair, attempt, raw,
         (key, stage, record_id, pair.get("pair_id"), card.get("source_rank"),
          card.get("profile_url"), "ollama:" + client.model, RUBRIC_VERSION, client.version,
          stage + "-" + PROMPT_VERSION, datetime.now(timezone.utc).isoformat(),
-         encode(client.settings), attempt, encode(data), raw, status, error,
+         encode(stage_settings(client, stage)), attempt, encode(data), raw, status, error,
          encode(result) if result is not None else None),
     )
     if status == "valid":
@@ -891,7 +900,7 @@ def request_stage(db, client, stage, data, record_id=None, pair=None):
         else:
             rule = CONDITION_RULES.get(data["condition"]["type"], "")
             prompt = CONDITION_PROMPT + "\n" + rule
-    key = digest([PROMPT_VERSION, RUBRIC_VERSION, client.version, client.settings, stage,
+    key = digest([PROMPT_VERSION, RUBRIC_VERSION, client.version, stage_settings(client, stage), stage,
                   record_id, pair.get("pair_id"), data, schema])
     previous = db.execute(
         """SELECT result_json, attempt_no, raw_output, validation_error FROM llm_attempt
@@ -1105,8 +1114,20 @@ def score_pair(db, client, pair, record_id, sid, plan_attempt, annotation_writer
         raw["empty_card"] = True
 
     answer = assemble(pair, operation, conditions)
+    if client.settings.get("postprocess") == evidence_rules.VERSION:
+        revised, checked = evidence_rules.review(pair, operation, conditions)
+        if (revised, checked) != (operation, conditions):
+            raw["before_review"] = answer
+            answer = assemble(pair, revised, checked)
     run = digest([PROMPT_VERSION, RUBRIC_VERSION, client.version, client.settings])[:16]
-    key = digest(["score", run, record_id, pair, raw])
+    cache_pair = pair
+    if annotation_writer is not None and record_id and "round_date" in pair["context"]:
+        # Адаптер уже включает round_date в record_id. Сохраняем ключ старых
+        # прогонов, иначе повтор добавит вторую строку score для той же пары.
+        context = dict(pair["context"])
+        context.pop("round_date")
+        cache_pair = dict(pair, context=context)
+    key = digest(["score", run, record_id, cache_pair, raw])
     reviewer = f"ollama:{client.model}/{RUBRIC_VERSION}/{run}"
     with db:
         result, number, _ = save_attempt(db, client, "score", key, pair, record_id, pair,
@@ -1237,7 +1258,7 @@ def main():
     parser.add_argument("--host", default="http://127.0.0.1:11434",
                         help="URL Ollama, по умолчанию http://127.0.0.1:11434")
     parser.add_argument("--model", default="qwen3:8b")
-    parser.add_argument("--timeout", type=int, default=30, help="ожидание ответа Ollama в секундах (30)")
+    parser.add_argument("--timeout", type=int, default=90, help="ожидание ответа Ollama в секундах (90)")
     parser.add_argument("--max-tokens", type=int, default=192,
                         help="лимит генерации на запрос (192). Изменение создаёт отдельный кэш оценок")
     args = parser.parse_args()
