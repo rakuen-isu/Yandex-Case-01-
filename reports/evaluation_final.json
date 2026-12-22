@@ -1,0 +1,1753 @@
+{
+  "gold_id": "gold",
+  "llm_id": "ollama:qwen3:8b/47cf0a7b51c1f20c",
+  "rubric_version": "1.1",
+  "model_version": "qwen3:8b@500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "prompt_version": "4.2.1-75fb2bb3d54d",
+  "overall": {
+    "operation": {
+      "total": 61,
+      "valid": 61,
+      "correct": 32,
+      "coverage": 1.0,
+      "accuracy": 0.5245901639344263,
+      "end_to_end_accuracy": 0.5245901639344263,
+      "macro_f1": 0.3680516257135766,
+      "confusion_matrix": {
+        "0": {
+          "0": 0,
+          "1": 0,
+          "2": 0,
+          "unknown": 0
+        },
+        "1": {
+          "0": 0,
+          "1": 2,
+          "2": 16,
+          "unknown": 0
+        },
+        "2": {
+          "0": 0,
+          "1": 0,
+          "2": 28,
+          "unknown": 0
+        },
+        "unknown": {
+          "0": 1,
+          "1": 5,
+          "2": 7,
+          "unknown": 2
+        }
+      },
+      "per_class": {
+        "0": {
+          "precision": 0.0,
+          "recall": 0,
+          "f1": 0,
+          "support": 0
+        },
+        "1": {
+          "precision": 0.2857142857142857,
+          "recall": 0.1111111111111111,
+          "f1": 0.16,
+          "support": 18
+        },
+        "2": {
+          "precision": 0.5490196078431373,
+          "recall": 1.0,
+          "f1": 0.7088607594936709,
+          "support": 28
+        },
+        "unknown": {
+          "precision": 1.0,
+          "recall": 0.13333333333333333,
+          "f1": 0.23529411764705882,
+          "support": 15
+        }
+      }
+    },
+    "full_match": {
+      "total": 61,
+      "valid": 61,
+      "correct": 39,
+      "coverage": 1.0,
+      "accuracy": 0.639344262295082,
+      "end_to_end_accuracy": 0.639344262295082,
+      "macro_f1": 0.6194587294166537,
+      "confusion_matrix": {
+        "exact": {
+          "exact": 16,
+          "not_exact": 0,
+          "unknown": 1
+        },
+        "not_exact": {
+          "exact": 9,
+          "not_exact": 7,
+          "unknown": 2
+        },
+        "unknown": {
+          "exact": 4,
+          "not_exact": 6,
+          "unknown": 16
+        }
+      },
+      "per_class": {
+        "exact": {
+          "precision": 0.5517241379310345,
+          "recall": 0.9411764705882353,
+          "f1": 0.6956521739130435,
+          "support": 17
+        },
+        "not_exact": {
+          "precision": 0.5384615384615384,
+          "recall": 0.3888888888888889,
+          "f1": 0.45161290322580644,
+          "support": 18
+        },
+        "unknown": {
+          "precision": 0.8421052631578947,
+          "recall": 0.6153846153846154,
+          "f1": 0.7111111111111111,
+          "support": 26
+        }
+      }
+    },
+    "constraints": {
+      "total": 39,
+      "valid": 39,
+      "correct": 29,
+      "coverage": 1.0,
+      "accuracy": 0.7435897435897436,
+      "end_to_end_accuracy": 0.7435897435897436,
+      "macro_f1": 0.7946345975948197,
+      "confusion_matrix": {
+        "yes": {
+          "yes": 8,
+          "no": 5,
+          "unknown": 2
+        },
+        "no": {
+          "yes": 0,
+          "no": 0,
+          "unknown": 0
+        },
+        "unknown": {
+          "yes": 0,
+          "no": 3,
+          "unknown": 21
+        }
+      },
+      "per_class": {
+        "yes": {
+          "precision": 1.0,
+          "recall": 0.5333333333333333,
+          "f1": 0.6956521739130436,
+          "support": 15
+        },
+        "no": {
+          "precision": 0.0,
+          "recall": 0,
+          "f1": 0,
+          "support": 0
+        },
+        "unknown": {
+          "precision": 0.9130434782608695,
+          "recall": 0.875,
+          "f1": 0.8936170212765957,
+          "support": 24
+        }
+      }
+    },
+    "error_counts": {
+      "operation_mismatch": 29,
+      "operation_1_to_2": 16,
+      "full_match_mismatch": 22,
+      "constraint_mismatch": 10,
+      "false_exact": 13,
+      "unknown_to_2": 7
+    },
+    "errors": [
+      {
+        "pair_id": "13:5",
+        "platform": "Яндекс Исполнители",
+        "query": "Срочный вызов сантехника",
+        "name": "Виталий П.",
+        "raw_text": "4.9 191 оценка Паспорт проверен Даёт гарантию Виталий П. Санкт-Петербург Демонтаж ванны от 3000 ₽ Ещё 27 услуг Телефон Чат Предложить заказ",
+        "gold_operation": "1",
+        "llm_operation": "2",
+        "gold_reason": "Подтверждена смежная сантехническая работа, но вызов не указан.",
+        "llm_reason": "Упоминается демонтаж ванны как конкретная услуга сантехника.",
+        "gold_full_match": "not_exact",
+        "llm_full_match": "unknown",
+        "constraint_errors": [],
+        "types": [
+          "operation_mismatch",
+          "operation_1_to_2",
+          "full_match_mismatch"
+        ]
+      },
+      {
+        "pair_id": "22:3",
+        "platform": "Яндекс Исполнители",
+        "query": "Установка смесителя в Санкт-Петербурге",
+        "name": "Олег Грипас",
+        "raw_text": "4.9 48 оценок Паспорт проверен Олег Грипас Санкт-Петербург и Ленинградская область Олег, мастер-универсал Работаю в этой сфере шестой год, оказываю широкий спектр услуг! В основном с опыт... Читать ещё Установка смесителя от 1500 ₽ Ещё 15 услуг Телефон Чат Предложить заказ",
+        "gold_operation": "2",
+        "llm_operation": "2",
+        "gold_reason": "В описании явно указана услуга",
+        "llm_reason": "Упоминается установка смесителя как конкретная услуга.",
+        "gold_full_match": "exact",
+        "llm_full_match": "unknown",
+        "constraint_errors": [
+          {
+            "key": "city",
+            "gold": "yes",
+            "llm": "unknown"
+          }
+        ],
+        "types": [
+          "full_match_mismatch"
+        ]
+      },
+      {
+        "pair_id": "25:10",
+        "platform": "2ГИС",
+        "query": "Вызов сантехника",
+        "name": "Ремус",
+        "raw_text": "Ремус Авторизированный сервисный центр 3.1 44 оценки Кубанский переулок, 2, Санкт-Петербург Монтаж сантехнического оборудования Закрыто до завтра",
+        "gold_operation": "1",
+        "llm_operation": "2",
+        "gold_reason": "Подтверждена сантехническая работа, но возможность вызова не указана.",
+        "llm_reason": "Монтаж сантехнического оборудования указан как услуга исполнителя",
+        "gold_full_match": "not_exact",
+        "llm_full_match": "exact",
+        "constraint_errors": [],
+        "types": [
+          "operation_mismatch",
+          "operation_1_to_2",
+          "full_match_mismatch",
+          "false_exact"
+        ]
+      },
+      {
+        "pair_id": "25:6",
+        "platform": "2ГИС",
+        "query": "Вызов сантехника",
+        "name": "Ленремонт",
+        "raw_text": "Ленремонт Ремонтное городское предприятие 4.2 227 оценок Киевская улица, 32 лит В, Санкт-Петербург 22 филиала Внутренние системы отопления, водоснабжения, канализации Закрыто до завтра",
+        "gold_operation": "unknown",
+        "llm_operation": "2",
+        "gold_reason": "В описании не указана возможность вызова сантехника",
+        "llm_reason": "Исполнитель прямо предлагает ремонт внутренних систем водоснабжения, канализации и отопления",
+        "gold_full_match": "unknown",
+        "llm_full_match": "exact",
+        "constraint_errors": [],
+        "types": [
+          "operation_mismatch",
+          "unknown_to_2",
+          "full_match_mismatch",
+          "false_exact"
+        ]
+      },
+      {
+        "pair_id": "25:7",
+        "platform": "2ГИС",
+        "query": "Вызов сантехника",
+        "name": "Am Pm",
+        "raw_text": "Am Pm Сервисный центр 4.3 42 оценки Проспект КИМа, 22, Санкт-Петербург Монтаж сантехнического оборудования Закрыто до завтра",
+        "gold_operation": "1",
+        "llm_operation": "2",
+        "gold_reason": "Та же ситуация: сантехническая работа подтверждена, вызов не указан.",
+        "llm_reason": "Монтаж сантехнического оборудования указан как услуга исполнителя",
+        "gold_full_match": "not_exact",
+        "llm_full_match": "exact",
+        "constraint_errors": [],
+        "types": [
+          "operation_mismatch",
+          "operation_1_to_2",
+          "full_match_mismatch",
+          "false_exact"
+        ]
+      },
+      {
+        "pair_id": "26:4",
+        "platform": "2ГИС",
+        "query": "Замена смесителя",
+        "name": "Ленремонт",
+        "raw_text": "Ленремонт Ремонтное городское предприятие 4.2 227 оценок Киевская улица, 32 лит В, Санкт-Петербург 22 филиала Монтаж сантехнического оборудования Закрыто до завтра",
+        "gold_operation": "unknown",
+        "llm_operation": "2",
+        "gold_reason": "Общая категория монтажа не подтверждает работу именно со смесителями.",
+        "llm_reason": "Прямое предложение монтажа сантехнического оборудования, включая замену смесителя",
+        "gold_full_match": "unknown",
+        "llm_full_match": "exact",
+        "constraint_errors": [],
+        "types": [
+          "operation_mismatch",
+          "unknown_to_2",
+          "full_match_mismatch",
+          "false_exact"
+        ]
+      },
+      {
+        "pair_id": "28:2",
+        "platform": "2ГИС",
+        "query": "Подключение посудомоечной машины",
+        "name": "Мастер СПБ",
+        "raw_text": "Мастер СПБ Ремонт и установка бытовой техники 5 20 оценок Днепропетровская улица, 33, Санкт-Петербург Закрыто до завтра",
+        "gold_operation": "unknown",
+        "llm_operation": "2",
+        "gold_reason": "Установка техники указана, но конкретный объект — посудомоечная машина — не подтверждён.",
+        "llm_reason": "Прямое предложение подключения посудомоечной машины от мастера",
+        "gold_full_match": "unknown",
+        "llm_full_match": "exact",
+        "constraint_errors": [],
+        "types": [
+          "operation_mismatch",
+          "unknown_to_2",
+          "full_match_mismatch",
+          "false_exact"
+        ]
+      },
+      {
+        "pair_id": "28:4",
+        "platform": "2ГИС",
+        "query": "Подключение посудомоечной машины",
+        "name": "Brand service",
+        "raw_text": "Brand service Сервисный центр и бутик 4.2 24 оценки БЦ Петроградский, Большой проспект П.С., 29, Санкт-Петербург Бытовая техника · Доставка",
+        "gold_operation": "unknown",
+        "llm_operation": "1",
+        "gold_reason": "В описании не написано об услуге подключения посудомоечной машины",
+        "llm_reason": "Упоминается бытовая техника, но не указаны конкретные услуги по подключению посудомоечной машины",
+        "gold_full_match": "unknown",
+        "llm_full_match": "not_exact",
+        "constraint_errors": [],
+        "types": [
+          "operation_mismatch",
+          "full_match_mismatch"
+        ]
+      },
+      {
+        "pair_id": "28:6",
+        "platform": "2ГИС",
+        "query": "Подключение посудомоечной машины",
+        "name": "ProLubTeh",
+        "raw_text": "ProLubTeh Компания по ремонту бытовой техники 5 24 оценки Старо-Петергофский проспект, 18е, Санкт-Петербург",
+        "gold_operation": "unknown",
+        "llm_operation": "2",
+        "gold_reason": "Не подтверждены ни подключение, ни конкретный объект.",
+        "llm_reason": "Прямое предложение ремонта посудомоечной машины подходит для подключения.",
+        "gold_full_match": "unknown",
+        "llm_full_match": "exact",
+        "constraint_errors": [],
+        "types": [
+          "operation_mismatch",
+          "unknown_to_2",
+          "full_match_mismatch",
+          "false_exact"
+        ]
+      },
+      {
+        "pair_id": "29:4",
+        "platform": "2ГИС",
+        "query": "Подключение стиральной машины",
+        "name": "Brand service",
+        "raw_text": "Brand service Сервисный центр и бутик 4.2 24 оценки БЦ Петроградский, Большой проспект П.С., 29, Санкт-Петербург Бытовая техника · Доставка",
+        "gold_operation": "unknown",
+        "llm_operation": "1",
+        "gold_reason": "Нет подтверждения подключения стиральной машины или смежной работы с ней.",
+        "llm_reason": "Упоминается бутик бытовой техники, но не указаны конкретные услуги по стиральной машине.",
+        "gold_full_match": "unknown",
+        "llm_full_match": "not_exact",
+        "constraint_errors": [],
+        "types": [
+          "operation_mismatch",
+          "full_match_mismatch"
+        ]
+      },
+      {
+        "pair_id": "31:2",
+        "platform": "2ГИС",
+        "query": "Сантехник для дачи",
+        "name": "Все для дома и дачи",
+        "raw_text": "Все для дома и дачи Магазин стройхозтоваров Ж/д станция Удельная, проспект Удельный, 2а, Санкт-Петербург",
+        "gold_operation": "unknown",
+        "llm_operation": "0",
+        "gold_reason": "Продажа товаров не подтверждает и не исключает оказание сантехнических услуг.",
+        "llm_reason": "Магазин не предоставляет услуги, только товары.",
+        "gold_full_match": "unknown",
+        "llm_full_match": "not_exact",
+        "constraint_errors": [
+          {
+            "key": "other",
+            "gold": "yes",
+            "llm": "unknown"
+          }
+        ],
+        "types": [
+          "operation_mismatch",
+          "full_match_mismatch"
+        ]
+      },
+      {
+        "pair_id": "32:3",
+        "platform": "2ГИС",
+        "query": "Сантехник для частного дома",
+        "name": "Гамма септик",
+        "raw_text": "Гамма септик Внутренние системы отопления, водоснабжения, канализации 5 8 оценок Санкт-Петербург Закрыто до завтра",
+        "gold_operation": "unknown",
+        "llm_operation": "1",
+        "gold_reason": "Перечислены категории систем, но не подтверждено выполнение работ.",
+        "llm_reason": "Упоминается сантехника, но не конкретная работа по ней.",
+        "gold_full_match": "unknown",
+        "llm_full_match": "not_exact",
+        "constraint_errors": [],
+        "types": [
+          "operation_mismatch",
+          "full_match_mismatch"
+        ]
+      },
+      {
+        "pair_id": "32:4",
+        "platform": "2ГИС",
+        "query": "Сантехник для частного дома",
+        "name": "РТ-Строительство и Сервис",
+        "raw_text": "РТ-Строительство и Сервис Внутренние системы отопления, водоснабжения, канализации 1 1 оценка Арматор, набережная реки Смоленки, 5-7 лит П, Санкт-Петербург Закрыто до завтра",
+        "gold_operation": "unknown",
+        "llm_operation": "2",
+        "gold_reason": "Перечислены категории систем, но не подтверждено выполнение работ.",
+        "llm_reason": "Упомянуты внутренние системы водоснабжения и канализации как объекты работы",
+        "gold_full_match": "unknown",
+        "llm_full_match": "unknown",
+        "constraint_errors": [],
+        "types": [
+          "operation_mismatch",
+          "unknown_to_2"
+        ]
+      },
+      {
+        "pair_id": "33:8",
+        "platform": "2ГИС",
+        "query": "Сантехник круглосуточно",
+        "name": "СанТех78",
+        "raw_text": "СанТех78 Выездной сервис Санкт-Петербург",
+        "gold_operation": "unknown",
+        "llm_operation": "2",
+        "gold_reason": "В названии есть намёк на сантехнические услуги но ",
+        "llm_reason": "Выездной сервис сантехники подтверждает работу с сантехникой.",
+        "gold_full_match": "unknown",
+        "llm_full_match": "unknown",
+        "constraint_errors": [],
+        "types": [
+          "operation_mismatch",
+          "unknown_to_2"
+        ]
+      },
+      {
+        "pair_id": "34:6",
+        "platform": "2ГИС",
+        "query": "Сантехник на дом",
+        "name": "Ленремонт",
+        "raw_text": "Ленремонт Ремонтное городское предприятие 4.2 227 оценок Киевская улица, 32 лит В, Санкт-Петербург 22 филиала Внутренние системы отопления, водоснабжения, канализации Закрыто до завтра",
+        "gold_operation": "unknown",
+        "llm_operation": "2",
+        "gold_reason": "Перечислены категории систем, но не подтверждено выполнение работ.",
+        "llm_reason": "Упомянуты внутренние системы водоснабжения и канализации как объекты работы",
+        "gold_full_match": "unknown",
+        "llm_full_match": "unknown",
+        "constraint_errors": [],
+        "types": [
+          "operation_mismatch",
+          "unknown_to_2"
+        ]
+      },
+      {
+        "pair_id": "34:8",
+        "platform": "2ГИС",
+        "query": "Сантехник на дом",
+        "name": "Аксу-белые воды",
+        "raw_text": "Аксу-белые воды Внутренние системы отопления, водоснабжения, канализации Санкт-Петербург Внутренние системы отопления, водоснабжения, канализации Закрыто до завтра",
+        "gold_operation": "unknown",
+        "llm_operation": "1",
+        "gold_reason": "Перечислены категории систем, но не подтверждено выполнение работ.",
+        "llm_reason": "Упомянуты внутренние системы водоснабжения, что соответствует запросу на сантехнические услуги.",
+        "gold_full_match": "unknown",
+        "llm_full_match": "not_exact",
+        "constraint_errors": [],
+        "types": [
+          "operation_mismatch",
+          "full_match_mismatch"
+        ]
+      },
+      {
+        "pair_id": "36:6",
+        "platform": "2ГИС",
+        "query": "Срочная установка смесителя",
+        "name": "Ремус",
+        "raw_text": "Ремус Авторизированный сервисный центр 3.1 44 оценки Кубанский переулок, 2, Санкт-Петербург Монтаж сантехнического оборудования Закрыто до завтра",
+        "gold_operation": "1",
+        "llm_operation": "2",
+        "gold_reason": "В описании явно не указана услуга установки смесителя",
+        "llm_reason": "Монтаж сантехнического оборудования подтверждает установку смесителя",
+        "gold_full_match": "not_exact",
+        "llm_full_match": "not_exact",
+        "constraint_errors": [
+          {
+            "key": "deadline",
+            "gold": "unknown",
+            "llm": "no"
+          }
+        ],
+        "types": [
+          "operation_mismatch",
+          "operation_1_to_2"
+        ]
+      },
+      {
+        "pair_id": "39:9",
+        "platform": "2ГИС",
+        "query": "Услуги сантехника в Санкт-Петербурге",
+        "name": "Ленремонт",
+        "raw_text": "Ленремонт Ремонтное городское предприятие 3.5 245 оценок Звёздная улица, 5 к1, Санкт-Петербург 22 филиала Закрыто до завтра",
+        "gold_operation": "unknown",
+        "llm_operation": "1",
+        "gold_reason": "В описании ничего не сказано про сантехнические услуги",
+        "llm_reason": "Упоминается ремонт, но не конкретная сантехническая операция.",
+        "gold_full_match": "unknown",
+        "llm_full_match": "not_exact",
+        "constraint_errors": [
+          {
+            "key": "city",
+            "gold": "yes",
+            "llm": "no"
+          }
+        ],
+        "types": [
+          "operation_mismatch",
+          "full_match_mismatch"
+        ]
+      },
+      {
+        "pair_id": "3:1",
+        "platform": "Яндекс Исполнители",
+        "query": "Замена труб водоснабжения",
+        "name": "Владимир С.",
+        "raw_text": "7 оценок Организация проверена Работает по договору Владимир С. Санкт-Петербург и Ленинградская область Приветствую, меня зовут Владимир, я сантехник с 23-летним стажем, я со своей бригадой мастеров выполняю... Читать ещё Оказываю все виды сантехнических услуг. Звоните, всегда на связи! Скидка 15% Скидка для клиентов с Яндекс. Услуг Монтаж сантехнических и отопительных труб от 3000 ₽ Оказываю все виды сантехнических услуг. Звоните, всегда на связи! Ещё 19 услуг Телефон Чат Предложить заказ",
+        "gold_operation": "1",
+        "llm_operation": "2",
+        "gold_reason": "Монтаж труб — смежная операция на соответствующем объекте; замена не указана.",
+        "llm_reason": "Исполнитель прямо предлагает все виды сантехнических услуг, включая замену труб водоснабжения.",
+        "gold_full_match": "not_exact",
+        "llm_full_match": "exact",
+        "constraint_errors": [],
+        "types": [
+          "operation_mismatch",
+          "operation_1_to_2",
+          "full_match_mismatch",
+          "false_exact"
+        ]
+      },
+      {
+        "pair_id": "40:5",
+        "platform": "2ГИС",
+        "query": "Установка ванны",
+        "name": "Am Pm",
+        "raw_text": "Am Pm Сервисный центр 4.3 42 оценки Проспект КИМа, 22, Санкт-Петербург Монтаж сантехнического оборудования Закрыто до завтра",
+        "gold_operation": "1",
+        "llm_operation": "2",
+        "gold_reason": "В описании указана смежная услуга",
+        "llm_reason": "Прямое предложение монтажа сантехнического оборудования, включая ванну",
+        "gold_full_match": "not_exact",
+        "llm_full_match": "exact",
+        "constraint_errors": [],
+        "types": [
+          "operation_mismatch",
+          "operation_1_to_2",
+          "full_match_mismatch",
+          "false_exact"
+        ]
+      },
+      {
+        "pair_id": "40:6",
+        "platform": "2ГИС",
+        "query": "Установка ванны",
+        "name": "Ремус",
+        "raw_text": "Ремус Авторизированный сервисный центр 3.1 44 оценки Кубанский переулок, 2, Санкт-Петербург Монтаж сантехнического оборудования Закрыто до завтра",
+        "gold_operation": "1",
+        "llm_operation": "2",
+        "gold_reason": "В описании явно не указана установка ванны",
+        "llm_reason": "Монтаж сантехнического оборудования подтверждает установку ванны",
+        "gold_full_match": "not_exact",
+        "llm_full_match": "exact",
+        "constraint_errors": [],
+        "types": [
+          "operation_mismatch",
+          "operation_1_to_2",
+          "full_match_mismatch",
+          "false_exact"
+        ]
+      },
+      {
+        "pair_id": "40:7",
+        "platform": "2ГИС",
+        "query": "Установка ванны",
+        "name": "Ленремонт",
+        "raw_text": "Ленремонт Ремонтное городское предприятие 3.7 183 оценки ЖК Морской каскад, улица Кораблестроителей, 30, Санкт-Петербург 22 филиала Монтаж сантехнического оборудования Закрыто до завтра",
+        "gold_operation": "1",
+        "llm_operation": "2",
+        "gold_reason": "В описании явно не указана услуга установки ванны",
+        "llm_reason": "Упоминается монтаж сантехнического оборудования, что подтверждает установку ванны.",
+        "gold_full_match": "not_exact",
+        "llm_full_match": "exact",
+        "constraint_errors": [],
+        "types": [
+          "operation_mismatch",
+          "operation_1_to_2",
+          "full_match_mismatch",
+          "false_exact"
+        ]
+      },
+      {
+        "pair_id": "41:7",
+        "platform": "2ГИС",
+        "query": "Установка ванны недорого",
+        "name": "Ленремонт",
+        "raw_text": "Ленремонт Ремонтное городское предприятие 3.7 183 оценки ЖК Морской каскад, улица Кораблестроителей, 30, Санкт-Петербург 22 филиала Монтаж сантехнического оборудования Закрыто до завтра",
+        "gold_operation": "1",
+        "llm_operation": "2",
+        "gold_reason": "В описании явно не указана услуга установки ванны",
+        "llm_reason": "Упоминается монтаж сантехнического оборудования, что подтверждает установку ванны.",
+        "gold_full_match": "not_exact",
+        "llm_full_match": "unknown",
+        "constraint_errors": [],
+        "types": [
+          "operation_mismatch",
+          "operation_1_to_2",
+          "full_match_mismatch"
+        ]
+      },
+      {
+        "pair_id": "42:8",
+        "platform": "2ГИС",
+        "query": "Установка смесителя",
+        "name": "РВТ",
+        "raw_text": "РВТ Ремонтная компания 4.8 273 оценки Большая Монетная улица, 25, Санкт-Петербург Монтаж сантехнического оборудования",
+        "gold_operation": "1",
+        "llm_operation": "2",
+        "gold_reason": "В описании явно не указана услуга установки смесителя",
+        "llm_reason": "Монтаж сантехнического оборудования подтверждает установку смесителя",
+        "gold_full_match": "not_exact",
+        "llm_full_match": "exact",
+        "constraint_errors": [],
+        "types": [
+          "operation_mismatch",
+          "operation_1_to_2",
+          "full_match_mismatch",
+          "false_exact"
+        ]
+      },
+      {
+        "pair_id": "44:4",
+        "platform": "2ГИС",
+        "query": "Установка смесителя Grohe в Санкт-Петербурге",
+        "name": "Ленремонт",
+        "raw_text": "Ленремонт Ремонтное городское предприятие 3.7 256 оценок Проспект Авиаконструкторов, 4, Санкт-Петербург 22 филиала Монтаж сантехнического оборудования Закрыто до завтра",
+        "gold_operation": "1",
+        "llm_operation": "2",
+        "gold_reason": "В описании явно не указана услуга замены смесителя",
+        "llm_reason": "Монтаж сантехнического оборудования подтверждает установку смесителя",
+        "gold_full_match": "not_exact",
+        "llm_full_match": "not_exact",
+        "constraint_errors": [
+          {
+            "key": "brand",
+            "gold": "unknown",
+            "llm": "no"
+          },
+          {
+            "key": "city",
+            "gold": "yes",
+            "llm": "no"
+          }
+        ],
+        "types": [
+          "operation_mismatch",
+          "operation_1_to_2"
+        ]
+      },
+      {
+        "pair_id": "44:8",
+        "platform": "2ГИС",
+        "query": "Установка смесителя Grohe в Санкт-Петербурге",
+        "name": "Ленремонт",
+        "raw_text": "Ленремонт Ремонтное городское предприятие 4.5 172 оценки Проспект Маршала Жукова, 35 к3, Санкт-Петербург 22 филиала Монтаж сантехнического оборудования Закрыто до завтра",
+        "gold_operation": "1",
+        "llm_operation": "2",
+        "gold_reason": "В описании явно не указана услуга установки смесителя",
+        "llm_reason": "Упоминается монтаж сантехнического оборудования, что подтверждает установку смесителя",
+        "gold_full_match": "not_exact",
+        "llm_full_match": "not_exact",
+        "constraint_errors": [
+          {
+            "key": "brand",
+            "gold": "unknown",
+            "llm": "no"
+          },
+          {
+            "key": "city",
+            "gold": "yes",
+            "llm": "no"
+          }
+        ],
+        "types": [
+          "operation_mismatch",
+          "operation_1_to_2"
+        ]
+      },
+      {
+        "pair_id": "45:4",
+        "platform": "2ГИС",
+        "query": "Установка смесителя в СПб",
+        "name": "Ленремонт",
+        "raw_text": "Ленремонт Ремонтное городское предприятие 3.7 256 оценок Проспект Авиаконструкторов, 4, Санкт-Петербург 22 филиала Монтаж сантехнического оборудования Закрыто до завтра",
+        "gold_operation": "1",
+        "llm_operation": "2",
+        "gold_reason": "В описании явно не указана услуга установки смесителя",
+        "llm_reason": "Монтаж сантехнического оборудования подтверждает установку смесителя",
+        "gold_full_match": "not_exact",
+        "llm_full_match": "exact",
+        "constraint_errors": [],
+        "types": [
+          "operation_mismatch",
+          "operation_1_to_2",
+          "full_match_mismatch",
+          "false_exact"
+        ]
+      },
+      {
+        "pair_id": "45:6",
+        "platform": "2ГИС",
+        "query": "Установка смесителя в СПб",
+        "name": "Ленремонт",
+        "raw_text": "Ленремонт Ремонтное городское предприятие 3.5 245 оценок Звёздная улица, 5 к1, Санкт-Петербург 22 филиала Монтаж сантехнического оборудования Закрыто до завтра",
+        "gold_operation": "1",
+        "llm_operation": "2",
+        "gold_reason": "В описании явно не указана услуга установки смесителя",
+        "llm_reason": "Монтаж сантехнического оборудования подтверждает установку смесителя",
+        "gold_full_match": "not_exact",
+        "llm_full_match": "exact",
+        "constraint_errors": [],
+        "types": [
+          "operation_mismatch",
+          "operation_1_to_2",
+          "full_match_mismatch",
+          "false_exact"
+        ]
+      },
+      {
+        "pair_id": "46:5",
+        "platform": "2ГИС",
+        "query": "Установка смесителя в Санкт-Петербурге",
+        "name": "Ленремонт",
+        "raw_text": "Ленремонт Ремонтное городское предприятие 4.2 227 оценок Киевская улица, 32 лит В, Санкт-Петербург 22 филиала Монтаж сантехнического оборудования Закрыто до завтра",
+        "gold_operation": "1",
+        "llm_operation": "2",
+        "gold_reason": "В описании явно не указана услуга установки смесителя",
+        "llm_reason": "Монтаж сантехнического оборудования подтверждает установку смесителя",
+        "gold_full_match": "not_exact",
+        "llm_full_match": "not_exact",
+        "constraint_errors": [
+          {
+            "key": "city",
+            "gold": "yes",
+            "llm": "no"
+          }
+        ],
+        "types": [
+          "operation_mismatch",
+          "operation_1_to_2"
+        ]
+      },
+      {
+        "pair_id": "46:8",
+        "platform": "2ГИС",
+        "query": "Установка смесителя в Санкт-Петербурге",
+        "name": "Ленремонт",
+        "raw_text": "Ленремонт Ремонтное городское предприятие 4.5 172 оценки Проспект Маршала Жукова, 35 к3, Санкт-Петербург 22 филиала Монтаж сантехнического оборудования Закрыто до завтра",
+        "gold_operation": "1",
+        "llm_operation": "2",
+        "gold_reason": "В описании явно не указана услуга установки смесителя",
+        "llm_reason": "Упоминается монтаж сантехнического оборудования, что подтверждает установку смесителя",
+        "gold_full_match": "not_exact",
+        "llm_full_match": "not_exact",
+        "constraint_errors": [
+          {
+            "key": "city",
+            "gold": "yes",
+            "llm": "no"
+          }
+        ],
+        "types": [
+          "operation_mismatch",
+          "operation_1_to_2"
+        ]
+      }
+    ]
+  },
+  "by_platform": {
+    "2ГИС": {
+      "operation": {
+        "total": 30,
+        "valid": 30,
+        "correct": 3,
+        "coverage": 1.0,
+        "accuracy": 0.1,
+        "end_to_end_accuracy": 0.1,
+        "macro_f1": 0.16526610644257703,
+        "confusion_matrix": {
+          "0": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "unknown": 0
+          },
+          "1": {
+            "0": 0,
+            "1": 1,
+            "2": 14,
+            "unknown": 0
+          },
+          "2": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "unknown": 0
+          },
+          "unknown": {
+            "0": 1,
+            "1": 5,
+            "2": 7,
+            "unknown": 2
+          }
+        },
+        "per_class": {
+          "0": {
+            "precision": 0.0,
+            "recall": 0,
+            "f1": 0,
+            "support": 0
+          },
+          "1": {
+            "precision": 0.16666666666666666,
+            "recall": 0.06666666666666667,
+            "f1": 0.09523809523809522,
+            "support": 15
+          },
+          "2": {
+            "precision": 0.0,
+            "recall": 0,
+            "f1": 0,
+            "support": 0
+          },
+          "unknown": {
+            "precision": 1.0,
+            "recall": 0.13333333333333333,
+            "f1": 0.23529411764705882,
+            "support": 15
+          }
+        }
+      },
+      "full_match": {
+        "total": 30,
+        "valid": 30,
+        "correct": 11,
+        "coverage": 1.0,
+        "accuracy": 0.36666666666666664,
+        "end_to_end_accuracy": 0.36666666666666664,
+        "macro_f1": 0.46031746031746035,
+        "confusion_matrix": {
+          "exact": {
+            "exact": 0,
+            "not_exact": 0,
+            "unknown": 0
+          },
+          "not_exact": {
+            "exact": 8,
+            "not_exact": 6,
+            "unknown": 1
+          },
+          "unknown": {
+            "exact": 4,
+            "not_exact": 6,
+            "unknown": 5
+          }
+        },
+        "per_class": {
+          "exact": {
+            "precision": 0.0,
+            "recall": 0,
+            "f1": 0,
+            "support": 0
+          },
+          "not_exact": {
+            "precision": 0.5,
+            "recall": 0.4,
+            "f1": 0.4444444444444445,
+            "support": 15
+          },
+          "unknown": {
+            "precision": 0.8333333333333334,
+            "recall": 0.3333333333333333,
+            "f1": 0.47619047619047616,
+            "support": 15
+          }
+        }
+      },
+      "constraints": {
+        "total": 19,
+        "valid": 19,
+        "correct": 10,
+        "coverage": 1.0,
+        "accuracy": 0.5263157894736842,
+        "end_to_end_accuracy": 0.5263157894736842,
+        "macro_f1": 0.6,
+        "confusion_matrix": {
+          "yes": {
+            "yes": 2,
+            "no": 5,
+            "unknown": 1
+          },
+          "no": {
+            "yes": 0,
+            "no": 0,
+            "unknown": 0
+          },
+          "unknown": {
+            "yes": 0,
+            "no": 3,
+            "unknown": 8
+          }
+        },
+        "per_class": {
+          "yes": {
+            "precision": 1.0,
+            "recall": 0.25,
+            "f1": 0.4,
+            "support": 8
+          },
+          "no": {
+            "precision": 0.0,
+            "recall": 0,
+            "f1": 0,
+            "support": 0
+          },
+          "unknown": {
+            "precision": 0.8888888888888888,
+            "recall": 0.7272727272727273,
+            "f1": 0.7999999999999999,
+            "support": 11
+          }
+        }
+      },
+      "error_counts": {
+        "operation_mismatch": 27,
+        "operation_1_to_2": 14,
+        "full_match_mismatch": 19,
+        "false_exact": 12,
+        "unknown_to_2": 7,
+        "constraint_mismatch": 9
+      },
+      "errors": [
+        {
+          "pair_id": "25:10",
+          "platform": "2ГИС",
+          "query": "Вызов сантехника",
+          "name": "Ремус",
+          "raw_text": "Ремус Авторизированный сервисный центр 3.1 44 оценки Кубанский переулок, 2, Санкт-Петербург Монтаж сантехнического оборудования Закрыто до завтра",
+          "gold_operation": "1",
+          "llm_operation": "2",
+          "gold_reason": "Подтверждена сантехническая работа, но возможность вызова не указана.",
+          "llm_reason": "Монтаж сантехнического оборудования указан как услуга исполнителя",
+          "gold_full_match": "not_exact",
+          "llm_full_match": "exact",
+          "constraint_errors": [],
+          "types": [
+            "operation_mismatch",
+            "operation_1_to_2",
+            "full_match_mismatch",
+            "false_exact"
+          ]
+        },
+        {
+          "pair_id": "25:6",
+          "platform": "2ГИС",
+          "query": "Вызов сантехника",
+          "name": "Ленремонт",
+          "raw_text": "Ленремонт Ремонтное городское предприятие 4.2 227 оценок Киевская улица, 32 лит В, Санкт-Петербург 22 филиала Внутренние системы отопления, водоснабжения, канализации Закрыто до завтра",
+          "gold_operation": "unknown",
+          "llm_operation": "2",
+          "gold_reason": "В описании не указана возможность вызова сантехника",
+          "llm_reason": "Исполнитель прямо предлагает ремонт внутренних систем водоснабжения, канализации и отопления",
+          "gold_full_match": "unknown",
+          "llm_full_match": "exact",
+          "constraint_errors": [],
+          "types": [
+            "operation_mismatch",
+            "unknown_to_2",
+            "full_match_mismatch",
+            "false_exact"
+          ]
+        },
+        {
+          "pair_id": "25:7",
+          "platform": "2ГИС",
+          "query": "Вызов сантехника",
+          "name": "Am Pm",
+          "raw_text": "Am Pm Сервисный центр 4.3 42 оценки Проспект КИМа, 22, Санкт-Петербург Монтаж сантехнического оборудования Закрыто до завтра",
+          "gold_operation": "1",
+          "llm_operation": "2",
+          "gold_reason": "Та же ситуация: сантехническая работа подтверждена, вызов не указан.",
+          "llm_reason": "Монтаж сантехнического оборудования указан как услуга исполнителя",
+          "gold_full_match": "not_exact",
+          "llm_full_match": "exact",
+          "constraint_errors": [],
+          "types": [
+            "operation_mismatch",
+            "operation_1_to_2",
+            "full_match_mismatch",
+            "false_exact"
+          ]
+        },
+        {
+          "pair_id": "26:4",
+          "platform": "2ГИС",
+          "query": "Замена смесителя",
+          "name": "Ленремонт",
+          "raw_text": "Ленремонт Ремонтное городское предприятие 4.2 227 оценок Киевская улица, 32 лит В, Санкт-Петербург 22 филиала Монтаж сантехнического оборудования Закрыто до завтра",
+          "gold_operation": "unknown",
+          "llm_operation": "2",
+          "gold_reason": "Общая категория монтажа не подтверждает работу именно со смесителями.",
+          "llm_reason": "Прямое предложение монтажа сантехнического оборудования, включая замену смесителя",
+          "gold_full_match": "unknown",
+          "llm_full_match": "exact",
+          "constraint_errors": [],
+          "types": [
+            "operation_mismatch",
+            "unknown_to_2",
+            "full_match_mismatch",
+            "false_exact"
+          ]
+        },
+        {
+          "pair_id": "28:2",
+          "platform": "2ГИС",
+          "query": "Подключение посудомоечной машины",
+          "name": "Мастер СПБ",
+          "raw_text": "Мастер СПБ Ремонт и установка бытовой техники 5 20 оценок Днепропетровская улица, 33, Санкт-Петербург Закрыто до завтра",
+          "gold_operation": "unknown",
+          "llm_operation": "2",
+          "gold_reason": "Установка техники указана, но конкретный объект — посудомоечная машина — не подтверждён.",
+          "llm_reason": "Прямое предложение подключения посудомоечной машины от мастера",
+          "gold_full_match": "unknown",
+          "llm_full_match": "exact",
+          "constraint_errors": [],
+          "types": [
+            "operation_mismatch",
+            "unknown_to_2",
+            "full_match_mismatch",
+            "false_exact"
+          ]
+        },
+        {
+          "pair_id": "28:4",
+          "platform": "2ГИС",
+          "query": "Подключение посудомоечной машины",
+          "name": "Brand service",
+          "raw_text": "Brand service Сервисный центр и бутик 4.2 24 оценки БЦ Петроградский, Большой проспект П.С., 29, Санкт-Петербург Бытовая техника · Доставка",
+          "gold_operation": "unknown",
+          "llm_operation": "1",
+          "gold_reason": "В описании не написано об услуге подключения посудомоечной машины",
+          "llm_reason": "Упоминается бытовая техника, но не указаны конкретные услуги по подключению посудомоечной машины",
+          "gold_full_match": "unknown",
+          "llm_full_match": "not_exact",
+          "constraint_errors": [],
+          "types": [
+            "operation_mismatch",
+            "full_match_mismatch"
+          ]
+        },
+        {
+          "pair_id": "28:6",
+          "platform": "2ГИС",
+          "query": "Подключение посудомоечной машины",
+          "name": "ProLubTeh",
+          "raw_text": "ProLubTeh Компания по ремонту бытовой техники 5 24 оценки Старо-Петергофский проспект, 18е, Санкт-Петербург",
+          "gold_operation": "unknown",
+          "llm_operation": "2",
+          "gold_reason": "Не подтверждены ни подключение, ни конкретный объект.",
+          "llm_reason": "Прямое предложение ремонта посудомоечной машины подходит для подключения.",
+          "gold_full_match": "unknown",
+          "llm_full_match": "exact",
+          "constraint_errors": [],
+          "types": [
+            "operation_mismatch",
+            "unknown_to_2",
+            "full_match_mismatch",
+            "false_exact"
+          ]
+        },
+        {
+          "pair_id": "29:4",
+          "platform": "2ГИС",
+          "query": "Подключение стиральной машины",
+          "name": "Brand service",
+          "raw_text": "Brand service Сервисный центр и бутик 4.2 24 оценки БЦ Петроградский, Большой проспект П.С., 29, Санкт-Петербург Бытовая техника · Доставка",
+          "gold_operation": "unknown",
+          "llm_operation": "1",
+          "gold_reason": "Нет подтверждения подключения стиральной машины или смежной работы с ней.",
+          "llm_reason": "Упоминается бутик бытовой техники, но не указаны конкретные услуги по стиральной машине.",
+          "gold_full_match": "unknown",
+          "llm_full_match": "not_exact",
+          "constraint_errors": [],
+          "types": [
+            "operation_mismatch",
+            "full_match_mismatch"
+          ]
+        },
+        {
+          "pair_id": "31:2",
+          "platform": "2ГИС",
+          "query": "Сантехник для дачи",
+          "name": "Все для дома и дачи",
+          "raw_text": "Все для дома и дачи Магазин стройхозтоваров Ж/д станция Удельная, проспект Удельный, 2а, Санкт-Петербург",
+          "gold_operation": "unknown",
+          "llm_operation": "0",
+          "gold_reason": "Продажа товаров не подтверждает и не исключает оказание сантехнических услуг.",
+          "llm_reason": "Магазин не предоставляет услуги, только товары.",
+          "gold_full_match": "unknown",
+          "llm_full_match": "not_exact",
+          "constraint_errors": [
+            {
+              "key": "other",
+              "gold": "yes",
+              "llm": "unknown"
+            }
+          ],
+          "types": [
+            "operation_mismatch",
+            "full_match_mismatch"
+          ]
+        },
+        {
+          "pair_id": "32:3",
+          "platform": "2ГИС",
+          "query": "Сантехник для частного дома",
+          "name": "Гамма септик",
+          "raw_text": "Гамма септик Внутренние системы отопления, водоснабжения, канализации 5 8 оценок Санкт-Петербург Закрыто до завтра",
+          "gold_operation": "unknown",
+          "llm_operation": "1",
+          "gold_reason": "Перечислены категории систем, но не подтверждено выполнение работ.",
+          "llm_reason": "Упоминается сантехника, но не конкретная работа по ней.",
+          "gold_full_match": "unknown",
+          "llm_full_match": "not_exact",
+          "constraint_errors": [],
+          "types": [
+            "operation_mismatch",
+            "full_match_mismatch"
+          ]
+        },
+        {
+          "pair_id": "32:4",
+          "platform": "2ГИС",
+          "query": "Сантехник для частного дома",
+          "name": "РТ-Строительство и Сервис",
+          "raw_text": "РТ-Строительство и Сервис Внутренние системы отопления, водоснабжения, канализации 1 1 оценка Арматор, набережная реки Смоленки, 5-7 лит П, Санкт-Петербург Закрыто до завтра",
+          "gold_operation": "unknown",
+          "llm_operation": "2",
+          "gold_reason": "Перечислены категории систем, но не подтверждено выполнение работ.",
+          "llm_reason": "Упомянуты внутренние системы водоснабжения и канализации как объекты работы",
+          "gold_full_match": "unknown",
+          "llm_full_match": "unknown",
+          "constraint_errors": [],
+          "types": [
+            "operation_mismatch",
+            "unknown_to_2"
+          ]
+        },
+        {
+          "pair_id": "33:8",
+          "platform": "2ГИС",
+          "query": "Сантехник круглосуточно",
+          "name": "СанТех78",
+          "raw_text": "СанТех78 Выездной сервис Санкт-Петербург",
+          "gold_operation": "unknown",
+          "llm_operation": "2",
+          "gold_reason": "В названии есть намёк на сантехнические услуги но ",
+          "llm_reason": "Выездной сервис сантехники подтверждает работу с сантехникой.",
+          "gold_full_match": "unknown",
+          "llm_full_match": "unknown",
+          "constraint_errors": [],
+          "types": [
+            "operation_mismatch",
+            "unknown_to_2"
+          ]
+        },
+        {
+          "pair_id": "34:6",
+          "platform": "2ГИС",
+          "query": "Сантехник на дом",
+          "name": "Ленремонт",
+          "raw_text": "Ленремонт Ремонтное городское предприятие 4.2 227 оценок Киевская улица, 32 лит В, Санкт-Петербург 22 филиала Внутренние системы отопления, водоснабжения, канализации Закрыто до завтра",
+          "gold_operation": "unknown",
+          "llm_operation": "2",
+          "gold_reason": "Перечислены категории систем, но не подтверждено выполнение работ.",
+          "llm_reason": "Упомянуты внутренние системы водоснабжения и канализации как объекты работы",
+          "gold_full_match": "unknown",
+          "llm_full_match": "unknown",
+          "constraint_errors": [],
+          "types": [
+            "operation_mismatch",
+            "unknown_to_2"
+          ]
+        },
+        {
+          "pair_id": "34:8",
+          "platform": "2ГИС",
+          "query": "Сантехник на дом",
+          "name": "Аксу-белые воды",
+          "raw_text": "Аксу-белые воды Внутренние системы отопления, водоснабжения, канализации Санкт-Петербург Внутренние системы отопления, водоснабжения, канализации Закрыто до завтра",
+          "gold_operation": "unknown",
+          "llm_operation": "1",
+          "gold_reason": "Перечислены категории систем, но не подтверждено выполнение работ.",
+          "llm_reason": "Упомянуты внутренние системы водоснабжения, что соответствует запросу на сантехнические услуги.",
+          "gold_full_match": "unknown",
+          "llm_full_match": "not_exact",
+          "constraint_errors": [],
+          "types": [
+            "operation_mismatch",
+            "full_match_mismatch"
+          ]
+        },
+        {
+          "pair_id": "36:6",
+          "platform": "2ГИС",
+          "query": "Срочная установка смесителя",
+          "name": "Ремус",
+          "raw_text": "Ремус Авторизированный сервисный центр 3.1 44 оценки Кубанский переулок, 2, Санкт-Петербург Монтаж сантехнического оборудования Закрыто до завтра",
+          "gold_operation": "1",
+          "llm_operation": "2",
+          "gold_reason": "В описании явно не указана услуга установки смесителя",
+          "llm_reason": "Монтаж сантехнического оборудования подтверждает установку смесителя",
+          "gold_full_match": "not_exact",
+          "llm_full_match": "not_exact",
+          "constraint_errors": [
+            {
+              "key": "deadline",
+              "gold": "unknown",
+              "llm": "no"
+            }
+          ],
+          "types": [
+            "operation_mismatch",
+            "operation_1_to_2"
+          ]
+        },
+        {
+          "pair_id": "39:9",
+          "platform": "2ГИС",
+          "query": "Услуги сантехника в Санкт-Петербурге",
+          "name": "Ленремонт",
+          "raw_text": "Ленремонт Ремонтное городское предприятие 3.5 245 оценок Звёздная улица, 5 к1, Санкт-Петербург 22 филиала Закрыто до завтра",
+          "gold_operation": "unknown",
+          "llm_operation": "1",
+          "gold_reason": "В описании ничего не сказано про сантехнические услуги",
+          "llm_reason": "Упоминается ремонт, но не конкретная сантехническая операция.",
+          "gold_full_match": "unknown",
+          "llm_full_match": "not_exact",
+          "constraint_errors": [
+            {
+              "key": "city",
+              "gold": "yes",
+              "llm": "no"
+            }
+          ],
+          "types": [
+            "operation_mismatch",
+            "full_match_mismatch"
+          ]
+        },
+        {
+          "pair_id": "40:5",
+          "platform": "2ГИС",
+          "query": "Установка ванны",
+          "name": "Am Pm",
+          "raw_text": "Am Pm Сервисный центр 4.3 42 оценки Проспект КИМа, 22, Санкт-Петербург Монтаж сантехнического оборудования Закрыто до завтра",
+          "gold_operation": "1",
+          "llm_operation": "2",
+          "gold_reason": "В описании указана смежная услуга",
+          "llm_reason": "Прямое предложение монтажа сантехнического оборудования, включая ванну",
+          "gold_full_match": "not_exact",
+          "llm_full_match": "exact",
+          "constraint_errors": [],
+          "types": [
+            "operation_mismatch",
+            "operation_1_to_2",
+            "full_match_mismatch",
+            "false_exact"
+          ]
+        },
+        {
+          "pair_id": "40:6",
+          "platform": "2ГИС",
+          "query": "Установка ванны",
+          "name": "Ремус",
+          "raw_text": "Ремус Авторизированный сервисный центр 3.1 44 оценки Кубанский переулок, 2, Санкт-Петербург Монтаж сантехнического оборудования Закрыто до завтра",
+          "gold_operation": "1",
+          "llm_operation": "2",
+          "gold_reason": "В описании явно не указана установка ванны",
+          "llm_reason": "Монтаж сантехнического оборудования подтверждает установку ванны",
+          "gold_full_match": "not_exact",
+          "llm_full_match": "exact",
+          "constraint_errors": [],
+          "types": [
+            "operation_mismatch",
+            "operation_1_to_2",
+            "full_match_mismatch",
+            "false_exact"
+          ]
+        },
+        {
+          "pair_id": "40:7",
+          "platform": "2ГИС",
+          "query": "Установка ванны",
+          "name": "Ленремонт",
+          "raw_text": "Ленремонт Ремонтное городское предприятие 3.7 183 оценки ЖК Морской каскад, улица Кораблестроителей, 30, Санкт-Петербург 22 филиала Монтаж сантехнического оборудования Закрыто до завтра",
+          "gold_operation": "1",
+          "llm_operation": "2",
+          "gold_reason": "В описании явно не указана услуга установки ванны",
+          "llm_reason": "Упоминается монтаж сантехнического оборудования, что подтверждает установку ванны.",
+          "gold_full_match": "not_exact",
+          "llm_full_match": "exact",
+          "constraint_errors": [],
+          "types": [
+            "operation_mismatch",
+            "operation_1_to_2",
+            "full_match_mismatch",
+            "false_exact"
+          ]
+        },
+        {
+          "pair_id": "41:7",
+          "platform": "2ГИС",
+          "query": "Установка ванны недорого",
+          "name": "Ленремонт",
+          "raw_text": "Ленремонт Ремонтное городское предприятие 3.7 183 оценки ЖК Морской каскад, улица Кораблестроителей, 30, Санкт-Петербург 22 филиала Монтаж сантехнического оборудования Закрыто до завтра",
+          "gold_operation": "1",
+          "llm_operation": "2",
+          "gold_reason": "В описании явно не указана услуга установки ванны",
+          "llm_reason": "Упоминается монтаж сантехнического оборудования, что подтверждает установку ванны.",
+          "gold_full_match": "not_exact",
+          "llm_full_match": "unknown",
+          "constraint_errors": [],
+          "types": [
+            "operation_mismatch",
+            "operation_1_to_2",
+            "full_match_mismatch"
+          ]
+        },
+        {
+          "pair_id": "42:8",
+          "platform": "2ГИС",
+          "query": "Установка смесителя",
+          "name": "РВТ",
+          "raw_text": "РВТ Ремонтная компания 4.8 273 оценки Большая Монетная улица, 25, Санкт-Петербург Монтаж сантехнического оборудования",
+          "gold_operation": "1",
+          "llm_operation": "2",
+          "gold_reason": "В описании явно не указана услуга установки смесителя",
+          "llm_reason": "Монтаж сантехнического оборудования подтверждает установку смесителя",
+          "gold_full_match": "not_exact",
+          "llm_full_match": "exact",
+          "constraint_errors": [],
+          "types": [
+            "operation_mismatch",
+            "operation_1_to_2",
+            "full_match_mismatch",
+            "false_exact"
+          ]
+        },
+        {
+          "pair_id": "44:4",
+          "platform": "2ГИС",
+          "query": "Установка смесителя Grohe в Санкт-Петербурге",
+          "name": "Ленремонт",
+          "raw_text": "Ленремонт Ремонтное городское предприятие 3.7 256 оценок Проспект Авиаконструкторов, 4, Санкт-Петербург 22 филиала Монтаж сантехнического оборудования Закрыто до завтра",
+          "gold_operation": "1",
+          "llm_operation": "2",
+          "gold_reason": "В описании явно не указана услуга замены смесителя",
+          "llm_reason": "Монтаж сантехнического оборудования подтверждает установку смесителя",
+          "gold_full_match": "not_exact",
+          "llm_full_match": "not_exact",
+          "constraint_errors": [
+            {
+              "key": "brand",
+              "gold": "unknown",
+              "llm": "no"
+            },
+            {
+              "key": "city",
+              "gold": "yes",
+              "llm": "no"
+            }
+          ],
+          "types": [
+            "operation_mismatch",
+            "operation_1_to_2"
+          ]
+        },
+        {
+          "pair_id": "44:8",
+          "platform": "2ГИС",
+          "query": "Установка смесителя Grohe в Санкт-Петербурге",
+          "name": "Ленремонт",
+          "raw_text": "Ленремонт Ремонтное городское предприятие 4.5 172 оценки Проспект Маршала Жукова, 35 к3, Санкт-Петербург 22 филиала Монтаж сантехнического оборудования Закрыто до завтра",
+          "gold_operation": "1",
+          "llm_operation": "2",
+          "gold_reason": "В описании явно не указана услуга установки смесителя",
+          "llm_reason": "Упоминается монтаж сантехнического оборудования, что подтверждает установку смесителя",
+          "gold_full_match": "not_exact",
+          "llm_full_match": "not_exact",
+          "constraint_errors": [
+            {
+              "key": "brand",
+              "gold": "unknown",
+              "llm": "no"
+            },
+            {
+              "key": "city",
+              "gold": "yes",
+              "llm": "no"
+            }
+          ],
+          "types": [
+            "operation_mismatch",
+            "operation_1_to_2"
+          ]
+        },
+        {
+          "pair_id": "45:4",
+          "platform": "2ГИС",
+          "query": "Установка смесителя в СПб",
+          "name": "Ленремонт",
+          "raw_text": "Ленремонт Ремонтное городское предприятие 3.7 256 оценок Проспект Авиаконструкторов, 4, Санкт-Петербург 22 филиала Монтаж сантехнического оборудования Закрыто до завтра",
+          "gold_operation": "1",
+          "llm_operation": "2",
+          "gold_reason": "В описании явно не указана услуга установки смесителя",
+          "llm_reason": "Монтаж сантехнического оборудования подтверждает установку смесителя",
+          "gold_full_match": "not_exact",
+          "llm_full_match": "exact",
+          "constraint_errors": [],
+          "types": [
+            "operation_mismatch",
+            "operation_1_to_2",
+            "full_match_mismatch",
+            "false_exact"
+          ]
+        },
+        {
+          "pair_id": "45:6",
+          "platform": "2ГИС",
+          "query": "Установка смесителя в СПб",
+          "name": "Ленремонт",
+          "raw_text": "Ленремонт Ремонтное городское предприятие 3.5 245 оценок Звёздная улица, 5 к1, Санкт-Петербург 22 филиала Монтаж сантехнического оборудования Закрыто до завтра",
+          "gold_operation": "1",
+          "llm_operation": "2",
+          "gold_reason": "В описании явно не указана услуга установки смесителя",
+          "llm_reason": "Монтаж сантехнического оборудования подтверждает установку смесителя",
+          "gold_full_match": "not_exact",
+          "llm_full_match": "exact",
+          "constraint_errors": [],
+          "types": [
+            "operation_mismatch",
+            "operation_1_to_2",
+            "full_match_mismatch",
+            "false_exact"
+          ]
+        },
+        {
+          "pair_id": "46:5",
+          "platform": "2ГИС",
+          "query": "Установка смесителя в Санкт-Петербурге",
+          "name": "Ленремонт",
+          "raw_text": "Ленремонт Ремонтное городское предприятие 4.2 227 оценок Киевская улица, 32 лит В, Санкт-Петербург 22 филиала Монтаж сантехнического оборудования Закрыто до завтра",
+          "gold_operation": "1",
+          "llm_operation": "2",
+          "gold_reason": "В описании явно не указана услуга установки смесителя",
+          "llm_reason": "Монтаж сантехнического оборудования подтверждает установку смесителя",
+          "gold_full_match": "not_exact",
+          "llm_full_match": "not_exact",
+          "constraint_errors": [
+            {
+              "key": "city",
+              "gold": "yes",
+              "llm": "no"
+            }
+          ],
+          "types": [
+            "operation_mismatch",
+            "operation_1_to_2"
+          ]
+        },
+        {
+          "pair_id": "46:8",
+          "platform": "2ГИС",
+          "query": "Установка смесителя в Санкт-Петербурге",
+          "name": "Ленремонт",
+          "raw_text": "Ленремонт Ремонтное городское предприятие 4.5 172 оценки Проспект Маршала Жукова, 35 к3, Санкт-Петербург 22 филиала Монтаж сантехнического оборудования Закрыто до завтра",
+          "gold_operation": "1",
+          "llm_operation": "2",
+          "gold_reason": "В описании явно не указана услуга установки смесителя",
+          "llm_reason": "Упоминается монтаж сантехнического оборудования, что подтверждает установку смесителя",
+          "gold_full_match": "not_exact",
+          "llm_full_match": "not_exact",
+          "constraint_errors": [
+            {
+              "key": "city",
+              "gold": "yes",
+              "llm": "no"
+            }
+          ],
+          "types": [
+            "operation_mismatch",
+            "operation_1_to_2"
+          ]
+        }
+      ]
+    },
+    "Яндекс Исполнители": {
+      "operation": {
+        "total": 31,
+        "valid": 31,
+        "correct": 29,
+        "coverage": 1.0,
+        "accuracy": 0.9354838709677419,
+        "end_to_end_accuracy": 0.9354838709677419,
+        "macro_f1": 0.7327586206896552,
+        "confusion_matrix": {
+          "0": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "unknown": 0
+          },
+          "1": {
+            "0": 0,
+            "1": 1,
+            "2": 2,
+            "unknown": 0
+          },
+          "2": {
+            "0": 0,
+            "1": 0,
+            "2": 28,
+            "unknown": 0
+          },
+          "unknown": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "unknown": 0
+          }
+        },
+        "per_class": {
+          "0": {
+            "precision": 0,
+            "recall": 0,
+            "f1": 0,
+            "support": 0
+          },
+          "1": {
+            "precision": 1.0,
+            "recall": 0.3333333333333333,
+            "f1": 0.5,
+            "support": 3
+          },
+          "2": {
+            "precision": 0.9333333333333333,
+            "recall": 1.0,
+            "f1": 0.9655172413793104,
+            "support": 28
+          },
+          "unknown": {
+            "precision": 0,
+            "recall": 0,
+            "f1": 0,
+            "support": 0
+          }
+        }
+      },
+      "full_match": {
+        "total": 31,
+        "valid": 31,
+        "correct": 28,
+        "coverage": 1.0,
+        "accuracy": 0.9032258064516129,
+        "end_to_end_accuracy": 0.9032258064516129,
+        "macro_f1": 0.7859477124183006,
+        "confusion_matrix": {
+          "exact": {
+            "exact": 16,
+            "not_exact": 0,
+            "unknown": 1
+          },
+          "not_exact": {
+            "exact": 1,
+            "not_exact": 1,
+            "unknown": 1
+          },
+          "unknown": {
+            "exact": 0,
+            "not_exact": 0,
+            "unknown": 11
+          }
+        },
+        "per_class": {
+          "exact": {
+            "precision": 0.9411764705882353,
+            "recall": 0.9411764705882353,
+            "f1": 0.9411764705882353,
+            "support": 17
+          },
+          "not_exact": {
+            "precision": 1.0,
+            "recall": 0.3333333333333333,
+            "f1": 0.5,
+            "support": 3
+          },
+          "unknown": {
+            "precision": 0.8461538461538461,
+            "recall": 1.0,
+            "f1": 0.9166666666666666,
+            "support": 11
+          }
+        }
+      },
+      "constraints": {
+        "total": 20,
+        "valid": 20,
+        "correct": 19,
+        "coverage": 1.0,
+        "accuracy": 0.95,
+        "end_to_end_accuracy": 0.95,
+        "macro_f1": 0.9430199430199431,
+        "confusion_matrix": {
+          "yes": {
+            "yes": 6,
+            "no": 0,
+            "unknown": 1
+          },
+          "no": {
+            "yes": 0,
+            "no": 0,
+            "unknown": 0
+          },
+          "unknown": {
+            "yes": 0,
+            "no": 0,
+            "unknown": 13
+          }
+        },
+        "per_class": {
+          "yes": {
+            "precision": 1.0,
+            "recall": 0.8571428571428571,
+            "f1": 0.923076923076923,
+            "support": 7
+          },
+          "no": {
+            "precision": 0,
+            "recall": 0,
+            "f1": 0,
+            "support": 0
+          },
+          "unknown": {
+            "precision": 0.9285714285714286,
+            "recall": 1.0,
+            "f1": 0.962962962962963,
+            "support": 13
+          }
+        }
+      },
+      "error_counts": {
+        "operation_mismatch": 2,
+        "operation_1_to_2": 2,
+        "full_match_mismatch": 3,
+        "constraint_mismatch": 1,
+        "false_exact": 1
+      },
+      "errors": [
+        {
+          "pair_id": "13:5",
+          "platform": "Яндекс Исполнители",
+          "query": "Срочный вызов сантехника",
+          "name": "Виталий П.",
+          "raw_text": "4.9 191 оценка Паспорт проверен Даёт гарантию Виталий П. Санкт-Петербург Демонтаж ванны от 3000 ₽ Ещё 27 услуг Телефон Чат Предложить заказ",
+          "gold_operation": "1",
+          "llm_operation": "2",
+          "gold_reason": "Подтверждена смежная сантехническая работа, но вызов не указан.",
+          "llm_reason": "Упоминается демонтаж ванны как конкретная услуга сантехника.",
+          "gold_full_match": "not_exact",
+          "llm_full_match": "unknown",
+          "constraint_errors": [],
+          "types": [
+            "operation_mismatch",
+            "operation_1_to_2",
+            "full_match_mismatch"
+          ]
+        },
+        {
+          "pair_id": "22:3",
+          "platform": "Яндекс Исполнители",
+          "query": "Установка смесителя в Санкт-Петербурге",
+          "name": "Олег Грипас",
+          "raw_text": "4.9 48 оценок Паспорт проверен Олег Грипас Санкт-Петербург и Ленинградская область Олег, мастер-универсал Работаю в этой сфере шестой год, оказываю широкий спектр услуг! В основном с опыт... Читать ещё Установка смесителя от 1500 ₽ Ещё 15 услуг Телефон Чат Предложить заказ",
+          "gold_operation": "2",
+          "llm_operation": "2",
+          "gold_reason": "В описании явно указана услуга",
+          "llm_reason": "Упоминается установка смесителя как конкретная услуга.",
+          "gold_full_match": "exact",
+          "llm_full_match": "unknown",
+          "constraint_errors": [
+            {
+              "key": "city",
+              "gold": "yes",
+              "llm": "unknown"
+            }
+          ],
+          "types": [
+            "full_match_mismatch"
+          ]
+        },
+        {
+          "pair_id": "3:1",
+          "platform": "Яндекс Исполнители",
+          "query": "Замена труб водоснабжения",
+          "name": "Владимир С.",
+          "raw_text": "7 оценок Организация проверена Работает по договору Владимир С. Санкт-Петербург и Ленинградская область Приветствую, меня зовут Владимир, я сантехник с 23-летним стажем, я со своей бригадой мастеров выполняю... Читать ещё Оказываю все виды сантехнических услуг. Звоните, всегда на связи! Скидка 15% Скидка для клиентов с Яндекс. Услуг Монтаж сантехнических и отопительных труб от 3000 ₽ Оказываю все виды сантехнических услуг. Звоните, всегда на связи! Ещё 19 услуг Телефон Чат Предложить заказ",
+          "gold_operation": "1",
+          "llm_operation": "2",
+          "gold_reason": "Монтаж труб — смежная операция на соответствующем объекте; замена не указана.",
+          "llm_reason": "Исполнитель прямо предлагает все виды сантехнических услуг, включая замену труб водоснабжения.",
+          "gold_full_match": "not_exact",
+          "llm_full_match": "exact",
+          "constraint_errors": [],
+          "types": [
+            "operation_mismatch",
+            "operation_1_to_2",
+            "full_match_mismatch",
+            "false_exact"
+          ]
+        }
+      ]
+    }
+  }
+}
