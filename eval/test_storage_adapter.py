@@ -1,5 +1,6 @@
 
 import json
+import os
 import sqlite3
 import unittest
 
@@ -9,6 +10,7 @@ from contextlib import closing
 
 from score_cards import score_pair
 from storage_adapter import load_jobs, save_annotation
+from demo.render_dashboard import score_section
 
 
 class FakeClient:
@@ -45,7 +47,7 @@ def fake_request_stage(
 class TestStorageAdapter(unittest.TestCase):
 
     def setUp(self):
-        path = Path("/tmp/spb-integration.sqlite")
+        path = Path(os.environ.get("CASE01_TEST_DB", "/tmp/spb-integration.sqlite"))
 
         if not path.is_file():
             self.skipTest("Нет интеграционной БД")
@@ -56,6 +58,7 @@ class TestStorageAdapter(unittest.TestCase):
         with closing(sqlite3.connect(path)) as source:
             source.backup(self.db)
 
+        self.db.executescript(Path(__file__).with_name("schema.sql").read_text(encoding="utf-8"))
         self.db.execute("PRAGMA foreign_keys = ON")
 
         self.db.execute("DELETE FROM annotation_constraint")
@@ -89,14 +92,17 @@ class TestStorageAdapter(unittest.TestCase):
             )
 
     def test_load_jobs(self):
-        self.assertEqual(len(self.jobs), 235)
+        expected = self.count("pair")
+        self.assertGreater(expected, 0)
+        self.assertEqual(len(self.jobs), expected)
 
     def test_unique_pairs(self):
         ids = [job[2]["pair_id"] for job in self.jobs]
         self.assertEqual(len(ids), len(set(ids)))
 
     def test_source_records(self):
-        self.assertEqual(self.count("source_record"), 47)
+        expected = self.db.execute("SELECT COUNT(DISTINCT snapshot_id) FROM pair").fetchone()[0]
+        self.assertEqual(self.count("source_record"), expected)
 
     def test_repeat_load(self):
         before = self.count("source_record")
@@ -150,6 +156,19 @@ class TestStorageAdapter(unittest.TestCase):
     def test_qwen_scores_view(self):
         self.score(self.jobs[0])
         self.assertEqual(self.count("qwen_scores"), 1)
+
+    def test_dashboard_links_score_to_pair(self):
+        pair_id = self.jobs[0][2]["pair_id"]
+        self.assertIn("пока нет результатов", score_section(self.db, self.client.model))
+        self.score(self.jobs[0])
+        html = score_section(self.db, self.client.model)
+        self.assertIn(f"Пар с валидной оценкой: 1/{len(self.jobs)}.", html)
+        self.assertIn(f"<td>{pair_id}</td>", html)
+        self.assertIn("<td>unknown</td>", html)
+        self.db.execute("UPDATE annotation SET validation_status='retried_valid' WHERE pair_id=?", (pair_id,))
+        self.assertIn(f"Пар с валидной оценкой: 1/{len(self.jobs)}.",
+                      score_section(self.db, self.client.model))
+        self.assertIn("пока нет результатов", score_section(self.db, "qwen3:8b"))
 
     def test_pair_id_preserved(self):
         job = self.jobs[0]

@@ -75,7 +75,7 @@ def check_raw(folder, entry):
         check(digest.hexdigest() == entry["raw_sha256"], f"{query}: не совпадает SHA-256 {raw}")
 
 
-def check_attempt(folder, entry):
+def check_attempt(folder, entry, *, verify_raw=True):
     check(isinstance(entry, dict) and present(entry.get("query")), "Запись журнала без запроса")
     query = entry["query"]
     status = entry["status"]
@@ -113,7 +113,8 @@ def check_attempt(folder, entry):
               status == "ok" and isinstance(ranks, list) and ranks and
               all(type(rank) is int and rank > 0 for rank in ranks) and ranks == sorted(set(ranks)),
               f"{query}: неверные позиции карточек без имени")
-    check_raw(folder, entry)
+    if verify_raw:
+        check_raw(folder, entry)
 
 
 def check_cards(query, record, unnamed):
