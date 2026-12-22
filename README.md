@@ -96,7 +96,7 @@
 
 * **Парсер (`parser/`)**: CMake и компилятор C++ — подробнее в [parser/README-parser.md](https://www.google.com/search?q=parser%2FREADME-parser.md).
 
-* **LLM-оценка (`eval/`)**: запущенная Ollama с моделью (например, `qwen3:8b`) — подробнее в [eval/README.md](https://www.google.com/search?q=eval%2FREADME.md).
+* **LLM-оценка (`eval/`)**: запущенная Ollama с моделью (например, `qwen3:8b`) — подробнее в [eval/README.md](eval/README.md).
 
 * **Excel-конвертация (`xlsx_to_jsonl.py` / `export_blind.py`)**: см. [storage/README-blind.md](https://www.google.com/search?q=storage%2FREADME-blind.md).
 
@@ -170,6 +170,8 @@ python3 storage/import_annotations.py \
 
 ### 6. Автоматическая оценка через Qwen
 
+[Сравнение до и после проверки доказательств](reports/qwen_review.md) основано на ответах первого прогона и 61 паре с gold. Для выполнения обновлённого кода скопируйте весь каталог `eval/`, включая `evidence.py`. Инструкции по воспроизведению есть в [eval/README.md](eval/README.md).
+
 ```
 python3 eval/run_scoring.py \
   --db data/project.sqlite \
@@ -178,7 +180,7 @@ python3 eval/run_scoring.py \
 
 ```
 
-> Примечание: в текущей версии `eval/run_scoring.py` флаг `--dry-run` всё равно может изменять БД, а таймаут запроса по умолчанию составляет 30 с (подробнее см. [eval/README.md](https://www.google.com/search?q=eval%2FREADME.md) и `eval/run_batch.py`).
+С флагом `--dry-run` скрипт открывает базу только для чтения и не вызывает модель. Таймаут по умолчанию — 90 секунд. Для запуска на копии и сверки всех 235 пар см. [инструкцию по оценке](eval/README.md).
 
 ### 7. Тестирование
 
@@ -188,9 +190,9 @@ python3 -m unittest discover -s eval -p "test_*.py" -v
 
 ```
 
-* Интеграционные тесты `eval/test_storage_adapter.py` используют локальную копию `/tmp/spb-integration.sqlite` (и пропускаются, если файл отсутствует).
+* Интеграционные тесты `eval/test_storage_adapter.py` создают базу в памяти. Через `CASE01_TEST_DB` можно указать внешнюю базу для проверки на её копии.
 
-* Логи последних прогонов сохранены в `data/first_slice/logs/eval_tests.log` (13/13 OK) и `data/first_slice/logs/storage_tests.log` (33/33 OK). Исходные файлы `test_*.py` для `storage/` в текущий срез репозитория не включены.
+* Логи предыдущих прогонов сохранены в `data/first_slice/logs/eval_tests.log` (13/13 OK) и `data/first_slice/logs/storage_tests.log` (33/33 OK). Исходные файлы `test_*.py` для `storage/` в текущий срез репозитория не включены.
 
 ## Текущие результаты данных
 
@@ -234,11 +236,9 @@ python3 -m unittest discover -s eval -p "test_*.py" -v
 
 * **2ГИС**: используется оффлайн-импорт ранее сохранённых HTML. В органике встречаются магазины вместо исполнителей и несколько филиалов одной сети в топ-5.
 
+* **Оценка первого среза**. Сохранены [согласие разметчиков](reports/agreement.json), [gold для 61 пары](data/annotations/gold_final.jsonl), [сверка Qwen с gold](reports/evaluation_final.json) и [разбор 12 расхождений](reports/qwen_errors.md). Сверка основана на 235 ответах прогона от 20 декабря.
+
 * **В процессе / предстоит добавить**:
-
-  * слепая двойная ручная разметка 61 пары, расчёт согласия / Cohen's κ и формирование `gold`;
-
-  * полноценный прогон реальной LLM (Qwen) по всему срезу, сверка с `gold` и разбор 10–15 ошибок (пока проверена только интеграция с имитацией ответов модели);
 
   * Часть 2 (Big Data): расширение до 100–200 сценариев, автоматический сбор за ≥3 даты, инкрементальные батч-счётчики, замеры времени и пиковой памяти;
 
@@ -254,6 +254,6 @@ python3 -m unittest discover -s eval -p "test_*.py" -v
 
 * [Документация слепой разметки](https://www.google.com/search?q=storage%2FREADME-blind.md)
 
-* [Документация LLM-оценки (Qwen)](https://www.google.com/search?q=eval%2FREADME.md)
+* [Документация LLM-оценки (Qwen)](eval/README.md)
 
 * [Сводка повторного среза](https://www.google.com/search?q=data%2Frepeat_slice%2FREADME.md)
