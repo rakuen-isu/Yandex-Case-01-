@@ -9,7 +9,8 @@ from datetime import date
 from pathlib import Path
 from urllib.parse import urlsplit
 
-ROOT = Path(__file__).resolve().parents[1]
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "storage"))
 
@@ -18,37 +19,12 @@ from storage.import_snapshot import map_status
 from storage.url_utils import normalize_url
 
 METADATA = ROOT / "data/first_slice/scenario_metadata.json"
-SCHEMA = Path(__file__).with_name("schema.sql")
-COUNTER_SQL = """
-INSERT INTO serp_counter
-SELECT batch_id, query_type, COUNT(*),
-       SUM(status='ok'), SUM(status='empty'),
-       SUM(status='ok' AND organic BETWEEN 1 AND 4),
-       SUM(status='ok' AND organic=0),
-       SUM(status='download_error'), SUM(status='parse_error'),
-       SUM(organic), SUM(ads), SUM(organic-json_array_length(profiles))
-FROM serp_fact WHERE batch_id=?
-GROUP BY batch_id, query_type
-"""
-OVERLAP_SQL = """
-INSERT INTO serp_overlap
-SELECT min(a.batch_id, b.batch_id), max(a.batch_id, b.batch_id), a.query,
-       (SELECT COUNT(*) FROM json_each(a.profiles) AS x
-        JOIN json_each(b.profiles) AS y ON x.value=y.value),
-       (SELECT COUNT(*) FROM (
-            SELECT value FROM json_each(a.profiles)
-            UNION SELECT value FROM json_each(b.profiles)
-        ))
-FROM serp_fact AS a
-JOIN serp_fact AS b USING (query, city, category, source_url)
-JOIN serp_batch AS ba ON ba.batch_id=a.batch_id
-JOIN serp_batch AS bb ON bb.batch_id=b.batch_id AND ba.provenance=bb.provenance
-LEFT JOIN serp_experiment AS ea ON ea.batch_id=a.batch_id
-LEFT JOIN serp_experiment AS eb ON eb.batch_id=b.batch_id
-WHERE a.batch_id=? AND b.batch_id<>a.batch_id
-  AND ea.anchor_date IS eb.anchor_date
-  AND a.status IN ('ok','empty') AND b.status IN ('ok','empty')
-"""
+SCHEMA = HERE / "schema.sql"
+SQL_DIR = HERE / "sql"
+
+
+def read_sql(name):
+    return (SQL_DIR / name).read_text(encoding="utf-8")
 
 
 def scenario_types():
@@ -126,19 +102,26 @@ def update(db, sources, provenance, rebuild=False):
     """Пересчитывает счётчики только изменённых партий и связи с ними."""
     query_types = scenario_types()
     types_version = json.dumps(query_types, sort_keys=True).encode()
+    delete_batches_by_provenance = read_sql("delete_batches_by_provenance.sql")
+    select_batch = read_sql("select_batch.sql")
+    delete_batch = read_sql("delete_batch.sql")
+    insert_batch = read_sql("insert_batch.sql")
+    insert_experiment = read_sql("insert_experiment.sql")
+    insert_fact = read_sql("insert_fact.sql")
+    insert_counter = read_sql("insert_counter.sql")
+    insert_overlap = read_sql("insert_overlap.sql")
     changed = 0
     with db:
         db.execute("BEGIN IMMEDIATE")
         if rebuild:
-            db.execute("DELETE FROM serp_batch WHERE provenance=?", (provenance,))
+            db.execute(delete_batches_by_provenance, (provenance,))
         for batch_id, folder in sources:
             result_bytes, log_bytes = batch_files(folder)
             manifest = folder / "experiment.json"
             experiment_bytes = manifest.read_bytes() if manifest.exists() else None
             fingerprint = hashlib.sha256(b"\0".join(
                 (result_bytes, log_bytes, types_version, experiment_bytes or b""))).hexdigest()
-            old = db.execute("SELECT provenance, round_date, fingerprint FROM serp_batch WHERE batch_id=?",
-                             (batch_id,)).fetchone()
+            old = db.execute(select_batch, (batch_id,)).fetchone()
             if old:
                 check(old[:2] == (provenance, folder.name), f"{batch_id}: изменилось происхождение партии")
                 if old[2] == fingerprint:
@@ -146,15 +129,13 @@ def update(db, sources, provenance, rebuild=False):
             rows = read_batch(folder, provenance, query_types, result_bytes, log_bytes)
             experiment = experiment_info(folder, provenance, experiment_bytes)
             if old:
-                db.execute("DELETE FROM serp_batch WHERE batch_id=?", (batch_id,))
-            db.execute("INSERT INTO serp_batch VALUES (?, ?, ?, ?)",
-                       (batch_id, provenance, folder.name, fingerprint))
+                db.execute(delete_batch, (batch_id,))
+            db.execute(insert_batch, (batch_id, provenance, folder.name, fingerprint))
             if experiment:
-                db.execute("INSERT INTO serp_experiment VALUES (?, ?, ?, ?)", (batch_id, *experiment))
-            db.executemany("INSERT INTO serp_fact VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
-                           ((batch_id, *row) for row in rows))
-            db.execute(COUNTER_SQL, (batch_id,))
-            db.execute(OVERLAP_SQL, (batch_id,))
+                db.execute(insert_experiment, (batch_id, *experiment))
+            db.executemany(insert_fact, ((batch_id, *row) for row in rows))
+            db.execute(insert_counter, (batch_id,))
+            db.execute(insert_overlap, (batch_id,))
             changed += len(rows)
     return changed
 
