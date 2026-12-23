@@ -5,7 +5,7 @@
 """
 import re
 
-VERSION = "evidence-1.0"
+VERSION = "evidence-1.1"
 
 
 def rx(pattern):
@@ -59,6 +59,33 @@ OBJECTS = (
 )
 
 
+PIPE_LAYING = rx(r"\bпрокладк(?:а|и|у|е|ой)\s+(?:водопровод\w*\s+)?(?:труб\w*|водопровод\w*)\b")
+HOOKUP = rx(r"\b(?:подключ\w*|монтаж\w*|установ\w*|монтир\w*|подсоедин\w*|соединя\w*)\b")
+DEVICES = (
+    rx(r"\b(?:стиральн\w*|стиралк\w*|сма)\b"),
+    rx(r"\b(?:посудомоечн\w*|посудомо[йе]\w*|пмм)\b"),
+)
+
+
+def related_repair(text, obj):
+    """Ремонт нужной машины и монтаж другой не доказывают её подключение."""
+    wanted, other = DEVICES if DEVICES[0].search(obj) else DEVICES[::-1]
+    repair = None
+    other_install = False
+    for part in re.split(r"[.!?;·|\n]+", text):
+        if HOOKUP.search(part):
+            # Совместное перечисление, местоимение или неявный объект:
+            # не переопределяем вывод модели при неоднозначной привязке.
+            if wanted.search(part) or not other.search(part):
+                return None
+            other_install = True
+        elif wanted.search(part):
+            start = re.search(r"\bремонт(?:а|у|ом|е|ируем|ирую)?\b", part, re.I)
+            if start and wanted.search(part, start.end()):
+                repair = part[start.start():].strip()
+    return repair if other_install else None
+
+
 def check_operation(card, action, obj, op):
     text = body(card)
     score = op["operation_score"]
@@ -85,27 +112,39 @@ def check_operation(card, action, obj, op):
     if score == 1 and action.casefold() == "ремонт" and MACHINE.fullmatch(obj):
         stem = obj.casefold().split()[0][:-2]
         explicit = re.search(r"\bремонт\s+" + re.escape(stem) +
-                             r"(?:ой|ых)\s+машин(?:ы)?(?=\s*[·|])", text, re.I)
-        if explicit and not re.search(r"\b(?:не|нет|только|кроме|запчаст\w*|без)\b", text, re.I):
+                             r"(?:ой|ых)\s+машин(?:ы)?(?=\s*(?:[·|;]|[.]?\s*\Z))", text, re.I)
+        if explicit and not re.search(
+                r"\b(?:не|нет|только|кроме|запчаст\w*|курс\w*|обучени\w*|ваканси\w*|ищу|нужен|без)\b", text, re.I):
             return change(2, "Ремонт нужной техники прямо указан в перечне услуг.", explicit.group())
+    # Для замены без указания прибора нет оснований даже для оценки 1.
+    target = next((pattern for key, pattern in OBJECTS if key.search(obj)), None)
+    generic = GENERIC_MOUNT.search(text)
+    if (target and generic and not target.search(text) and REPLACE.search(action)
+            and not REPLACE.search(text)):
+        return change("unknown", "Общий монтаж не подтверждает замену или тип прибора.")
     if score != 2:
         return op
+
+    if action.casefold() == "подключение" and MACHINE.fullmatch(obj):
+        repair = related_repair(text, obj)
+        if repair:
+            return change(1, "Для нужной техники указан ремонт. Установка относится к другой машине.", repair)
+
 
     # Если объявлен только отдельный вид работ, вызов мастера остаётся неподтверждённым.
     service = FIXTURE.search(text)
     if "вызов" in action.casefold() and service and not PLUMBER.search(text):
         return change(1, "Указана смежная работа. Вызов сантехника не подтверждён.", service.group())
 
-    target = next((pattern for key, pattern in OBJECTS if key.search(obj)), None)
     if target is None:
         return op
-    generic = GENERIC_MOUNT.search(text)
-    if generic and not target.search(text):
-        if INSTALL.search(action):
-            return change(1, "Указан общий монтаж сантехники. Конкретный прибор не назван.", generic.group())
-        if REPLACE.search(action) and not REPLACE.search(text):
-            return change("unknown", "Общий монтаж не подтверждает замену или тип прибора.")
+    if generic and not target.search(text) and INSTALL.search(action):
+        return change(1, "Указан общий монтаж сантехники. Конкретный прибор не назван.", generic.group())
     if REPLACE.search(action) and not REPLACE.search(text):
+        laying = PIPE_LAYING.search(text)
+        if laying and re.search(r"\bтруб", obj, re.I) and not re.search(
+                r"\b(?:демонтаж\w*|сняти\w*|вместо|обновлени\w*|стар\w*)\b", text, re.I):
+            return change(1, "Указана прокладка труб. Замена существующих труб не подтверждена.", laying.group())
         for part in re.split(r"[.!?;\n]+", text):
             if INSTALL.search(part) and target.search(part):
                 return change(1, "Монтаж на нужном объекте подтверждён. Замена не указана.", part.strip())

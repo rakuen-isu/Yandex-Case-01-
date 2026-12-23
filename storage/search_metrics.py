@@ -1,5 +1,6 @@
 
 import argparse
+import hashlib
 import json
 import sqlite3
 
@@ -53,6 +54,33 @@ def select_identity(db, annotator_id=None):
         )
 
     return dict(rows[0])
+
+
+def score_metadata(db, identity):
+    # В одной базе могут быть попытки разных запусков одной модели.
+    if not db.execute(
+        "SELECT 1 FROM sqlite_master WHERE type='table' AND name='llm_attempt'"
+    ).fetchone():
+        return {}
+
+    name, _, run = identity["annotator_id"].rpartition("/")
+    attempts = db.execute("""
+        SELECT DISTINCT settings_json FROM llm_attempt
+        WHERE stage = 'score' AND annotator_id = ?
+          AND model_version = ? AND rubric_version = ? AND prompt_version = ?
+          AND validation_status IN ('valid', 'retried_valid')
+    """, (name, identity["model_version"], identity["rubric_version"],
+          "score-" + identity["prompt_version"]))
+
+    for (raw,) in attempts:
+        settings = json.loads(raw)
+        # Тот же идентификатор, что в eval/storage_adapter.py.
+        key = [identity["prompt_version"], identity["rubric_version"],
+               identity["model_version"], settings]
+        canonical = json.dumps(key, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
+        if hashlib.sha256(canonical.encode()).hexdigest()[:16] == run:
+            return {k: settings[k] for k in ("postprocess", "archive_sha256") if k in settings}
+    return {}
 
 
 def load_snapshots(db, date, identity):
@@ -225,6 +253,26 @@ def summarize(rows):
     return result
 
 
+def common_metrics(rows):
+    queries = {}
+    for row in rows:
+        available = queries.setdefault(row["platform"], set())
+        if row["available"] and row["operation"] is not None and row["full_match"] is not None:
+            available.add(row["query"])
+
+    common = set.intersection(*queries.values()) if queries else set()
+    if not common:
+        return [], {}
+
+    return sorted(common), {
+        platform: summarize([
+            row for row in rows
+            if row["platform"] == platform and row["query"] in common
+        ])
+        for platform in sorted(queries)
+    }
+
+
 def calculate_jaccard(rows, repeat_root, repeat_date):
     index = {
         (r["platform"], r["query"]): r
@@ -369,11 +417,15 @@ def main():
             rows, args.repeat_root, args.repeat_date
         )
 
+        common, paired = common_metrics(rows)
         report = {
             "date": args.date,
             "repeat_date": args.repeat_date,
             "annotation_identity": identity,
             "annotation_source": "llm",
+            **score_metadata(db, identity),
+            "common_queries": common,
+            "by_platform_common": paired,
             "repeat_source": "saved_result_json",
             "denominator": 5,
             "overall": summarize(rows),

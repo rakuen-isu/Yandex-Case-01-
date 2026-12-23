@@ -2,12 +2,91 @@
   "date": "2026-12-20",
   "repeat_date": "2026-12-21",
   "annotation_identity": {
-    "annotator_id": "ollama:qwen3:8b/47cf0a7b51c1f20c",
+    "annotator_id": "ollama:qwen3:8b/5decc4f9e3d9dfa2",
     "rubric_version": "1.1",
     "model_version": "qwen3:8b@500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
     "prompt_version": "4.2.1-75fb2bb3d54d"
   },
   "annotation_source": "llm",
+  "postprocess": "evidence-1.1",
+  "archive_sha256": "6150cd27ce44047f8b0b724b93107bffb7fb01f6a32fe14d26fc538f77048eb3",
+  "common_queries": [
+    "Вызов сантехника",
+    "Замена смесителя",
+    "Замена труб водоснабжения",
+    "Подключение посудомоечной машины",
+    "Подключение стиральной машины",
+    "Ремонт стиральной машины",
+    "Сантехник для дачи",
+    "Сантехник для частного дома",
+    "Сантехник круглосуточно",
+    "Сантехник на дом",
+    "Сантехник недорого",
+    "Срочная установка смесителя",
+    "Срочный вызов сантехника",
+    "Услуги сантехника",
+    "Услуги сантехника в Санкт-Петербурге",
+    "Установка ванны",
+    "Установка ванны недорого",
+    "Установка смесителя",
+    "Установка смесителя Grohe в Санкт-Петербурге",
+    "Установка смесителя в СПб",
+    "Установка смесителя в Санкт-Петербурге",
+    "Установка счётчиков воды",
+    "Устранение засора раковины"
+  ],
+  "by_platform_common": {
+    "2ГИС": {
+      "snapshots": 23,
+      "available": 23,
+      "availability": 1.0,
+      "statuses": {
+        "ok": 23
+      },
+      "organic_cards": 115,
+      "ads_cards": 80,
+      "short_top5": 0,
+      "scored_snapshots": 23,
+      "missing_annotations": 0,
+      "operation": {
+        "lower": 0.06956521739130435,
+        "upper": 0.6608695652173913,
+        "hit": 0.13043478260869565,
+        "hit_upper": 0.6956521739130435
+      },
+      "full_match": {
+        "lower": 0.043478260869565216,
+        "upper": 0.6608695652173913,
+        "hit": 0.043478260869565216,
+        "hit_upper": 0.6956521739130435
+      }
+    },
+    "Яндекс Исполнители": {
+      "snapshots": 23,
+      "available": 23,
+      "availability": 1.0,
+      "statuses": {
+        "ok": 23
+      },
+      "organic_cards": 115,
+      "ads_cards": 0,
+      "short_top5": 0,
+      "scored_snapshots": 23,
+      "missing_annotations": 0,
+      "operation": {
+        "lower": 0.9130434782608696,
+        "upper": 0.9130434782608696,
+        "hit": 1,
+        "hit_upper": 1
+      },
+      "full_match": {
+        "lower": 0.5826086956521739,
+        "upper": 0.9130434782608696,
+        "hit": 0.782608695652174,
+        "hit_upper": 1
+      }
+    }
+  },
   "repeat_source": "saved_result_json",
   "denominator": 5,
   "overall": {
@@ -24,16 +103,16 @@
     "scored_snapshots": 47,
     "missing_annotations": 0,
     "operation": {
-      "lower": 0.8425531914893617,
-      "upper": 0.8723404255319149,
-      "hit": 1,
-      "hit_upper": 1
+      "lower": 0.5021276595744681,
+      "upper": 0.7914893617021277,
+      "hit": 0.574468085106383,
+      "hit_upper": 0.851063829787234
     },
     "full_match": {
-      "lower": 0.49361702127659574,
-      "upper": 0.8,
-      "hit": 0.6382978723404256,
-      "hit_upper": 0.9361702127659575
+      "lower": 0.30638297872340425,
+      "upper": 0.7914893617021277,
+      "hit": 0.40425531914893614,
+      "hit_upper": 0.851063829787234
     }
   },
   "by_platform": {
@@ -51,16 +130,16 @@
       "scored_snapshots": 23,
       "missing_annotations": 0,
       "operation": {
-        "lower": 0.7130434782608696,
-        "upper": 0.7739130434782608,
-        "hit": 1,
-        "hit_upper": 1
+        "lower": 0.06956521739130435,
+        "upper": 0.6608695652173913,
+        "hit": 0.13043478260869565,
+        "hit_upper": 0.6956521739130435
       },
       "full_match": {
-        "lower": 0.391304347826087,
-        "upper": 0.6260869565217392,
-        "hit": 0.5217391304347826,
-        "hit_upper": 0.8695652173913043
+        "lower": 0.043478260869565216,
+        "upper": 0.6608695652173913,
+        "hit": 0.043478260869565216,
+        "hit_upper": 0.6956521739130435
       }
     },
     "Яндекс Исполнители": {
@@ -76,14 +155,14 @@
       "scored_snapshots": 24,
       "missing_annotations": 0,
       "operation": {
-        "lower": 0.9666666666666667,
-        "upper": 0.9666666666666667,
+        "lower": 0.9166666666666666,
+        "upper": 0.9166666666666666,
         "hit": 1,
         "hit_upper": 1
       },
       "full_match": {
-        "lower": 0.5916666666666667,
-        "upper": 0.9666666666666667,
+        "lower": 0.5583333333333333,
+        "upper": 0.9166666666666666,
         "hit": 0.75,
         "hit_upper": 1
       }
@@ -104,16 +183,16 @@
         "scored_snapshots": 8,
         "missing_annotations": 0,
         "operation": {
-          "lower": 0.65,
-          "upper": 0.8,
-          "hit": 1,
-          "hit_upper": 1
+          "lower": 0.07500000000000001,
+          "upper": 0.7,
+          "hit": 0.25,
+          "hit_upper": 0.75
         },
         "full_match": {
           "lower": 0.0,
-          "upper": 0.65,
+          "upper": 0.7,
           "hit": 0,
-          "hit_upper": 1
+          "hit_upper": 0.75
         }
       },
       "general_service": {
@@ -129,16 +208,16 @@
         "scored_snapshots": 3,
         "missing_annotations": 0,
         "operation": {
-          "lower": 0.4666666666666667,
-          "upper": 0.5333333333333333,
-          "hit": 1,
+          "lower": 0.0,
+          "upper": 0.8666666666666667,
+          "hit": 0,
           "hit_upper": 1
         },
         "full_match": {
-          "lower": 0.4,
-          "upper": 0.4666666666666667,
-          "hit": 0.6666666666666666,
-          "hit_upper": 0.6666666666666666
+          "lower": 0.0,
+          "upper": 0.8666666666666667,
+          "hit": 0,
+          "hit_upper": 1
         }
       },
       "object_or_brand": {
@@ -155,10 +234,10 @@
         "scored_snapshots": 1,
         "missing_annotations": 0,
         "operation": {
-          "lower": 1.0,
-          "upper": 1.0,
-          "hit": 1,
-          "hit_upper": 1
+          "lower": 0.0,
+          "upper": 0.0,
+          "hit": 0,
+          "hit_upper": 0
         },
         "full_match": {
           "lower": 0.0,
@@ -180,16 +259,16 @@
         "scored_snapshots": 11,
         "missing_annotations": 0,
         "operation": {
-          "lower": 0.8,
-          "upper": 0.8,
-          "hit": 1,
-          "hit_upper": 1
+          "lower": 0.09090909090909091,
+          "upper": 0.6363636363636364,
+          "hit": 0.09090909090909091,
+          "hit_upper": 0.6363636363636364
         },
         "full_match": {
-          "lower": 0.7090909090909091,
-          "upper": 0.7090909090909091,
-          "hit": 0.9090909090909091,
-          "hit_upper": 0.9090909090909091
+          "lower": 0.09090909090909091,
+          "upper": 0.6363636363636364,
+          "hit": 0.09090909090909091,
+          "hit_upper": 0.6363636363636364
         }
       }
     },
@@ -207,14 +286,14 @@
         "scored_snapshots": 8,
         "missing_annotations": 0,
         "operation": {
-          "lower": 0.95,
-          "upper": 0.95,
+          "lower": 0.9,
+          "upper": 0.9,
           "hit": 1,
           "hit_upper": 1
         },
         "full_match": {
           "lower": 0.125,
-          "upper": 0.95,
+          "upper": 0.9,
           "hit": 0.5,
           "hit_upper": 1
         }
@@ -282,14 +361,14 @@
         "scored_snapshots": 11,
         "missing_annotations": 0,
         "operation": {
-          "lower": 0.9818181818181818,
-          "upper": 0.9818181818181818,
+          "lower": 0.9090909090909091,
+          "upper": 0.9090909090909091,
           "hit": 1,
           "hit_upper": 1
         },
         "full_match": {
-          "lower": 0.9636363636363636,
-          "upper": 0.9818181818181818,
+          "lower": 0.8909090909090909,
+          "upper": 0.9090909090909091,
           "hit": 1,
           "hit_upper": 1
         }
@@ -471,26 +550,26 @@
       ],
       "operation_counts": {
         "0": 0,
-        "1": 0,
-        "2": 5,
-        "unknown": 0
+        "1": 2,
+        "2": 0,
+        "unknown": 3
       },
       "full_match_counts": {
-        "exact": 5,
-        "not_exact": 0,
-        "unknown": 0
+        "exact": 0,
+        "not_exact": 2,
+        "unknown": 3
       },
       "missing_annotations": 0,
       "operation": {
-        "lower": 1.0,
-        "upper": 1.0,
-        "hit": 1,
+        "lower": 0.0,
+        "upper": 0.6,
+        "hit": 0,
         "hit_upper": 1
       },
       "full_match": {
-        "lower": 1.0,
-        "upper": 1.0,
-        "hit": 1,
+        "lower": 0.0,
+        "upper": 0.6,
+        "hit": 0,
         "hit_upper": 1
       }
     },
@@ -516,25 +595,25 @@
       "operation_counts": {
         "0": 0,
         "1": 0,
-        "2": 5,
-        "unknown": 0
+        "2": 0,
+        "unknown": 5
       },
       "full_match_counts": {
-        "exact": 5,
+        "exact": 0,
         "not_exact": 0,
-        "unknown": 0
+        "unknown": 5
       },
       "missing_annotations": 0,
       "operation": {
-        "lower": 1.0,
+        "lower": 0.0,
         "upper": 1.0,
-        "hit": 1,
+        "hit": 0,
         "hit_upper": 1
       },
       "full_match": {
-        "lower": 1.0,
+        "lower": 0.0,
         "upper": 1.0,
-        "hit": 1,
+        "hit": 0,
         "hit_upper": 1
       }
     },
@@ -558,27 +637,27 @@
         "https://2gis.ru/spb/firm/70000001119098963"
       ],
       "operation_counts": {
-        "0": 1,
-        "1": 1,
-        "2": 3,
-        "unknown": 0
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "unknown": 5
       },
       "full_match_counts": {
-        "exact": 3,
-        "not_exact": 2,
-        "unknown": 0
+        "exact": 0,
+        "not_exact": 0,
+        "unknown": 5
       },
       "missing_annotations": 0,
       "operation": {
-        "lower": 0.6,
-        "upper": 0.6,
-        "hit": 1,
+        "lower": 0.0,
+        "upper": 1.0,
+        "hit": 0,
         "hit_upper": 1
       },
       "full_match": {
-        "lower": 0.6,
-        "upper": 0.6,
-        "hit": 1,
+        "lower": 0.0,
+        "upper": 1.0,
+        "hit": 0,
         "hit_upper": 1
       }
     },
@@ -603,26 +682,26 @@
       ],
       "operation_counts": {
         "0": 0,
-        "1": 2,
-        "2": 3,
-        "unknown": 0
+        "1": 0,
+        "2": 0,
+        "unknown": 5
       },
       "full_match_counts": {
-        "exact": 3,
-        "not_exact": 2,
-        "unknown": 0
+        "exact": 0,
+        "not_exact": 0,
+        "unknown": 5
       },
       "missing_annotations": 0,
       "operation": {
-        "lower": 0.6,
-        "upper": 0.6,
-        "hit": 1,
+        "lower": 0.0,
+        "upper": 1.0,
+        "hit": 0,
         "hit_upper": 1
       },
       "full_match": {
-        "lower": 0.6,
-        "upper": 0.6,
-        "hit": 1,
+        "lower": 0.0,
+        "upper": 1.0,
+        "hit": 0,
         "hit_upper": 1
       }
     },
@@ -647,26 +726,26 @@
       ],
       "operation_counts": {
         "0": 0,
-        "1": 2,
-        "2": 3,
-        "unknown": 0
+        "1": 0,
+        "2": 0,
+        "unknown": 5
       },
       "full_match_counts": {
-        "exact": 3,
-        "not_exact": 2,
-        "unknown": 0
+        "exact": 0,
+        "not_exact": 0,
+        "unknown": 5
       },
       "missing_annotations": 0,
       "operation": {
-        "lower": 0.6,
-        "upper": 0.6,
-        "hit": 1,
+        "lower": 0.0,
+        "upper": 1.0,
+        "hit": 0,
         "hit_upper": 1
       },
       "full_match": {
-        "lower": 0.6,
-        "upper": 0.6,
-        "hit": 1,
+        "lower": 0.0,
+        "upper": 1.0,
+        "hit": 0,
         "hit_upper": 1
       }
     },
@@ -691,25 +770,25 @@
       ],
       "operation_counts": {
         "0": 0,
-        "1": 1,
-        "2": 4,
+        "1": 0,
+        "2": 5,
         "unknown": 0
       },
       "full_match_counts": {
-        "exact": 4,
-        "not_exact": 1,
+        "exact": 5,
+        "not_exact": 0,
         "unknown": 0
       },
       "missing_annotations": 0,
       "operation": {
-        "lower": 0.8,
-        "upper": 0.8,
+        "lower": 1.0,
+        "upper": 1.0,
         "hit": 1,
         "hit_upper": 1
       },
       "full_match": {
-        "lower": 0.8,
-        "upper": 0.8,
+        "lower": 1.0,
+        "upper": 1.0,
         "hit": 1,
         "hit_upper": 1
       }
@@ -734,26 +813,26 @@
         "https://2gis.ru/spb/firm/70000001119061197"
       ],
       "operation_counts": {
-        "0": 1,
-        "1": 1,
-        "2": 2,
-        "unknown": 1
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "unknown": 5
       },
       "full_match_counts": {
         "exact": 0,
-        "not_exact": 2,
-        "unknown": 3
+        "not_exact": 0,
+        "unknown": 5
       },
       "missing_annotations": 0,
       "operation": {
-        "lower": 0.4,
-        "upper": 0.6,
-        "hit": 1,
+        "lower": 0.0,
+        "upper": 1.0,
+        "hit": 0,
         "hit_upper": 1
       },
       "full_match": {
         "lower": 0.0,
-        "upper": 0.6,
+        "upper": 1.0,
         "hit": 0,
         "hit_upper": 1
       }
@@ -779,25 +858,25 @@
       ],
       "operation_counts": {
         "0": 0,
-        "1": 1,
-        "2": 1,
-        "unknown": 3
+        "1": 0,
+        "2": 0,
+        "unknown": 5
       },
       "full_match_counts": {
         "exact": 0,
-        "not_exact": 1,
-        "unknown": 4
+        "not_exact": 0,
+        "unknown": 5
       },
       "missing_annotations": 0,
       "operation": {
-        "lower": 0.2,
-        "upper": 0.8,
-        "hit": 1,
+        "lower": 0.0,
+        "upper": 1.0,
+        "hit": 0,
         "hit_upper": 1
       },
       "full_match": {
         "lower": 0.0,
-        "upper": 0.8,
+        "upper": 1.0,
         "hit": 0,
         "hit_upper": 1
       }
@@ -823,25 +902,25 @@
       ],
       "operation_counts": {
         "0": 0,
-        "1": 1,
-        "2": 3,
-        "unknown": 1
+        "1": 0,
+        "2": 1,
+        "unknown": 4
       },
       "full_match_counts": {
         "exact": 0,
-        "not_exact": 1,
-        "unknown": 4
+        "not_exact": 0,
+        "unknown": 5
       },
       "missing_annotations": 0,
       "operation": {
-        "lower": 0.6,
-        "upper": 0.8,
+        "lower": 0.2,
+        "upper": 1.0,
         "hit": 1,
         "hit_upper": 1
       },
       "full_match": {
         "lower": 0.0,
-        "upper": 0.8,
+        "upper": 1.0,
         "hit": 0,
         "hit_upper": 1
       }
@@ -867,25 +946,25 @@
       ],
       "operation_counts": {
         "0": 0,
-        "1": 1,
-        "2": 4,
-        "unknown": 0
+        "1": 0,
+        "2": 2,
+        "unknown": 3
       },
       "full_match_counts": {
         "exact": 0,
-        "not_exact": 1,
-        "unknown": 4
+        "not_exact": 0,
+        "unknown": 5
       },
       "missing_annotations": 0,
       "operation": {
-        "lower": 0.8,
-        "upper": 0.8,
+        "lower": 0.4,
+        "upper": 1.0,
         "hit": 1,
         "hit_upper": 1
       },
       "full_match": {
         "lower": 0.0,
-        "upper": 0.8,
+        "upper": 1.0,
         "hit": 0,
         "hit_upper": 1
       }
@@ -911,25 +990,25 @@
       ],
       "operation_counts": {
         "0": 0,
-        "1": 3,
-        "2": 1,
-        "unknown": 1
+        "1": 0,
+        "2": 0,
+        "unknown": 5
       },
       "full_match_counts": {
         "exact": 0,
-        "not_exact": 3,
-        "unknown": 2
+        "not_exact": 0,
+        "unknown": 5
       },
       "missing_annotations": 0,
       "operation": {
-        "lower": 0.2,
-        "upper": 0.4,
-        "hit": 1,
+        "lower": 0.0,
+        "upper": 1.0,
+        "hit": 0,
         "hit_upper": 1
       },
       "full_match": {
         "lower": 0.0,
-        "upper": 0.4,
+        "upper": 1.0,
         "hit": 0,
         "hit_upper": 1
       }
@@ -955,27 +1034,27 @@
       ],
       "operation_counts": {
         "0": 0,
-        "1": 0,
-        "2": 5,
+        "1": 5,
+        "2": 0,
         "unknown": 0
       },
       "full_match_counts": {
         "exact": 0,
-        "not_exact": 4,
-        "unknown": 1
+        "not_exact": 5,
+        "unknown": 0
       },
       "missing_annotations": 0,
       "operation": {
-        "lower": 1.0,
-        "upper": 1.0,
-        "hit": 1,
-        "hit_upper": 1
+        "lower": 0.0,
+        "upper": 0.0,
+        "hit": 0,
+        "hit_upper": 0
       },
       "full_match": {
         "lower": 0.0,
-        "upper": 0.2,
+        "upper": 0.0,
         "hit": 0,
-        "hit_upper": 1
+        "hit_upper": 0
       }
     },
     {
@@ -999,9 +1078,9 @@
       ],
       "operation_counts": {
         "0": 0,
-        "1": 0,
-        "2": 5,
-        "unknown": 0
+        "1": 2,
+        "2": 0,
+        "unknown": 3
       },
       "full_match_counts": {
         "exact": 0,
@@ -1010,9 +1089,9 @@
       },
       "missing_annotations": 0,
       "operation": {
-        "lower": 1.0,
-        "upper": 1.0,
-        "hit": 1,
+        "lower": 0.0,
+        "upper": 0.6,
+        "hit": 0,
         "hit_upper": 1
       },
       "full_match": {
@@ -1043,26 +1122,26 @@
       ],
       "operation_counts": {
         "0": 0,
-        "1": 3,
-        "2": 1,
-        "unknown": 1
+        "1": 0,
+        "2": 0,
+        "unknown": 5
       },
       "full_match_counts": {
-        "exact": 1,
-        "not_exact": 3,
-        "unknown": 1
+        "exact": 0,
+        "not_exact": 0,
+        "unknown": 5
       },
       "missing_annotations": 0,
       "operation": {
-        "lower": 0.2,
-        "upper": 0.4,
-        "hit": 1,
+        "lower": 0.0,
+        "upper": 1.0,
+        "hit": 0,
         "hit_upper": 1
       },
       "full_match": {
-        "lower": 0.2,
-        "upper": 0.4,
-        "hit": 1,
+        "lower": 0.0,
+        "upper": 1.0,
+        "hit": 0,
         "hit_upper": 1
       }
     },
@@ -1087,27 +1166,27 @@
       ],
       "operation_counts": {
         "0": 0,
-        "1": 4,
-        "2": 1,
-        "unknown": 0
+        "1": 0,
+        "2": 0,
+        "unknown": 5
       },
       "full_match_counts": {
         "exact": 0,
-        "not_exact": 5,
-        "unknown": 0
+        "not_exact": 0,
+        "unknown": 5
       },
       "missing_annotations": 0,
       "operation": {
-        "lower": 0.2,
-        "upper": 0.2,
-        "hit": 1,
+        "lower": 0.0,
+        "upper": 1.0,
+        "hit": 0,
         "hit_upper": 1
       },
       "full_match": {
         "lower": 0.0,
-        "upper": 0.0,
+        "upper": 1.0,
         "hit": 0,
-        "hit_upper": 0
+        "hit_upper": 1
       }
     },
     {
@@ -1131,27 +1210,27 @@
       ],
       "operation_counts": {
         "0": 0,
-        "1": 0,
-        "2": 5,
+        "1": 5,
+        "2": 0,
         "unknown": 0
       },
       "full_match_counts": {
-        "exact": 5,
-        "not_exact": 0,
+        "exact": 0,
+        "not_exact": 5,
         "unknown": 0
       },
       "missing_annotations": 0,
       "operation": {
-        "lower": 1.0,
-        "upper": 1.0,
-        "hit": 1,
-        "hit_upper": 1
+        "lower": 0.0,
+        "upper": 0.0,
+        "hit": 0,
+        "hit_upper": 0
       },
       "full_match": {
-        "lower": 1.0,
-        "upper": 1.0,
-        "hit": 1,
-        "hit_upper": 1
+        "lower": 0.0,
+        "upper": 0.0,
+        "hit": 0,
+        "hit_upper": 0
       }
     },
     {
@@ -1175,27 +1254,27 @@
       ],
       "operation_counts": {
         "0": 0,
-        "1": 0,
-        "2": 5,
+        "1": 5,
+        "2": 0,
         "unknown": 0
       },
       "full_match_counts": {
         "exact": 0,
-        "not_exact": 0,
-        "unknown": 5
+        "not_exact": 5,
+        "unknown": 0
       },
       "missing_annotations": 0,
       "operation": {
-        "lower": 1.0,
-        "upper": 1.0,
-        "hit": 1,
-        "hit_upper": 1
+        "lower": 0.0,
+        "upper": 0.0,
+        "hit": 0,
+        "hit_upper": 0
       },
       "full_match": {
         "lower": 0.0,
-        "upper": 1.0,
+        "upper": 0.0,
         "hit": 0,
-        "hit_upper": 1
+        "hit_upper": 0
       }
     },
     {
@@ -1219,27 +1298,27 @@
       ],
       "operation_counts": {
         "0": 0,
-        "1": 0,
-        "2": 5,
+        "1": 5,
+        "2": 0,
         "unknown": 0
       },
       "full_match_counts": {
-        "exact": 5,
-        "not_exact": 0,
+        "exact": 0,
+        "not_exact": 5,
         "unknown": 0
       },
       "missing_annotations": 0,
       "operation": {
-        "lower": 1.0,
-        "upper": 1.0,
-        "hit": 1,
-        "hit_upper": 1
+        "lower": 0.0,
+        "upper": 0.0,
+        "hit": 0,
+        "hit_upper": 0
       },
       "full_match": {
-        "lower": 1.0,
-        "upper": 1.0,
-        "hit": 1,
-        "hit_upper": 1
+        "lower": 0.0,
+        "upper": 0.0,
+        "hit": 0,
+        "hit_upper": 0
       }
     },
     {
@@ -1291,8 +1370,8 @@
       ],
       "operation_counts": {
         "0": 0,
-        "1": 0,
-        "2": 5,
+        "1": 5,
+        "2": 0,
         "unknown": 0
       },
       "full_match_counts": {
@@ -1302,10 +1381,10 @@
       },
       "missing_annotations": 0,
       "operation": {
-        "lower": 1.0,
-        "upper": 1.0,
-        "hit": 1,
-        "hit_upper": 1
+        "lower": 0.0,
+        "upper": 0.0,
+        "hit": 0,
+        "hit_upper": 0
       },
       "full_match": {
         "lower": 0.0,
@@ -1335,27 +1414,27 @@
       ],
       "operation_counts": {
         "0": 0,
-        "1": 0,
-        "2": 5,
+        "1": 5,
+        "2": 0,
         "unknown": 0
       },
       "full_match_counts": {
-        "exact": 5,
-        "not_exact": 0,
+        "exact": 0,
+        "not_exact": 5,
         "unknown": 0
       },
       "missing_annotations": 0,
       "operation": {
-        "lower": 1.0,
-        "upper": 1.0,
-        "hit": 1,
-        "hit_upper": 1
+        "lower": 0.0,
+        "upper": 0.0,
+        "hit": 0,
+        "hit_upper": 0
       },
       "full_match": {
-        "lower": 1.0,
-        "upper": 1.0,
-        "hit": 1,
-        "hit_upper": 1
+        "lower": 0.0,
+        "upper": 0.0,
+        "hit": 0,
+        "hit_upper": 0
       }
     },
     {
@@ -1379,8 +1458,8 @@
       ],
       "operation_counts": {
         "0": 0,
-        "1": 0,
-        "2": 5,
+        "1": 5,
+        "2": 0,
         "unknown": 0
       },
       "full_match_counts": {
@@ -1390,10 +1469,10 @@
       },
       "missing_annotations": 0,
       "operation": {
-        "lower": 1.0,
-        "upper": 1.0,
-        "hit": 1,
-        "hit_upper": 1
+        "lower": 0.0,
+        "upper": 0.0,
+        "hit": 0,
+        "hit_upper": 0
       },
       "full_match": {
         "lower": 0.0,
@@ -1423,26 +1502,26 @@
       ],
       "operation_counts": {
         "0": 0,
-        "1": 4,
-        "2": 1,
-        "unknown": 0
+        "1": 0,
+        "2": 0,
+        "unknown": 5
       },
       "full_match_counts": {
-        "exact": 1,
-        "not_exact": 4,
-        "unknown": 0
+        "exact": 0,
+        "not_exact": 0,
+        "unknown": 5
       },
       "missing_annotations": 0,
       "operation": {
-        "lower": 0.2,
-        "upper": 0.2,
-        "hit": 1,
+        "lower": 0.0,
+        "upper": 1.0,
+        "hit": 0,
         "hit_upper": 1
       },
       "full_match": {
-        "lower": 0.2,
-        "upper": 0.2,
-        "hit": 1,
+        "lower": 0.0,
+        "upper": 1.0,
+        "hit": 0,
         "hit_upper": 1
       }
     },
@@ -1468,25 +1547,25 @@
       "operation_counts": {
         "0": 0,
         "1": 0,
-        "2": 5,
-        "unknown": 0
+        "2": 0,
+        "unknown": 5
       },
       "full_match_counts": {
-        "exact": 5,
+        "exact": 0,
         "not_exact": 0,
-        "unknown": 0
+        "unknown": 5
       },
       "missing_annotations": 0,
       "operation": {
-        "lower": 1.0,
+        "lower": 0.0,
         "upper": 1.0,
-        "hit": 1,
+        "hit": 0,
         "hit_upper": 1
       },
       "full_match": {
-        "lower": 1.0,
+        "lower": 0.0,
         "upper": 1.0,
-        "hit": 1,
+        "hit": 0,
         "hit_upper": 1
       }
     },
@@ -1599,25 +1678,25 @@
       ],
       "operation_counts": {
         "0": 0,
-        "1": 0,
-        "2": 5,
+        "1": 3,
+        "2": 2,
         "unknown": 0
       },
       "full_match_counts": {
-        "exact": 5,
-        "not_exact": 0,
+        "exact": 2,
+        "not_exact": 3,
         "unknown": 0
       },
       "missing_annotations": 0,
       "operation": {
-        "lower": 1.0,
-        "upper": 1.0,
+        "lower": 0.4,
+        "upper": 0.4,
         "hit": 1,
         "hit_upper": 1
       },
       "full_match": {
-        "lower": 1.0,
-        "upper": 1.0,
+        "lower": 0.4,
+        "upper": 0.4,
         "hit": 1,
         "hit_upper": 1
       }
@@ -1643,25 +1722,25 @@
       ],
       "operation_counts": {
         "0": 0,
-        "1": 0,
-        "2": 5,
+        "1": 1,
+        "2": 4,
         "unknown": 0
       },
       "full_match_counts": {
-        "exact": 5,
-        "not_exact": 0,
+        "exact": 4,
+        "not_exact": 1,
         "unknown": 0
       },
       "missing_annotations": 0,
       "operation": {
-        "lower": 1.0,
-        "upper": 1.0,
+        "lower": 0.8,
+        "upper": 0.8,
         "hit": 1,
         "hit_upper": 1
       },
       "full_match": {
-        "lower": 1.0,
-        "upper": 1.0,
+        "lower": 0.8,
+        "upper": 0.8,
         "hit": 1,
         "hit_upper": 1
       }
@@ -2039,25 +2118,25 @@
       ],
       "operation_counts": {
         "0": 0,
-        "1": 0,
-        "2": 5,
+        "1": 2,
+        "2": 3,
         "unknown": 0
       },
       "full_match_counts": {
         "exact": 1,
-        "not_exact": 0,
-        "unknown": 4
+        "not_exact": 2,
+        "unknown": 2
       },
       "missing_annotations": 0,
       "operation": {
-        "lower": 1.0,
-        "upper": 1.0,
+        "lower": 0.6,
+        "upper": 0.6,
         "hit": 1,
         "hit_upper": 1
       },
       "full_match": {
         "lower": 0.2,
-        "upper": 1.0,
+        "upper": 0.6,
         "hit": 1,
         "hit_upper": 1
       }

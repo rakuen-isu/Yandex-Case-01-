@@ -86,3 +86,44 @@ class TestEvidence(unittest.TestCase):
             settings = {"options": {"seed": 42}, "postprocess": evidence.VERSION, "archive_sha256": "test"}
         self.assertEqual(sc.stage_settings(Client, "operation"), {"options": {"seed": 42}})
         self.assertEqual(sc.stage_settings(Client, "score"), Client.settings)
+
+
+    def test_generic_montage_cannot_identify_replacement(self):
+        for score in [1, 2]:
+            self.assertEqual(operation("Монтаж сантехнического оборудования", "замена",
+                                       "смеситель", score), "unknown")
+        self.assertEqual(operation("Монтаж сантехники. Установка смесителя.", "замена", "смеситель"), 1)
+        self.assertEqual(operation("Монтаж сантехники. Замена крана.", "замена", "смеситель"), 2)
+
+    def test_repair_list_boundaries(self):
+        for end in ["", ".", "; Телевизоры", " · Бойлеры"]:
+            self.assertEqual(operation("Ремонт стиральных машин" + end, "ремонт",
+                                       "стиральная машина", 1), 2)
+        for prefix in ["Запчасти на ", "Курсы. ", "Нужен ", "Не выполняем "]:
+            self.assertEqual(operation(prefix + "ремонт стиральных машин", "ремонт",
+                                       "стиральная машина", 1), 1)
+
+    def test_pipes_are_not_necessarily_replaced(self):
+        self.assertEqual(operation("Прокладка водопроводных труб.", "замена", "трубы"), 1)
+        self.assertEqual(operation("Прокладка труб. Меняем трубы.", "замена", "трубы"), 2)
+        self.assertEqual(operation("Прокладка труб вместо старых", "замена", "трубы"), 2)
+
+    def test_two_different_appliances(self):
+        text = "Ремонт стиральных, посудомоечных машин. Установка стиральной машины."
+        self.assertEqual(operation(text, "подключение", "посудомоечная машина"), 1)
+        self.assertEqual(operation(text, "подключение", "стиральная машина"), 2)
+        self.assertEqual(operation(text + " Подключим ПММ.", "подключение", "посудомоечная машина"), 2)
+        self.assertEqual(operation("Ремонт стиральных машин. Монтаж ПММ.",
+                                   "подключение", "стиральная машина"), 1)
+
+    def test_shared_installation_and_refusal(self):
+        text = "Ремонт стиральных машин. Монтаж стиральных и посудомоечных машин."
+        self.assertEqual(operation(text, "подключение", "стиральная машина"), 2)
+        self.assertEqual(operation("Не подключаем стиральные машины. Монтаж ПММ.",
+                                   "подключение", "стиральная машина", 0), 0)
+
+    def test_delivery_is_not_drain_cleaning(self):
+        self.assertEqual(operation("Магазин. Сантехника · Доставка", "устранение засора",
+                                   "раковина"), "unknown")
+        self.assertEqual(operation("Магазин. Прочистка раковин.", "устранение засора",
+                                   "раковина"), 2)

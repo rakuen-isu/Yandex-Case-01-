@@ -1,0 +1,2550 @@
+{
+  "date": "2026-12-20",
+  "repeat_date": "2026-12-21",
+  "annotation_identity": {
+    "annotator_id": "ollama:qwen3:8b/47cf0a7b51c1f20c",
+    "rubric_version": "1.1",
+    "model_version": "qwen3:8b@500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+    "prompt_version": "4.2.1-75fb2bb3d54d"
+  },
+  "annotation_source": "llm",
+  "repeat_source": "saved_result_json",
+  "denominator": 5,
+  "overall": {
+    "snapshots": 48,
+    "available": 47,
+    "availability": 0.9791666666666666,
+    "statuses": {
+      "ok": 47,
+      "parse_error": 1
+    },
+    "organic_cards": 235,
+    "ads_cards": 80,
+    "short_top5": 0,
+    "scored_snapshots": 47,
+    "missing_annotations": 0,
+    "operation": {
+      "lower": 0.8425531914893617,
+      "upper": 0.8723404255319149,
+      "hit": 1,
+      "hit_upper": 1
+    },
+    "full_match": {
+      "lower": 0.49361702127659574,
+      "upper": 0.8,
+      "hit": 0.6382978723404256,
+      "hit_upper": 0.9361702127659575
+    }
+  },
+  "by_platform": {
+    "2ГИС": {
+      "snapshots": 24,
+      "available": 23,
+      "availability": 0.9583333333333334,
+      "statuses": {
+        "ok": 23,
+        "parse_error": 1
+      },
+      "organic_cards": 115,
+      "ads_cards": 80,
+      "short_top5": 0,
+      "scored_snapshots": 23,
+      "missing_annotations": 0,
+      "operation": {
+        "lower": 0.7130434782608696,
+        "upper": 0.7739130434782608,
+        "hit": 1,
+        "hit_upper": 1
+      },
+      "full_match": {
+        "lower": 0.391304347826087,
+        "upper": 0.6260869565217392,
+        "hit": 0.5217391304347826,
+        "hit_upper": 0.8695652173913043
+      }
+    },
+    "Яндекс Исполнители": {
+      "snapshots": 24,
+      "available": 24,
+      "availability": 1.0,
+      "statuses": {
+        "ok": 24
+      },
+      "organic_cards": 120,
+      "ads_cards": 0,
+      "short_top5": 0,
+      "scored_snapshots": 24,
+      "missing_annotations": 0,
+      "operation": {
+        "lower": 0.9666666666666667,
+        "upper": 0.9666666666666667,
+        "hit": 1,
+        "hit_upper": 1
+      },
+      "full_match": {
+        "lower": 0.5916666666666667,
+        "upper": 0.9666666666666667,
+        "hit": 0.75,
+        "hit_upper": 1
+      }
+    }
+  },
+  "by_query_type": {
+    "2ГИС": {
+      "constrained": {
+        "snapshots": 8,
+        "available": 8,
+        "availability": 1.0,
+        "statuses": {
+          "ok": 8
+        },
+        "organic_cards": 40,
+        "ads_cards": 30,
+        "short_top5": 0,
+        "scored_snapshots": 8,
+        "missing_annotations": 0,
+        "operation": {
+          "lower": 0.65,
+          "upper": 0.8,
+          "hit": 1,
+          "hit_upper": 1
+        },
+        "full_match": {
+          "lower": 0.0,
+          "upper": 0.65,
+          "hit": 0,
+          "hit_upper": 1
+        }
+      },
+      "general_service": {
+        "snapshots": 3,
+        "available": 3,
+        "availability": 1.0,
+        "statuses": {
+          "ok": 3
+        },
+        "organic_cards": 15,
+        "ads_cards": 18,
+        "short_top5": 0,
+        "scored_snapshots": 3,
+        "missing_annotations": 0,
+        "operation": {
+          "lower": 0.4666666666666667,
+          "upper": 0.5333333333333333,
+          "hit": 1,
+          "hit_upper": 1
+        },
+        "full_match": {
+          "lower": 0.4,
+          "upper": 0.4666666666666667,
+          "hit": 0.6666666666666666,
+          "hit_upper": 0.6666666666666666
+        }
+      },
+      "object_or_brand": {
+        "snapshots": 2,
+        "available": 1,
+        "availability": 0.5,
+        "statuses": {
+          "parse_error": 1,
+          "ok": 1
+        },
+        "organic_cards": 5,
+        "ads_cards": 3,
+        "short_top5": 0,
+        "scored_snapshots": 1,
+        "missing_annotations": 0,
+        "operation": {
+          "lower": 1.0,
+          "upper": 1.0,
+          "hit": 1,
+          "hit_upper": 1
+        },
+        "full_match": {
+          "lower": 0.0,
+          "upper": 0.0,
+          "hit": 0,
+          "hit_upper": 0
+        }
+      },
+      "specific_operation": {
+        "snapshots": 11,
+        "available": 11,
+        "availability": 1.0,
+        "statuses": {
+          "ok": 11
+        },
+        "organic_cards": 55,
+        "ads_cards": 29,
+        "short_top5": 0,
+        "scored_snapshots": 11,
+        "missing_annotations": 0,
+        "operation": {
+          "lower": 0.8,
+          "upper": 0.8,
+          "hit": 1,
+          "hit_upper": 1
+        },
+        "full_match": {
+          "lower": 0.7090909090909091,
+          "upper": 0.7090909090909091,
+          "hit": 0.9090909090909091,
+          "hit_upper": 0.9090909090909091
+        }
+      }
+    },
+    "Яндекс Исполнители": {
+      "constrained": {
+        "snapshots": 8,
+        "available": 8,
+        "availability": 1.0,
+        "statuses": {
+          "ok": 8
+        },
+        "organic_cards": 40,
+        "ads_cards": 0,
+        "short_top5": 0,
+        "scored_snapshots": 8,
+        "missing_annotations": 0,
+        "operation": {
+          "lower": 0.95,
+          "upper": 0.95,
+          "hit": 1,
+          "hit_upper": 1
+        },
+        "full_match": {
+          "lower": 0.125,
+          "upper": 0.95,
+          "hit": 0.5,
+          "hit_upper": 1
+        }
+      },
+      "general_service": {
+        "snapshots": 3,
+        "available": 3,
+        "availability": 1.0,
+        "statuses": {
+          "ok": 3
+        },
+        "organic_cards": 15,
+        "ads_cards": 0,
+        "short_top5": 0,
+        "scored_snapshots": 3,
+        "missing_annotations": 0,
+        "operation": {
+          "lower": 0.9333333333333333,
+          "upper": 0.9333333333333333,
+          "hit": 1,
+          "hit_upper": 1
+        },
+        "full_match": {
+          "lower": 0.8666666666666667,
+          "upper": 0.9333333333333333,
+          "hit": 1,
+          "hit_upper": 1
+        }
+      },
+      "object_or_brand": {
+        "snapshots": 2,
+        "available": 2,
+        "availability": 1.0,
+        "statuses": {
+          "ok": 2
+        },
+        "organic_cards": 10,
+        "ads_cards": 0,
+        "short_top5": 0,
+        "scored_snapshots": 2,
+        "missing_annotations": 0,
+        "operation": {
+          "lower": 1.0,
+          "upper": 1.0,
+          "hit": 1,
+          "hit_upper": 1
+        },
+        "full_match": {
+          "lower": 0.0,
+          "upper": 1.0,
+          "hit": 0,
+          "hit_upper": 1
+        }
+      },
+      "specific_operation": {
+        "snapshots": 11,
+        "available": 11,
+        "availability": 1.0,
+        "statuses": {
+          "ok": 11
+        },
+        "organic_cards": 55,
+        "ads_cards": 0,
+        "short_top5": 0,
+        "scored_snapshots": 11,
+        "missing_annotations": 0,
+        "operation": {
+          "lower": 0.9818181818181818,
+          "upper": 0.9818181818181818,
+          "hit": 1,
+          "hit_upper": 1
+        },
+        "full_match": {
+          "lower": 0.9636363636363636,
+          "upper": 0.9818181818181818,
+          "hit": 1,
+          "hit_upper": 1
+        }
+      }
+    }
+  },
+  "jaccard": {
+    "Яндекс Исполнители": {
+      "mean": 0.5654761904761905,
+      "comparable": 8,
+      "total": 8,
+      "repeat_statuses": {
+        "ok": 8
+      },
+      "repeat_availability": 1.0,
+      "scenarios": [
+        {
+          "query": "Ремонт стиральной машины",
+          "first_status": "ok",
+          "repeat_status": "ok",
+          "intersection": 0,
+          "union": 10,
+          "jaccard": 0.0
+        },
+        {
+          "query": "Сантехник на дом",
+          "first_status": "ok",
+          "repeat_status": "ok",
+          "intersection": 4,
+          "union": 6,
+          "jaccard": 0.6666666666666666
+        },
+        {
+          "query": "Сантехник недорого",
+          "first_status": "ok",
+          "repeat_status": "ok",
+          "intersection": 3,
+          "union": 7,
+          "jaccard": 0.42857142857142855
+        },
+        {
+          "query": "Срочная установка смесителя",
+          "first_status": "ok",
+          "repeat_status": "ok",
+          "intersection": 4,
+          "union": 6,
+          "jaccard": 0.6666666666666666
+        },
+        {
+          "query": "Услуги сантехника",
+          "first_status": "ok",
+          "repeat_status": "ok",
+          "intersection": 5,
+          "union": 5,
+          "jaccard": 1.0
+        },
+        {
+          "query": "Установка смесителя",
+          "first_status": "ok",
+          "repeat_status": "ok",
+          "intersection": 3,
+          "union": 7,
+          "jaccard": 0.42857142857142855
+        },
+        {
+          "query": "Установка смесителя Grohe",
+          "first_status": "ok",
+          "repeat_status": "ok",
+          "intersection": 4,
+          "union": 6,
+          "jaccard": 0.6666666666666666
+        },
+        {
+          "query": "Установка смесителя в СПб",
+          "first_status": "ok",
+          "repeat_status": "ok",
+          "intersection": 4,
+          "union": 6,
+          "jaccard": 0.6666666666666666
+        }
+      ]
+    },
+    "2ГИС": {
+      "mean": 1.0,
+      "comparable": 7,
+      "total": 8,
+      "repeat_statuses": {
+        "ok": 7,
+        "parse_error": 1
+      },
+      "repeat_availability": 0.875,
+      "scenarios": [
+        {
+          "query": "Ремонт стиральной машины",
+          "first_status": "ok",
+          "repeat_status": "ok",
+          "intersection": 5,
+          "union": 5,
+          "jaccard": 1.0
+        },
+        {
+          "query": "Сантехник на дом",
+          "first_status": "ok",
+          "repeat_status": "ok",
+          "intersection": 5,
+          "union": 5,
+          "jaccard": 1.0
+        },
+        {
+          "query": "Сантехник недорого",
+          "first_status": "ok",
+          "repeat_status": "ok",
+          "intersection": 5,
+          "union": 5,
+          "jaccard": 1.0
+        },
+        {
+          "query": "Срочная установка смесителя",
+          "first_status": "ok",
+          "repeat_status": "ok",
+          "intersection": 5,
+          "union": 5,
+          "jaccard": 1.0
+        },
+        {
+          "query": "Услуги сантехника",
+          "first_status": "ok",
+          "repeat_status": "ok",
+          "intersection": 5,
+          "union": 5,
+          "jaccard": 1.0
+        },
+        {
+          "query": "Установка смесителя",
+          "first_status": "ok",
+          "repeat_status": "ok",
+          "intersection": 5,
+          "union": 5,
+          "jaccard": 1.0
+        },
+        {
+          "query": "Установка смесителя Grohe",
+          "first_status": "parse_error",
+          "repeat_status": "parse_error",
+          "intersection": null,
+          "union": null,
+          "jaccard": null
+        },
+        {
+          "query": "Установка смесителя в СПб",
+          "first_status": "ok",
+          "repeat_status": "ok",
+          "intersection": 5,
+          "union": 5,
+          "jaccard": 1.0
+        }
+      ]
+    }
+  },
+  "scenarios": [
+    {
+      "id": 25,
+      "query": "Вызов сантехника",
+      "platform": "2ГИС",
+      "status": "ok",
+      "city": "Санкт-Петербург",
+      "category": "Сантехника и подключение бытовой техники",
+      "source_url": "https://2gis.ru/spb/search/%D0%92%D1%8B%D0%B7%D0%BE%D0%B2%20%D1%81%D0%B0%D0%BD%D1%82%D0%B5%D1%85%D0%BD%D0%B8%D0%BA%D0%B0",
+      "query_type": "general_service",
+      "organic_count": 5,
+      "ads_count": 6,
+      "available": true,
+      "urls": [
+        "https://2gis.ru/spb/firm/5348552838600266",
+        "https://2gis.ru/spb/firm/70000001007540186",
+        "https://2gis.ru/spb/firm/70000001041557391",
+        "https://2gis.ru/spb/firm/70000001095569390",
+        "https://2gis.ru/spb/firm/70000001116038668"
+      ],
+      "operation_counts": {
+        "0": 0,
+        "1": 0,
+        "2": 5,
+        "unknown": 0
+      },
+      "full_match_counts": {
+        "exact": 5,
+        "not_exact": 0,
+        "unknown": 0
+      },
+      "missing_annotations": 0,
+      "operation": {
+        "lower": 1.0,
+        "upper": 1.0,
+        "hit": 1,
+        "hit_upper": 1
+      },
+      "full_match": {
+        "lower": 1.0,
+        "upper": 1.0,
+        "hit": 1,
+        "hit_upper": 1
+      }
+    },
+    {
+      "id": 26,
+      "query": "Замена смесителя",
+      "platform": "2ГИС",
+      "status": "ok",
+      "city": "Санкт-Петербург",
+      "category": "Сантехника и подключение бытовой техники",
+      "source_url": "https://2gis.ru/spb/search/%D0%97%D0%B0%D0%BC%D0%B5%D0%BD%D0%B0%20%D1%81%D0%BC%D0%B5%D1%81%D0%B8%D1%82%D0%B5%D0%BB%D1%8F",
+      "query_type": "specific_operation",
+      "organic_count": 5,
+      "ads_count": 3,
+      "available": true,
+      "urls": [
+        "https://2gis.ru/spb/firm/5348552838600266",
+        "https://2gis.ru/spb/firm/70000001007540186",
+        "https://2gis.ru/spb/firm/70000001025043271",
+        "https://2gis.ru/spb/firm/70000001030609738",
+        "https://2gis.ru/spb/firm/70000001041557391"
+      ],
+      "operation_counts": {
+        "0": 0,
+        "1": 0,
+        "2": 5,
+        "unknown": 0
+      },
+      "full_match_counts": {
+        "exact": 5,
+        "not_exact": 0,
+        "unknown": 0
+      },
+      "missing_annotations": 0,
+      "operation": {
+        "lower": 1.0,
+        "upper": 1.0,
+        "hit": 1,
+        "hit_upper": 1
+      },
+      "full_match": {
+        "lower": 1.0,
+        "upper": 1.0,
+        "hit": 1,
+        "hit_upper": 1
+      }
+    },
+    {
+      "id": 27,
+      "query": "Замена труб водоснабжения",
+      "platform": "2ГИС",
+      "status": "ok",
+      "city": "Санкт-Петербург",
+      "category": "Сантехника и подключение бытовой техники",
+      "source_url": "https://2gis.ru/spb/search/%D0%97%D0%B0%D0%BC%D0%B5%D0%BD%D0%B0%20%D1%82%D1%80%D1%83%D0%B1%20%D0%B2%D0%BE%D0%B4%D0%BE%D1%81%D0%BD%D0%B0%D0%B1%D0%B6%D0%B5%D0%BD%D0%B8%D1%8F",
+      "query_type": "specific_operation",
+      "organic_count": 5,
+      "ads_count": 0,
+      "available": true,
+      "urls": [
+        "https://2gis.ru/spb/firm/5348552840784907",
+        "https://2gis.ru/spb/firm/70000001026587718",
+        "https://2gis.ru/spb/firm/70000001091860318",
+        "https://2gis.ru/spb/firm/70000001116514709",
+        "https://2gis.ru/spb/firm/70000001119098963"
+      ],
+      "operation_counts": {
+        "0": 1,
+        "1": 1,
+        "2": 3,
+        "unknown": 0
+      },
+      "full_match_counts": {
+        "exact": 3,
+        "not_exact": 2,
+        "unknown": 0
+      },
+      "missing_annotations": 0,
+      "operation": {
+        "lower": 0.6,
+        "upper": 0.6,
+        "hit": 1,
+        "hit_upper": 1
+      },
+      "full_match": {
+        "lower": 0.6,
+        "upper": 0.6,
+        "hit": 1,
+        "hit_upper": 1
+      }
+    },
+    {
+      "id": 28,
+      "query": "Подключение посудомоечной машины",
+      "platform": "2ГИС",
+      "status": "ok",
+      "city": "Санкт-Петербург",
+      "category": "Сантехника и подключение бытовой техники",
+      "source_url": "https://2gis.ru/spb/search/%D0%9F%D0%BE%D0%B4%D0%BA%D0%BB%D1%8E%D1%87%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%BF%D0%BE%D1%81%D1%83%D0%B4%D0%BE%D0%BC%D0%BE%D0%B5%D1%87%D0%BD%D0%BE%D0%B9%20%D0%BC%D0%B0%D1%88%D0%B8%D0%BD%D1%8B",
+      "query_type": "specific_operation",
+      "organic_count": 5,
+      "ads_count": 3,
+      "available": true,
+      "urls": [
+        "https://2gis.ru/spb/firm/5348552841213612",
+        "https://2gis.ru/spb/firm/5348553839015063",
+        "https://2gis.ru/spb/firm/70000001029474868",
+        "https://2gis.ru/spb/firm/70000001069068178",
+        "https://2gis.ru/spb/firm/70000001089739601"
+      ],
+      "operation_counts": {
+        "0": 0,
+        "1": 2,
+        "2": 3,
+        "unknown": 0
+      },
+      "full_match_counts": {
+        "exact": 3,
+        "not_exact": 2,
+        "unknown": 0
+      },
+      "missing_annotations": 0,
+      "operation": {
+        "lower": 0.6,
+        "upper": 0.6,
+        "hit": 1,
+        "hit_upper": 1
+      },
+      "full_match": {
+        "lower": 0.6,
+        "upper": 0.6,
+        "hit": 1,
+        "hit_upper": 1
+      }
+    },
+    {
+      "id": 29,
+      "query": "Подключение стиральной машины",
+      "platform": "2ГИС",
+      "status": "ok",
+      "city": "Санкт-Петербург",
+      "category": "Сантехника и подключение бытовой техники",
+      "source_url": "https://2gis.ru/spb/search/%D0%9F%D0%BE%D0%B4%D0%BA%D0%BB%D1%8E%D1%87%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D1%82%D0%B8%D1%80%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE%D0%B9%20%D0%BC%D0%B0%D1%88%D0%B8%D0%BD%D1%8B",
+      "query_type": "specific_operation",
+      "organic_count": 5,
+      "ads_count": 3,
+      "available": true,
+      "urls": [
+        "https://2gis.ru/spb/firm/5348552841213612",
+        "https://2gis.ru/spb/firm/5348553839015063",
+        "https://2gis.ru/spb/firm/70000001029474868",
+        "https://2gis.ru/spb/firm/70000001069068178",
+        "https://2gis.ru/spb/firm/70000001089739601"
+      ],
+      "operation_counts": {
+        "0": 0,
+        "1": 2,
+        "2": 3,
+        "unknown": 0
+      },
+      "full_match_counts": {
+        "exact": 3,
+        "not_exact": 2,
+        "unknown": 0
+      },
+      "missing_annotations": 0,
+      "operation": {
+        "lower": 0.6,
+        "upper": 0.6,
+        "hit": 1,
+        "hit_upper": 1
+      },
+      "full_match": {
+        "lower": 0.6,
+        "upper": 0.6,
+        "hit": 1,
+        "hit_upper": 1
+      }
+    },
+    {
+      "id": 30,
+      "query": "Ремонт стиральной машины",
+      "platform": "2ГИС",
+      "status": "ok",
+      "city": "Санкт-Петербург",
+      "category": "Сантехника и подключение бытовой техники",
+      "source_url": "https://2gis.ru/spb/search/%D0%A0%D0%B5%D0%BC%D0%BE%D0%BD%D1%82%20%D1%81%D1%82%D0%B8%D1%80%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE%D0%B9%20%D0%BC%D0%B0%D1%88%D0%B8%D0%BD%D1%8B",
+      "query_type": "specific_operation",
+      "organic_count": 5,
+      "ads_count": 5,
+      "available": true,
+      "urls": [
+        "https://2gis.ru/spb/firm/5348552838516726",
+        "https://2gis.ru/spb/firm/5348552841213612",
+        "https://2gis.ru/spb/firm/5348553839015063",
+        "https://2gis.ru/spb/firm/70000001056452334",
+        "https://2gis.ru/spb/firm/70000001089739601"
+      ],
+      "operation_counts": {
+        "0": 0,
+        "1": 1,
+        "2": 4,
+        "unknown": 0
+      },
+      "full_match_counts": {
+        "exact": 4,
+        "not_exact": 1,
+        "unknown": 0
+      },
+      "missing_annotations": 0,
+      "operation": {
+        "lower": 0.8,
+        "upper": 0.8,
+        "hit": 1,
+        "hit_upper": 1
+      },
+      "full_match": {
+        "lower": 0.8,
+        "upper": 0.8,
+        "hit": 1,
+        "hit_upper": 1
+      }
+    },
+    {
+      "id": 31,
+      "query": "Сантехник для дачи",
+      "platform": "2ГИС",
+      "status": "ok",
+      "city": "Санкт-Петербург",
+      "category": "Сантехника и подключение бытовой техники",
+      "source_url": "https://2gis.ru/spb/search/%D0%A1%D0%B0%D0%BD%D1%82%D0%B5%D1%85%D0%BD%D0%B8%D0%BA%20%D0%B4%D0%BB%D1%8F%20%D0%B4%D0%B0%D1%87%D0%B8",
+      "query_type": "constrained",
+      "organic_count": 5,
+      "ads_count": 3,
+      "available": true,
+      "urls": [
+        "https://2gis.ru/spb/firm/5348552838600266",
+        "https://2gis.ru/spb/firm/70000001041557391",
+        "https://2gis.ru/spb/firm/70000001102182313",
+        "https://2gis.ru/spb/firm/70000001116038668",
+        "https://2gis.ru/spb/firm/70000001119061197"
+      ],
+      "operation_counts": {
+        "0": 1,
+        "1": 1,
+        "2": 2,
+        "unknown": 1
+      },
+      "full_match_counts": {
+        "exact": 0,
+        "not_exact": 2,
+        "unknown": 3
+      },
+      "missing_annotations": 0,
+      "operation": {
+        "lower": 0.4,
+        "upper": 0.6,
+        "hit": 1,
+        "hit_upper": 1
+      },
+      "full_match": {
+        "lower": 0.0,
+        "upper": 0.6,
+        "hit": 0,
+        "hit_upper": 1
+      }
+    },
+    {
+      "id": 32,
+      "query": "Сантехник для частного дома",
+      "platform": "2ГИС",
+      "status": "ok",
+      "city": "Санкт-Петербург",
+      "category": "Сантехника и подключение бытовой техники",
+      "source_url": "https://2gis.ru/spb/search/%D0%A1%D0%B0%D0%BD%D1%82%D0%B5%D1%85%D0%BD%D0%B8%D0%BA%20%D0%B4%D0%BB%D1%8F%20%D1%87%D0%B0%D1%81%D1%82%D0%BD%D0%BE%D0%B3%D0%BE%20%D0%B4%D0%BE%D0%BC%D0%B0",
+      "query_type": "constrained",
+      "organic_count": 5,
+      "ads_count": 0,
+      "available": true,
+      "urls": [
+        "https://2gis.ru/spb/firm/5348552838535288",
+        "https://2gis.ru/spb/firm/70000001023240607",
+        "https://2gis.ru/spb/firm/70000001032041411",
+        "https://2gis.ru/spb/firm/70000001043739170",
+        "https://2gis.ru/spb/firm/70000001063971775"
+      ],
+      "operation_counts": {
+        "0": 0,
+        "1": 1,
+        "2": 1,
+        "unknown": 3
+      },
+      "full_match_counts": {
+        "exact": 0,
+        "not_exact": 1,
+        "unknown": 4
+      },
+      "missing_annotations": 0,
+      "operation": {
+        "lower": 0.2,
+        "upper": 0.8,
+        "hit": 1,
+        "hit_upper": 1
+      },
+      "full_match": {
+        "lower": 0.0,
+        "upper": 0.8,
+        "hit": 0,
+        "hit_upper": 1
+      }
+    },
+    {
+      "id": 33,
+      "query": "Сантехник круглосуточно",
+      "platform": "2ГИС",
+      "status": "ok",
+      "city": "Санкт-Петербург",
+      "category": "Сантехника и подключение бытовой техники",
+      "source_url": "https://2gis.ru/spb/search/%D0%A1%D0%B0%D0%BD%D1%82%D0%B5%D1%85%D0%BD%D0%B8%D0%BA%20%D0%BA%D1%80%D1%83%D0%B3%D0%BB%D0%BE%D1%81%D1%83%D1%82%D0%BE%D1%87%D0%BD%D0%BE",
+      "query_type": "constrained",
+      "organic_count": 5,
+      "ads_count": 3,
+      "available": true,
+      "urls": [
+        "https://2gis.ru/spb/firm/70000001048271186",
+        "https://2gis.ru/spb/firm/70000001053390343",
+        "https://2gis.ru/spb/firm/70000001065168266",
+        "https://2gis.ru/spb/firm/70000001113056884",
+        "https://2gis.ru/spb/firm/70000001117999884"
+      ],
+      "operation_counts": {
+        "0": 0,
+        "1": 1,
+        "2": 3,
+        "unknown": 1
+      },
+      "full_match_counts": {
+        "exact": 0,
+        "not_exact": 1,
+        "unknown": 4
+      },
+      "missing_annotations": 0,
+      "operation": {
+        "lower": 0.6,
+        "upper": 0.8,
+        "hit": 1,
+        "hit_upper": 1
+      },
+      "full_match": {
+        "lower": 0.0,
+        "upper": 0.8,
+        "hit": 0,
+        "hit_upper": 1
+      }
+    },
+    {
+      "id": 34,
+      "query": "Сантехник на дом",
+      "platform": "2ГИС",
+      "status": "ok",
+      "city": "Санкт-Петербург",
+      "category": "Сантехника и подключение бытовой техники",
+      "source_url": "https://2gis.ru/spb/search/%D0%A1%D0%B0%D0%BD%D1%82%D0%B5%D1%85%D0%BD%D0%B8%D0%BA%20%D0%BD%D0%B0%20%D0%B4%D0%BE%D0%BC",
+      "query_type": "constrained",
+      "organic_count": 5,
+      "ads_count": 6,
+      "available": true,
+      "urls": [
+        "https://2gis.ru/spb/firm/5348552838600266",
+        "https://2gis.ru/spb/firm/70000001007540186",
+        "https://2gis.ru/spb/firm/70000001041557391",
+        "https://2gis.ru/spb/firm/70000001095569390",
+        "https://2gis.ru/spb/firm/70000001116038668"
+      ],
+      "operation_counts": {
+        "0": 0,
+        "1": 1,
+        "2": 4,
+        "unknown": 0
+      },
+      "full_match_counts": {
+        "exact": 0,
+        "not_exact": 1,
+        "unknown": 4
+      },
+      "missing_annotations": 0,
+      "operation": {
+        "lower": 0.8,
+        "upper": 0.8,
+        "hit": 1,
+        "hit_upper": 1
+      },
+      "full_match": {
+        "lower": 0.0,
+        "upper": 0.8,
+        "hit": 0,
+        "hit_upper": 1
+      }
+    },
+    {
+      "id": 35,
+      "query": "Сантехник недорого",
+      "platform": "2ГИС",
+      "status": "ok",
+      "city": "Санкт-Петербург",
+      "category": "Сантехника и подключение бытовой техники",
+      "source_url": "https://2gis.ru/spb/search/%D0%A1%D0%B0%D0%BD%D1%82%D0%B5%D1%85%D0%BD%D0%B8%D0%BA%20%D0%BD%D0%B5%D0%B4%D0%BE%D1%80%D0%BE%D0%B3%D0%BE",
+      "query_type": "constrained",
+      "organic_count": 5,
+      "ads_count": 6,
+      "available": true,
+      "urls": [
+        "https://2gis.ru/spb/firm/5348552838600266",
+        "https://2gis.ru/spb/firm/70000001007540186",
+        "https://2gis.ru/spb/firm/70000001041557391",
+        "https://2gis.ru/spb/firm/70000001095569390",
+        "https://2gis.ru/spb/firm/70000001116038668"
+      ],
+      "operation_counts": {
+        "0": 0,
+        "1": 3,
+        "2": 1,
+        "unknown": 1
+      },
+      "full_match_counts": {
+        "exact": 0,
+        "not_exact": 3,
+        "unknown": 2
+      },
+      "missing_annotations": 0,
+      "operation": {
+        "lower": 0.2,
+        "upper": 0.4,
+        "hit": 1,
+        "hit_upper": 1
+      },
+      "full_match": {
+        "lower": 0.0,
+        "upper": 0.4,
+        "hit": 0,
+        "hit_upper": 1
+      }
+    },
+    {
+      "id": 36,
+      "query": "Срочная установка смесителя",
+      "platform": "2ГИС",
+      "status": "ok",
+      "city": "Санкт-Петербург",
+      "category": "Сантехника и подключение бытовой техники",
+      "source_url": "https://2gis.ru/spb/search/%D0%A1%D1%80%D0%BE%D1%87%D0%BD%D0%B0%D1%8F%20%D1%83%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%BA%D0%B0%20%D1%81%D0%BC%D0%B5%D1%81%D0%B8%D1%82%D0%B5%D0%BB%D1%8F",
+      "query_type": "constrained",
+      "organic_count": 5,
+      "ads_count": 3,
+      "available": true,
+      "urls": [
+        "https://2gis.ru/spb/firm/5348552838600266",
+        "https://2gis.ru/spb/firm/70000001007540186",
+        "https://2gis.ru/spb/firm/70000001025043271",
+        "https://2gis.ru/spb/firm/70000001030609738",
+        "https://2gis.ru/spb/firm/70000001041557391"
+      ],
+      "operation_counts": {
+        "0": 0,
+        "1": 0,
+        "2": 5,
+        "unknown": 0
+      },
+      "full_match_counts": {
+        "exact": 0,
+        "not_exact": 4,
+        "unknown": 1
+      },
+      "missing_annotations": 0,
+      "operation": {
+        "lower": 1.0,
+        "upper": 1.0,
+        "hit": 1,
+        "hit_upper": 1
+      },
+      "full_match": {
+        "lower": 0.0,
+        "upper": 0.2,
+        "hit": 0,
+        "hit_upper": 1
+      }
+    },
+    {
+      "id": 37,
+      "query": "Срочный вызов сантехника",
+      "platform": "2ГИС",
+      "status": "ok",
+      "city": "Санкт-Петербург",
+      "category": "Сантехника и подключение бытовой техники",
+      "source_url": "https://2gis.ru/spb/search/%D0%A1%D1%80%D0%BE%D1%87%D0%BD%D1%8B%D0%B9%20%D0%B2%D1%8B%D0%B7%D0%BE%D0%B2%20%D1%81%D0%B0%D0%BD%D1%82%D0%B5%D1%85%D0%BD%D0%B8%D0%BA%D0%B0",
+      "query_type": "constrained",
+      "organic_count": 5,
+      "ads_count": 6,
+      "available": true,
+      "urls": [
+        "https://2gis.ru/spb/firm/5348552838600266",
+        "https://2gis.ru/spb/firm/70000001007540186",
+        "https://2gis.ru/spb/firm/70000001041557391",
+        "https://2gis.ru/spb/firm/70000001095569390",
+        "https://2gis.ru/spb/firm/70000001116038668"
+      ],
+      "operation_counts": {
+        "0": 0,
+        "1": 0,
+        "2": 5,
+        "unknown": 0
+      },
+      "full_match_counts": {
+        "exact": 0,
+        "not_exact": 2,
+        "unknown": 3
+      },
+      "missing_annotations": 0,
+      "operation": {
+        "lower": 1.0,
+        "upper": 1.0,
+        "hit": 1,
+        "hit_upper": 1
+      },
+      "full_match": {
+        "lower": 0.0,
+        "upper": 0.6,
+        "hit": 0,
+        "hit_upper": 1
+      }
+    },
+    {
+      "id": 38,
+      "query": "Услуги сантехника",
+      "platform": "2ГИС",
+      "status": "ok",
+      "city": "Санкт-Петербург",
+      "category": "Сантехника и подключение бытовой техники",
+      "source_url": "https://2gis.ru/spb/search/%D0%A3%D1%81%D0%BB%D1%83%D0%B3%D0%B8%20%D1%81%D0%B0%D0%BD%D1%82%D0%B5%D1%85%D0%BD%D0%B8%D0%BA%D0%B0",
+      "query_type": "general_service",
+      "organic_count": 5,
+      "ads_count": 6,
+      "available": true,
+      "urls": [
+        "https://2gis.ru/spb/firm/5348552838600266",
+        "https://2gis.ru/spb/firm/70000001007540186",
+        "https://2gis.ru/spb/firm/70000001041557391",
+        "https://2gis.ru/spb/firm/70000001095569390",
+        "https://2gis.ru/spb/firm/70000001116038668"
+      ],
+      "operation_counts": {
+        "0": 0,
+        "1": 3,
+        "2": 1,
+        "unknown": 1
+      },
+      "full_match_counts": {
+        "exact": 1,
+        "not_exact": 3,
+        "unknown": 1
+      },
+      "missing_annotations": 0,
+      "operation": {
+        "lower": 0.2,
+        "upper": 0.4,
+        "hit": 1,
+        "hit_upper": 1
+      },
+      "full_match": {
+        "lower": 0.2,
+        "upper": 0.4,
+        "hit": 1,
+        "hit_upper": 1
+      }
+    },
+    {
+      "id": 39,
+      "query": "Услуги сантехника в Санкт-Петербурге",
+      "platform": "2ГИС",
+      "status": "ok",
+      "city": "Санкт-Петербург",
+      "category": "Сантехника и подключение бытовой техники",
+      "source_url": "https://2gis.ru/spb/search/%D0%A3%D1%81%D0%BB%D1%83%D0%B3%D0%B8%20%D1%81%D0%B0%D0%BD%D1%82%D0%B5%D1%85%D0%BD%D0%B8%D0%BA%D0%B0%20%D0%B2%20%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%D0%B5",
+      "query_type": "general_service",
+      "organic_count": 5,
+      "ads_count": 6,
+      "available": true,
+      "urls": [
+        "https://2gis.ru/spb/firm/5348552840261007",
+        "https://2gis.ru/spb/firm/70000001007540186",
+        "https://2gis.ru/spb/firm/70000001025261830",
+        "https://2gis.ru/spb/firm/70000001041557391",
+        "https://2gis.ru/spb/firm/70000001116038668"
+      ],
+      "operation_counts": {
+        "0": 0,
+        "1": 4,
+        "2": 1,
+        "unknown": 0
+      },
+      "full_match_counts": {
+        "exact": 0,
+        "not_exact": 5,
+        "unknown": 0
+      },
+      "missing_annotations": 0,
+      "operation": {
+        "lower": 0.2,
+        "upper": 0.2,
+        "hit": 1,
+        "hit_upper": 1
+      },
+      "full_match": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "hit": 0,
+        "hit_upper": 0
+      }
+    },
+    {
+      "id": 40,
+      "query": "Установка ванны",
+      "platform": "2ГИС",
+      "status": "ok",
+      "city": "Санкт-Петербург",
+      "category": "Сантехника и подключение бытовой техники",
+      "source_url": "https://2gis.ru/spb/search/%D0%A3%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%BA%D0%B0%20%D0%B2%D0%B0%D0%BD%D0%BD%D1%8B",
+      "query_type": "specific_operation",
+      "organic_count": 5,
+      "ads_count": 3,
+      "available": true,
+      "urls": [
+        "https://2gis.ru/spb/firm/5348552838600266",
+        "https://2gis.ru/spb/firm/70000001007540186",
+        "https://2gis.ru/spb/firm/70000001025043271",
+        "https://2gis.ru/spb/firm/70000001030609738",
+        "https://2gis.ru/spb/firm/70000001041557391"
+      ],
+      "operation_counts": {
+        "0": 0,
+        "1": 0,
+        "2": 5,
+        "unknown": 0
+      },
+      "full_match_counts": {
+        "exact": 5,
+        "not_exact": 0,
+        "unknown": 0
+      },
+      "missing_annotations": 0,
+      "operation": {
+        "lower": 1.0,
+        "upper": 1.0,
+        "hit": 1,
+        "hit_upper": 1
+      },
+      "full_match": {
+        "lower": 1.0,
+        "upper": 1.0,
+        "hit": 1,
+        "hit_upper": 1
+      }
+    },
+    {
+      "id": 41,
+      "query": "Установка ванны недорого",
+      "platform": "2ГИС",
+      "status": "ok",
+      "city": "Санкт-Петербург",
+      "category": "Сантехника и подключение бытовой техники",
+      "source_url": "https://2gis.ru/spb/search/%D0%A3%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%BA%D0%B0%20%D0%B2%D0%B0%D0%BD%D0%BD%D1%8B%20%D0%BD%D0%B5%D0%B4%D0%BE%D1%80%D0%BE%D0%B3%D0%BE",
+      "query_type": "constrained",
+      "organic_count": 5,
+      "ads_count": 3,
+      "available": true,
+      "urls": [
+        "https://2gis.ru/spb/firm/5348552838600266",
+        "https://2gis.ru/spb/firm/70000001007540186",
+        "https://2gis.ru/spb/firm/70000001025043271",
+        "https://2gis.ru/spb/firm/70000001030609738",
+        "https://2gis.ru/spb/firm/70000001041557391"
+      ],
+      "operation_counts": {
+        "0": 0,
+        "1": 0,
+        "2": 5,
+        "unknown": 0
+      },
+      "full_match_counts": {
+        "exact": 0,
+        "not_exact": 0,
+        "unknown": 5
+      },
+      "missing_annotations": 0,
+      "operation": {
+        "lower": 1.0,
+        "upper": 1.0,
+        "hit": 1,
+        "hit_upper": 1
+      },
+      "full_match": {
+        "lower": 0.0,
+        "upper": 1.0,
+        "hit": 0,
+        "hit_upper": 1
+      }
+    },
+    {
+      "id": 42,
+      "query": "Установка смесителя",
+      "platform": "2ГИС",
+      "status": "ok",
+      "city": "Санкт-Петербург",
+      "category": "Сантехника и подключение бытовой техники",
+      "source_url": "https://2gis.ru/spb/search/%D0%A3%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%BA%D0%B0%20%D1%81%D0%BC%D0%B5%D1%81%D0%B8%D1%82%D0%B5%D0%BB%D1%8F",
+      "query_type": "specific_operation",
+      "organic_count": 5,
+      "ads_count": 3,
+      "available": true,
+      "urls": [
+        "https://2gis.ru/spb/firm/5348552838600266",
+        "https://2gis.ru/spb/firm/70000001007540186",
+        "https://2gis.ru/spb/firm/70000001025043271",
+        "https://2gis.ru/spb/firm/70000001030609738",
+        "https://2gis.ru/spb/firm/70000001041557391"
+      ],
+      "operation_counts": {
+        "0": 0,
+        "1": 0,
+        "2": 5,
+        "unknown": 0
+      },
+      "full_match_counts": {
+        "exact": 5,
+        "not_exact": 0,
+        "unknown": 0
+      },
+      "missing_annotations": 0,
+      "operation": {
+        "lower": 1.0,
+        "upper": 1.0,
+        "hit": 1,
+        "hit_upper": 1
+      },
+      "full_match": {
+        "lower": 1.0,
+        "upper": 1.0,
+        "hit": 1,
+        "hit_upper": 1
+      }
+    },
+    {
+      "id": 43,
+      "query": "Установка смесителя Grohe",
+      "platform": "2ГИС",
+      "status": "parse_error",
+      "city": "Санкт-Петербург",
+      "category": "Сантехника и подключение бытовой техники",
+      "source_url": "https://2gis.ru/spb/search/%D0%A3%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%BA%D0%B0%20%D1%81%D0%BC%D0%B5%D1%81%D0%B8%D1%82%D0%B5%D0%BB%D1%8F%20Grohe",
+      "query_type": "object_or_brand",
+      "organic_count": 0,
+      "ads_count": 0,
+      "available": false,
+      "urls": [],
+      "operation_counts": {
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "unknown": 0
+      },
+      "full_match_counts": {
+        "exact": 0,
+        "not_exact": 0,
+        "unknown": 0
+      },
+      "missing_annotations": 0,
+      "operation": null,
+      "full_match": null
+    },
+    {
+      "id": 44,
+      "query": "Установка смесителя Grohe в Санкт-Петербурге",
+      "platform": "2ГИС",
+      "status": "ok",
+      "city": "Санкт-Петербург",
+      "category": "Сантехника и подключение бытовой техники",
+      "source_url": "https://2gis.ru/spb/search/%D0%A3%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%BA%D0%B0%20%D1%81%D0%BC%D0%B5%D1%81%D0%B8%D1%82%D0%B5%D0%BB%D1%8F%20Grohe%20%D0%B2%20%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%D0%B5",
+      "query_type": "object_or_brand",
+      "organic_count": 5,
+      "ads_count": 3,
+      "available": true,
+      "urls": [
+        "https://2gis.ru/spb/firm/5348552840261007",
+        "https://2gis.ru/spb/firm/70000001007540186",
+        "https://2gis.ru/spb/firm/70000001025261830",
+        "https://2gis.ru/spb/firm/70000001039113813",
+        "https://2gis.ru/spb/firm/70000001041557391"
+      ],
+      "operation_counts": {
+        "0": 0,
+        "1": 0,
+        "2": 5,
+        "unknown": 0
+      },
+      "full_match_counts": {
+        "exact": 0,
+        "not_exact": 5,
+        "unknown": 0
+      },
+      "missing_annotations": 0,
+      "operation": {
+        "lower": 1.0,
+        "upper": 1.0,
+        "hit": 1,
+        "hit_upper": 1
+      },
+      "full_match": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "hit": 0,
+        "hit_upper": 0
+      }
+    },
+    {
+      "id": 45,
+      "query": "Установка смесителя в СПб",
+      "platform": "2ГИС",
+      "status": "ok",
+      "city": "Санкт-Петербург",
+      "category": "Сантехника и подключение бытовой техники",
+      "source_url": "https://2gis.ru/spb/search/%D0%A3%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%BA%D0%B0%20%D1%81%D0%BC%D0%B5%D1%81%D0%B8%D1%82%D0%B5%D0%BB%D1%8F%20%D0%B2%20%D0%A1%D0%9F%D0%B1",
+      "query_type": "specific_operation",
+      "organic_count": 5,
+      "ads_count": 3,
+      "available": true,
+      "urls": [
+        "https://2gis.ru/spb/firm/5348552840261007",
+        "https://2gis.ru/spb/firm/70000001007540186",
+        "https://2gis.ru/spb/firm/70000001025261830",
+        "https://2gis.ru/spb/firm/70000001039113813",
+        "https://2gis.ru/spb/firm/70000001041557391"
+      ],
+      "operation_counts": {
+        "0": 0,
+        "1": 0,
+        "2": 5,
+        "unknown": 0
+      },
+      "full_match_counts": {
+        "exact": 5,
+        "not_exact": 0,
+        "unknown": 0
+      },
+      "missing_annotations": 0,
+      "operation": {
+        "lower": 1.0,
+        "upper": 1.0,
+        "hit": 1,
+        "hit_upper": 1
+      },
+      "full_match": {
+        "lower": 1.0,
+        "upper": 1.0,
+        "hit": 1,
+        "hit_upper": 1
+      }
+    },
+    {
+      "id": 46,
+      "query": "Установка смесителя в Санкт-Петербурге",
+      "platform": "2ГИС",
+      "status": "ok",
+      "city": "Санкт-Петербург",
+      "category": "Сантехника и подключение бытовой техники",
+      "source_url": "https://2gis.ru/spb/search/%D0%A3%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%BA%D0%B0%20%D1%81%D0%BC%D0%B5%D1%81%D0%B8%D1%82%D0%B5%D0%BB%D1%8F%20%D0%B2%20%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%D0%B5",
+      "query_type": "specific_operation",
+      "organic_count": 5,
+      "ads_count": 3,
+      "available": true,
+      "urls": [
+        "https://2gis.ru/spb/firm/5348552840261007",
+        "https://2gis.ru/spb/firm/70000001007540186",
+        "https://2gis.ru/spb/firm/70000001025261830",
+        "https://2gis.ru/spb/firm/70000001039113813",
+        "https://2gis.ru/spb/firm/70000001041557391"
+      ],
+      "operation_counts": {
+        "0": 0,
+        "1": 0,
+        "2": 5,
+        "unknown": 0
+      },
+      "full_match_counts": {
+        "exact": 0,
+        "not_exact": 5,
+        "unknown": 0
+      },
+      "missing_annotations": 0,
+      "operation": {
+        "lower": 1.0,
+        "upper": 1.0,
+        "hit": 1,
+        "hit_upper": 1
+      },
+      "full_match": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "hit": 0,
+        "hit_upper": 0
+      }
+    },
+    {
+      "id": 47,
+      "query": "Установка счётчиков воды",
+      "platform": "2ГИС",
+      "status": "ok",
+      "city": "Санкт-Петербург",
+      "category": "Сантехника и подключение бытовой техники",
+      "source_url": "https://2gis.ru/spb/search/%D0%A3%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%BA%D0%B0%20%D1%81%D1%87%D1%91%D1%82%D1%87%D0%B8%D0%BA%D0%BE%D0%B2%20%D0%B2%D0%BE%D0%B4%D1%8B",
+      "query_type": "specific_operation",
+      "organic_count": 5,
+      "ads_count": 3,
+      "available": true,
+      "urls": [
+        "https://2gis.ru/spb/firm/70000001007540186",
+        "https://2gis.ru/spb/firm/70000001030609738",
+        "https://2gis.ru/spb/firm/70000001038338938",
+        "https://2gis.ru/spb/firm/70000001095569390",
+        "https://2gis.ru/spb/firm/70000001116038668"
+      ],
+      "operation_counts": {
+        "0": 0,
+        "1": 4,
+        "2": 1,
+        "unknown": 0
+      },
+      "full_match_counts": {
+        "exact": 1,
+        "not_exact": 4,
+        "unknown": 0
+      },
+      "missing_annotations": 0,
+      "operation": {
+        "lower": 0.2,
+        "upper": 0.2,
+        "hit": 1,
+        "hit_upper": 1
+      },
+      "full_match": {
+        "lower": 0.2,
+        "upper": 0.2,
+        "hit": 1,
+        "hit_upper": 1
+      }
+    },
+    {
+      "id": 48,
+      "query": "Устранение засора раковины",
+      "platform": "2ГИС",
+      "status": "ok",
+      "city": "Санкт-Петербург",
+      "category": "Сантехника и подключение бытовой техники",
+      "source_url": "https://2gis.ru/spb/search/%D0%A3%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%B7%D0%B0%D1%81%D0%BE%D1%80%D0%B0%20%D1%80%D0%B0%D0%BA%D0%BE%D0%B2%D0%B8%D0%BD%D1%8B",
+      "query_type": "specific_operation",
+      "organic_count": 5,
+      "ads_count": 0,
+      "available": true,
+      "urls": [
+        "https://2gis.ru/spb/firm/5348552838721889",
+        "https://2gis.ru/spb/firm/70000001038338938",
+        "https://2gis.ru/spb/firm/70000001053609572",
+        "https://2gis.ru/spb/firm/70000001089357931",
+        "https://2gis.ru/spb/firm/70000001095569390"
+      ],
+      "operation_counts": {
+        "0": 0,
+        "1": 0,
+        "2": 5,
+        "unknown": 0
+      },
+      "full_match_counts": {
+        "exact": 5,
+        "not_exact": 0,
+        "unknown": 0
+      },
+      "missing_annotations": 0,
+      "operation": {
+        "lower": 1.0,
+        "upper": 1.0,
+        "hit": 1,
+        "hit_upper": 1
+      },
+      "full_match": {
+        "lower": 1.0,
+        "upper": 1.0,
+        "hit": 1,
+        "hit_upper": 1
+      }
+    },
+    {
+      "id": 1,
+      "query": "Вызов сантехника",
+      "platform": "Яндекс Исполнители",
+      "status": "ok",
+      "city": "Санкт-Петербург",
+      "category": "Сантехника и подключение бытовой техники",
+      "source_url": "https://uslugi.yandex.ru/2-saint-petersburg/category?text=%D0%92%D1%8B%D0%B7%D0%BE%D0%B2%20%D1%81%D0%B0%D0%BD%D1%82%D0%B5%D1%85%D0%BD%D0%B8%D0%BA%D0%B0",
+      "query_type": "general_service",
+      "organic_count": 5,
+      "ads_count": 0,
+      "available": true,
+      "urls": [
+        "https://uslugi.yandex.ru/profile/IpVoldaevIN-1625555",
+        "https://uslugi.yandex.ru/profile/OlegB-1863987",
+        "https://uslugi.yandex.ru/profile/PiterskijMaster-2783827",
+        "https://uslugi.yandex.ru/profile/Septikdom-3241948",
+        "https://uslugi.yandex.ru/profile/SergejPolyakov-141666"
+      ],
+      "operation_counts": {
+        "0": 0,
+        "1": 1,
+        "2": 4,
+        "unknown": 0
+      },
+      "full_match_counts": {
+        "exact": 4,
+        "not_exact": 1,
+        "unknown": 0
+      },
+      "missing_annotations": 0,
+      "operation": {
+        "lower": 0.8,
+        "upper": 0.8,
+        "hit": 1,
+        "hit_upper": 1
+      },
+      "full_match": {
+        "lower": 0.8,
+        "upper": 0.8,
+        "hit": 1,
+        "hit_upper": 1
+      }
+    },
+    {
+      "id": 2,
+      "query": "Замена смесителя",
+      "platform": "Яндекс Исполнители",
+      "status": "ok",
+      "city": "Санкт-Петербург",
+      "category": "Сантехника и подключение бытовой техники",
+      "source_url": "https://uslugi.yandex.ru/2-saint-petersburg/category?text=%D0%97%D0%B0%D0%BC%D0%B5%D0%BD%D0%B0%20%D1%81%D0%BC%D0%B5%D1%81%D0%B8%D1%82%D0%B5%D0%BB%D1%8F",
+      "query_type": "specific_operation",
+      "organic_count": 5,
+      "ads_count": 0,
+      "available": true,
+      "urls": [
+        "https://uslugi.yandex.ru/profile/AndrejT-1014356",
+        "https://uslugi.yandex.ru/profile/DanilAnipko-990787",
+        "https://uslugi.yandex.ru/profile/MaksimSavashhyov-1720998",
+        "https://uslugi.yandex.ru/profile/PavelK-3264227",
+        "https://uslugi.yandex.ru/profile/SergejG-606283"
+      ],
+      "operation_counts": {
+        "0": 0,
+        "1": 0,
+        "2": 5,
+        "unknown": 0
+      },
+      "full_match_counts": {
+        "exact": 5,
+        "not_exact": 0,
+        "unknown": 0
+      },
+      "missing_annotations": 0,
+      "operation": {
+        "lower": 1.0,
+        "upper": 1.0,
+        "hit": 1,
+        "hit_upper": 1
+      },
+      "full_match": {
+        "lower": 1.0,
+        "upper": 1.0,
+        "hit": 1,
+        "hit_upper": 1
+      }
+    },
+    {
+      "id": 3,
+      "query": "Замена труб водоснабжения",
+      "platform": "Яндекс Исполнители",
+      "status": "ok",
+      "city": "Санкт-Петербург",
+      "category": "Сантехника и подключение бытовой техники",
+      "source_url": "https://uslugi.yandex.ru/2-saint-petersburg/category?text=%D0%97%D0%B0%D0%BC%D0%B5%D0%BD%D0%B0%20%D1%82%D1%80%D1%83%D0%B1%20%D0%B2%D0%BE%D0%B4%D0%BE%D1%81%D0%BD%D0%B0%D0%B1%D0%B6%D0%B5%D0%BD%D0%B8%D1%8F",
+      "query_type": "specific_operation",
+      "organic_count": 5,
+      "ads_count": 0,
+      "available": true,
+      "urls": [
+        "https://uslugi.yandex.ru/profile/AleksandrSokolov-1345113",
+        "https://uslugi.yandex.ru/profile/AntonPetrachenko-541781",
+        "https://uslugi.yandex.ru/profile/MaksimSavashhyov-1720998",
+        "https://uslugi.yandex.ru/profile/SergejG-606283",
+        "https://uslugi.yandex.ru/profile/VladimirS-2962593"
+      ],
+      "operation_counts": {
+        "0": 0,
+        "1": 0,
+        "2": 5,
+        "unknown": 0
+      },
+      "full_match_counts": {
+        "exact": 5,
+        "not_exact": 0,
+        "unknown": 0
+      },
+      "missing_annotations": 0,
+      "operation": {
+        "lower": 1.0,
+        "upper": 1.0,
+        "hit": 1,
+        "hit_upper": 1
+      },
+      "full_match": {
+        "lower": 1.0,
+        "upper": 1.0,
+        "hit": 1,
+        "hit_upper": 1
+      }
+    },
+    {
+      "id": 4,
+      "query": "Подключение посудомоечной машины",
+      "platform": "Яндекс Исполнители",
+      "status": "ok",
+      "city": "Санкт-Петербург",
+      "category": "Сантехника и подключение бытовой техники",
+      "source_url": "https://uslugi.yandex.ru/2-saint-petersburg/category?text=%D0%9F%D0%BE%D0%B4%D0%BA%D0%BB%D1%8E%D1%87%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%BF%D0%BE%D1%81%D1%83%D0%B4%D0%BE%D0%BC%D0%BE%D0%B5%D1%87%D0%BD%D0%BE%D0%B9%20%D0%BC%D0%B0%D1%88%D0%B8%D0%BD%D1%8B",
+      "query_type": "specific_operation",
+      "organic_count": 5,
+      "ads_count": 0,
+      "available": true,
+      "urls": [
+        "https://uslugi.yandex.ru/profile/EhlitaServis-2542440",
+        "https://uslugi.yandex.ru/profile/IpVovchenkoAleksandr-2868701",
+        "https://uslugi.yandex.ru/profile/ServisnyjCentr-2982213",
+        "https://uslugi.yandex.ru/profile/Tekhnolider-2891516",
+        "https://uslugi.yandex.ru/profile/UmnyjMaster-3283503"
+      ],
+      "operation_counts": {
+        "0": 0,
+        "1": 0,
+        "2": 5,
+        "unknown": 0
+      },
+      "full_match_counts": {
+        "exact": 5,
+        "not_exact": 0,
+        "unknown": 0
+      },
+      "missing_annotations": 0,
+      "operation": {
+        "lower": 1.0,
+        "upper": 1.0,
+        "hit": 1,
+        "hit_upper": 1
+      },
+      "full_match": {
+        "lower": 1.0,
+        "upper": 1.0,
+        "hit": 1,
+        "hit_upper": 1
+      }
+    },
+    {
+      "id": 5,
+      "query": "Подключение стиральной машины",
+      "platform": "Яндекс Исполнители",
+      "status": "ok",
+      "city": "Санкт-Петербург",
+      "category": "Сантехника и подключение бытовой техники",
+      "source_url": "https://uslugi.yandex.ru/2-saint-petersburg/category?text=%D0%9F%D0%BE%D0%B4%D0%BA%D0%BB%D1%8E%D1%87%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%D1%82%D0%B8%D1%80%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE%D0%B9%20%D0%BC%D0%B0%D1%88%D0%B8%D0%BD%D1%8B",
+      "query_type": "specific_operation",
+      "organic_count": 5,
+      "ads_count": 0,
+      "available": true,
+      "urls": [
+        "https://uslugi.yandex.ru/profile/MaksimSavashhyov-1720998",
+        "https://uslugi.yandex.ru/profile/NafezSlejman-1651449",
+        "https://uslugi.yandex.ru/profile/VitalijP-498995",
+        "https://uslugi.yandex.ru/profile/VladimirMuravkin-652923",
+        "https://uslugi.yandex.ru/profile/YurijPetrovichPinchukov-897397"
+      ],
+      "operation_counts": {
+        "0": 0,
+        "1": 0,
+        "2": 5,
+        "unknown": 0
+      },
+      "full_match_counts": {
+        "exact": 5,
+        "not_exact": 0,
+        "unknown": 0
+      },
+      "missing_annotations": 0,
+      "operation": {
+        "lower": 1.0,
+        "upper": 1.0,
+        "hit": 1,
+        "hit_upper": 1
+      },
+      "full_match": {
+        "lower": 1.0,
+        "upper": 1.0,
+        "hit": 1,
+        "hit_upper": 1
+      }
+    },
+    {
+      "id": 6,
+      "query": "Ремонт стиральной машины",
+      "platform": "Яндекс Исполнители",
+      "status": "ok",
+      "city": "Санкт-Петербург",
+      "category": "Сантехника и подключение бытовой техники",
+      "source_url": "https://uslugi.yandex.ru/2-saint-petersburg/category?text=%D0%A0%D0%B5%D0%BC%D0%BE%D0%BD%D1%82%20%D1%81%D1%82%D0%B8%D1%80%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE%D0%B9%20%D0%BC%D0%B0%D1%88%D0%B8%D0%BD%D1%8B",
+      "query_type": "specific_operation",
+      "organic_count": 5,
+      "ads_count": 0,
+      "available": true,
+      "urls": [
+        "https://uslugi.yandex.ru/profile/AleksandrT-1439456",
+        "https://uslugi.yandex.ru/profile/AndrejP-2028867",
+        "https://uslugi.yandex.ru/profile/VadimMikhajlovichKryzhanovskij-528652",
+        "https://uslugi.yandex.ru/profile/VasilA-303661",
+        "https://uslugi.yandex.ru/profile/VladimirMuravkin-652923"
+      ],
+      "operation_counts": {
+        "0": 0,
+        "1": 0,
+        "2": 5,
+        "unknown": 0
+      },
+      "full_match_counts": {
+        "exact": 5,
+        "not_exact": 0,
+        "unknown": 0
+      },
+      "missing_annotations": 0,
+      "operation": {
+        "lower": 1.0,
+        "upper": 1.0,
+        "hit": 1,
+        "hit_upper": 1
+      },
+      "full_match": {
+        "lower": 1.0,
+        "upper": 1.0,
+        "hit": 1,
+        "hit_upper": 1
+      }
+    },
+    {
+      "id": 7,
+      "query": "Сантехник для дачи",
+      "platform": "Яндекс Исполнители",
+      "status": "ok",
+      "city": "Санкт-Петербург",
+      "category": "Сантехника и подключение бытовой техники",
+      "source_url": "https://uslugi.yandex.ru/2-saint-petersburg/category?text=%D0%A1%D0%B0%D0%BD%D1%82%D0%B5%D1%85%D0%BD%D0%B8%D0%BA%20%D0%B4%D0%BB%D1%8F%20%D0%B4%D0%B0%D1%87%D0%B8",
+      "query_type": "constrained",
+      "organic_count": 5,
+      "ads_count": 0,
+      "available": true,
+      "urls": [
+        "https://uslugi.yandex.ru/profile/FedorT-1797897",
+        "https://uslugi.yandex.ru/profile/OlegB-1863987",
+        "https://uslugi.yandex.ru/profile/SergejG-606283",
+        "https://uslugi.yandex.ru/profile/SergejPolyakov-141666",
+        "https://uslugi.yandex.ru/profile/VitalijP-498995"
+      ],
+      "operation_counts": {
+        "0": 0,
+        "1": 0,
+        "2": 5,
+        "unknown": 0
+      },
+      "full_match_counts": {
+        "exact": 1,
+        "not_exact": 0,
+        "unknown": 4
+      },
+      "missing_annotations": 0,
+      "operation": {
+        "lower": 1.0,
+        "upper": 1.0,
+        "hit": 1,
+        "hit_upper": 1
+      },
+      "full_match": {
+        "lower": 0.2,
+        "upper": 1.0,
+        "hit": 1,
+        "hit_upper": 1
+      }
+    },
+    {
+      "id": 8,
+      "query": "Сантехник для частного дома",
+      "platform": "Яндекс Исполнители",
+      "status": "ok",
+      "city": "Санкт-Петербург",
+      "category": "Сантехника и подключение бытовой техники",
+      "source_url": "https://uslugi.yandex.ru/2-saint-petersburg/category?text=%D0%A1%D0%B0%D0%BD%D1%82%D0%B5%D1%85%D0%BD%D0%B8%D0%BA%20%D0%B4%D0%BB%D1%8F%20%D1%87%D0%B0%D1%81%D1%82%D0%BD%D0%BE%D0%B3%D0%BE%20%D0%B4%D0%BE%D0%BC%D0%B0",
+      "query_type": "constrained",
+      "organic_count": 5,
+      "ads_count": 0,
+      "available": true,
+      "urls": [
+        "https://uslugi.yandex.ru/profile/AntonPetrachenko-541781",
+        "https://uslugi.yandex.ru/profile/DmitrijSmirnov-1675944",
+        "https://uslugi.yandex.ru/profile/SergejG-606283",
+        "https://uslugi.yandex.ru/profile/SlavaD-2107440",
+        "https://uslugi.yandex.ru/profile/YurijV-2828313"
+      ],
+      "operation_counts": {
+        "0": 0,
+        "1": 1,
+        "2": 4,
+        "unknown": 0
+      },
+      "full_match_counts": {
+        "exact": 0,
+        "not_exact": 1,
+        "unknown": 4
+      },
+      "missing_annotations": 0,
+      "operation": {
+        "lower": 0.8,
+        "upper": 0.8,
+        "hit": 1,
+        "hit_upper": 1
+      },
+      "full_match": {
+        "lower": 0.0,
+        "upper": 0.8,
+        "hit": 0,
+        "hit_upper": 1
+      }
+    },
+    {
+      "id": 9,
+      "query": "Сантехник круглосуточно",
+      "platform": "Яндекс Исполнители",
+      "status": "ok",
+      "city": "Санкт-Петербург",
+      "category": "Сантехника и подключение бытовой техники",
+      "source_url": "https://uslugi.yandex.ru/2-saint-petersburg/category?text=%D0%A1%D0%B0%D0%BD%D1%82%D0%B5%D1%85%D0%BD%D0%B8%D0%BA%20%D0%BA%D1%80%D1%83%D0%B3%D0%BB%D0%BE%D1%81%D1%83%D1%82%D0%BE%D1%87%D0%BD%D0%BE",
+      "query_type": "constrained",
+      "organic_count": 5,
+      "ads_count": 0,
+      "available": true,
+      "urls": [
+        "https://uslugi.yandex.ru/profile/AntonPetrachenko-541781",
+        "https://uslugi.yandex.ru/profile/DmitrijRozhkov-2763249",
+        "https://uslugi.yandex.ru/profile/OlegB-1863987",
+        "https://uslugi.yandex.ru/profile/SergejG-606283",
+        "https://uslugi.yandex.ru/profile/SergejPolyakov-141666"
+      ],
+      "operation_counts": {
+        "0": 0,
+        "1": 0,
+        "2": 5,
+        "unknown": 0
+      },
+      "full_match_counts": {
+        "exact": 1,
+        "not_exact": 0,
+        "unknown": 4
+      },
+      "missing_annotations": 0,
+      "operation": {
+        "lower": 1.0,
+        "upper": 1.0,
+        "hit": 1,
+        "hit_upper": 1
+      },
+      "full_match": {
+        "lower": 0.2,
+        "upper": 1.0,
+        "hit": 1,
+        "hit_upper": 1
+      }
+    },
+    {
+      "id": 10,
+      "query": "Сантехник на дом",
+      "platform": "Яндекс Исполнители",
+      "status": "ok",
+      "city": "Санкт-Петербург",
+      "category": "Сантехника и подключение бытовой техники",
+      "source_url": "https://uslugi.yandex.ru/2-saint-petersburg/category?text=%D0%A1%D0%B0%D0%BD%D1%82%D0%B5%D1%85%D0%BD%D0%B8%D0%BA%20%D0%BD%D0%B0%20%D0%B4%D0%BE%D0%BC",
+      "query_type": "constrained",
+      "organic_count": 5,
+      "ads_count": 0,
+      "available": true,
+      "urls": [
+        "https://uslugi.yandex.ru/profile/DmitrijRozhkov-2763249",
+        "https://uslugi.yandex.ru/profile/OlegB-1863987",
+        "https://uslugi.yandex.ru/profile/SergejG-606283",
+        "https://uslugi.yandex.ru/profile/SergejPolyakov-141666",
+        "https://uslugi.yandex.ru/profile/VladislavMisyurin-229696"
+      ],
+      "operation_counts": {
+        "0": 0,
+        "1": 0,
+        "2": 5,
+        "unknown": 0
+      },
+      "full_match_counts": {
+        "exact": 2,
+        "not_exact": 0,
+        "unknown": 3
+      },
+      "missing_annotations": 0,
+      "operation": {
+        "lower": 1.0,
+        "upper": 1.0,
+        "hit": 1,
+        "hit_upper": 1
+      },
+      "full_match": {
+        "lower": 0.4,
+        "upper": 1.0,
+        "hit": 1,
+        "hit_upper": 1
+      }
+    },
+    {
+      "id": 11,
+      "query": "Сантехник недорого",
+      "platform": "Яндекс Исполнители",
+      "status": "ok",
+      "city": "Санкт-Петербург",
+      "category": "Сантехника и подключение бытовой техники",
+      "source_url": "https://uslugi.yandex.ru/2-saint-petersburg/category?text=%D0%A1%D0%B0%D0%BD%D1%82%D0%B5%D1%85%D0%BD%D0%B8%D0%BA%20%D0%BD%D0%B5%D0%B4%D0%BE%D1%80%D0%BE%D0%B3%D0%BE",
+      "query_type": "constrained",
+      "organic_count": 5,
+      "ads_count": 0,
+      "available": true,
+      "urls": [
+        "https://uslugi.yandex.ru/profile/DmitrijRozhkov-2763249",
+        "https://uslugi.yandex.ru/profile/OlegB-1863987",
+        "https://uslugi.yandex.ru/profile/SergejG-606283",
+        "https://uslugi.yandex.ru/profile/SergejPolyakov-141666",
+        "https://uslugi.yandex.ru/profile/VitalijP-498995"
+      ],
+      "operation_counts": {
+        "0": 0,
+        "1": 0,
+        "2": 5,
+        "unknown": 0
+      },
+      "full_match_counts": {
+        "exact": 0,
+        "not_exact": 0,
+        "unknown": 5
+      },
+      "missing_annotations": 0,
+      "operation": {
+        "lower": 1.0,
+        "upper": 1.0,
+        "hit": 1,
+        "hit_upper": 1
+      },
+      "full_match": {
+        "lower": 0.0,
+        "upper": 1.0,
+        "hit": 0,
+        "hit_upper": 1
+      }
+    },
+    {
+      "id": 12,
+      "query": "Срочная установка смесителя",
+      "platform": "Яндекс Исполнители",
+      "status": "ok",
+      "city": "Санкт-Петербург",
+      "category": "Сантехника и подключение бытовой техники",
+      "source_url": "https://uslugi.yandex.ru/2-saint-petersburg/category?text=%D0%A1%D1%80%D0%BE%D1%87%D0%BD%D0%B0%D1%8F%20%D1%83%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%BA%D0%B0%20%D1%81%D0%BC%D0%B5%D1%81%D0%B8%D1%82%D0%B5%D0%BB%D1%8F",
+      "query_type": "constrained",
+      "organic_count": 5,
+      "ads_count": 0,
+      "available": true,
+      "urls": [
+        "https://uslugi.yandex.ru/profile/DmitrijRozhkov-2763249",
+        "https://uslugi.yandex.ru/profile/EvgenijSmirnov-1824382",
+        "https://uslugi.yandex.ru/profile/OlegGripas-2457886",
+        "https://uslugi.yandex.ru/profile/PavelAleksandrovichE-2687728",
+        "https://uslugi.yandex.ru/profile/RaulYa-1390302"
+      ],
+      "operation_counts": {
+        "0": 0,
+        "1": 1,
+        "2": 4,
+        "unknown": 0
+      },
+      "full_match_counts": {
+        "exact": 0,
+        "not_exact": 1,
+        "unknown": 4
+      },
+      "missing_annotations": 0,
+      "operation": {
+        "lower": 0.8,
+        "upper": 0.8,
+        "hit": 1,
+        "hit_upper": 1
+      },
+      "full_match": {
+        "lower": 0.0,
+        "upper": 0.8,
+        "hit": 0,
+        "hit_upper": 1
+      }
+    },
+    {
+      "id": 13,
+      "query": "Срочный вызов сантехника",
+      "platform": "Яндекс Исполнители",
+      "status": "ok",
+      "city": "Санкт-Петербург",
+      "category": "Сантехника и подключение бытовой техники",
+      "source_url": "https://uslugi.yandex.ru/2-saint-petersburg/category?text=%D0%A1%D1%80%D0%BE%D1%87%D0%BD%D1%8B%D0%B9%20%D0%B2%D1%8B%D0%B7%D0%BE%D0%B2%20%D1%81%D0%B0%D0%BD%D1%82%D0%B5%D1%85%D0%BD%D0%B8%D0%BA%D0%B0",
+      "query_type": "constrained",
+      "organic_count": 5,
+      "ads_count": 0,
+      "available": true,
+      "urls": [
+        "https://uslugi.yandex.ru/profile/AntonPetrachenko-541781",
+        "https://uslugi.yandex.ru/profile/DmitrijRozhkov-2763249",
+        "https://uslugi.yandex.ru/profile/OlegB-1863987",
+        "https://uslugi.yandex.ru/profile/SergejPolyakov-141666",
+        "https://uslugi.yandex.ru/profile/VitalijP-498995"
+      ],
+      "operation_counts": {
+        "0": 0,
+        "1": 0,
+        "2": 5,
+        "unknown": 0
+      },
+      "full_match_counts": {
+        "exact": 1,
+        "not_exact": 0,
+        "unknown": 4
+      },
+      "missing_annotations": 0,
+      "operation": {
+        "lower": 1.0,
+        "upper": 1.0,
+        "hit": 1,
+        "hit_upper": 1
+      },
+      "full_match": {
+        "lower": 0.2,
+        "upper": 1.0,
+        "hit": 1,
+        "hit_upper": 1
+      }
+    },
+    {
+      "id": 14,
+      "query": "Услуги сантехника",
+      "platform": "Яндекс Исполнители",
+      "status": "ok",
+      "city": "Санкт-Петербург",
+      "category": "Сантехника и подключение бытовой техники",
+      "source_url": "https://uslugi.yandex.ru/2-saint-petersburg/category?text=%D0%A3%D1%81%D0%BB%D1%83%D0%B3%D0%B8%20%D1%81%D0%B0%D0%BD%D1%82%D0%B5%D1%85%D0%BD%D0%B8%D0%BA%D0%B0",
+      "query_type": "general_service",
+      "organic_count": 5,
+      "ads_count": 0,
+      "available": true,
+      "urls": [
+        "https://uslugi.yandex.ru/profile/DmitrijRozhkov-2763249",
+        "https://uslugi.yandex.ru/profile/DmitrijSmirnov-1675944",
+        "https://uslugi.yandex.ru/profile/MaksimSavashhyov-1720998",
+        "https://uslugi.yandex.ru/profile/OlegB-1863987",
+        "https://uslugi.yandex.ru/profile/VladislavMisyurin-229696"
+      ],
+      "operation_counts": {
+        "0": 0,
+        "1": 0,
+        "2": 5,
+        "unknown": 0
+      },
+      "full_match_counts": {
+        "exact": 5,
+        "not_exact": 0,
+        "unknown": 0
+      },
+      "missing_annotations": 0,
+      "operation": {
+        "lower": 1.0,
+        "upper": 1.0,
+        "hit": 1,
+        "hit_upper": 1
+      },
+      "full_match": {
+        "lower": 1.0,
+        "upper": 1.0,
+        "hit": 1,
+        "hit_upper": 1
+      }
+    },
+    {
+      "id": 15,
+      "query": "Услуги сантехника в Санкт-Петербурге",
+      "platform": "Яндекс Исполнители",
+      "status": "ok",
+      "city": "Санкт-Петербург",
+      "category": "Сантехника и подключение бытовой техники",
+      "source_url": "https://uslugi.yandex.ru/2-saint-petersburg/category?text=%D0%A3%D1%81%D0%BB%D1%83%D0%B3%D0%B8%20%D1%81%D0%B0%D0%BD%D1%82%D0%B5%D1%85%D0%BD%D0%B8%D0%BA%D0%B0%20%D0%B2%20%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%D0%B5",
+      "query_type": "general_service",
+      "organic_count": 5,
+      "ads_count": 0,
+      "available": true,
+      "urls": [
+        "https://uslugi.yandex.ru/profile/DanilAnipko-990787",
+        "https://uslugi.yandex.ru/profile/DmitrijRozhkov-2763249",
+        "https://uslugi.yandex.ru/profile/DmitrijSmirnov-1675944",
+        "https://uslugi.yandex.ru/profile/NikolajAleksandrovichK-1829851",
+        "https://uslugi.yandex.ru/profile/SergejF-1364196"
+      ],
+      "operation_counts": {
+        "0": 0,
+        "1": 0,
+        "2": 5,
+        "unknown": 0
+      },
+      "full_match_counts": {
+        "exact": 4,
+        "not_exact": 0,
+        "unknown": 1
+      },
+      "missing_annotations": 0,
+      "operation": {
+        "lower": 1.0,
+        "upper": 1.0,
+        "hit": 1,
+        "hit_upper": 1
+      },
+      "full_match": {
+        "lower": 0.8,
+        "upper": 1.0,
+        "hit": 1,
+        "hit_upper": 1
+      }
+    },
+    {
+      "id": 16,
+      "query": "Установка ванны",
+      "platform": "Яндекс Исполнители",
+      "status": "ok",
+      "city": "Санкт-Петербург",
+      "category": "Сантехника и подключение бытовой техники",
+      "source_url": "https://uslugi.yandex.ru/2-saint-petersburg/category?text=%D0%A3%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%BA%D0%B0%20%D0%B2%D0%B0%D0%BD%D0%BD%D1%8B",
+      "query_type": "specific_operation",
+      "organic_count": 5,
+      "ads_count": 0,
+      "available": true,
+      "urls": [
+        "https://uslugi.yandex.ru/profile/AleksandrKh-3022831",
+        "https://uslugi.yandex.ru/profile/SergejG-606283",
+        "https://uslugi.yandex.ru/profile/SergejPolyakov-141666",
+        "https://uslugi.yandex.ru/profile/SlavaD-2107440",
+        "https://uslugi.yandex.ru/profile/YunusAzamov-2156688"
+      ],
+      "operation_counts": {
+        "0": 0,
+        "1": 0,
+        "2": 5,
+        "unknown": 0
+      },
+      "full_match_counts": {
+        "exact": 5,
+        "not_exact": 0,
+        "unknown": 0
+      },
+      "missing_annotations": 0,
+      "operation": {
+        "lower": 1.0,
+        "upper": 1.0,
+        "hit": 1,
+        "hit_upper": 1
+      },
+      "full_match": {
+        "lower": 1.0,
+        "upper": 1.0,
+        "hit": 1,
+        "hit_upper": 1
+      }
+    },
+    {
+      "id": 17,
+      "query": "Установка ванны недорого",
+      "platform": "Яндекс Исполнители",
+      "status": "ok",
+      "city": "Санкт-Петербург",
+      "category": "Сантехника и подключение бытовой техники",
+      "source_url": "https://uslugi.yandex.ru/2-saint-petersburg/category?text=%D0%A3%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%BA%D0%B0%20%D0%B2%D0%B0%D0%BD%D0%BD%D1%8B%20%D0%BD%D0%B5%D0%B4%D0%BE%D1%80%D0%BE%D0%B3%D0%BE",
+      "query_type": "constrained",
+      "organic_count": 5,
+      "ads_count": 0,
+      "available": true,
+      "urls": [
+        "https://uslugi.yandex.ru/profile/AleksandrKh-3022831",
+        "https://uslugi.yandex.ru/profile/PavelK-3264227",
+        "https://uslugi.yandex.ru/profile/SlavaD-2107440",
+        "https://uslugi.yandex.ru/profile/YunusAzamov-2156688",
+        "https://uslugi.yandex.ru/profile/YurijV-2828313"
+      ],
+      "operation_counts": {
+        "0": 0,
+        "1": 0,
+        "2": 5,
+        "unknown": 0
+      },
+      "full_match_counts": {
+        "exact": 0,
+        "not_exact": 0,
+        "unknown": 5
+      },
+      "missing_annotations": 0,
+      "operation": {
+        "lower": 1.0,
+        "upper": 1.0,
+        "hit": 1,
+        "hit_upper": 1
+      },
+      "full_match": {
+        "lower": 0.0,
+        "upper": 1.0,
+        "hit": 0,
+        "hit_upper": 1
+      }
+    },
+    {
+      "id": 18,
+      "query": "Установка смесителя",
+      "platform": "Яндекс Исполнители",
+      "status": "ok",
+      "city": "Санкт-Петербург",
+      "category": "Сантехника и подключение бытовой техники",
+      "source_url": "https://uslugi.yandex.ru/2-saint-petersburg/category?text=%D0%A3%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%BA%D0%B0%20%D1%81%D0%BC%D0%B5%D1%81%D0%B8%D1%82%D0%B5%D0%BB%D1%8F",
+      "query_type": "specific_operation",
+      "organic_count": 5,
+      "ads_count": 0,
+      "available": true,
+      "urls": [
+        "https://uslugi.yandex.ru/profile/DenisEvgenevichK-1193100",
+        "https://uslugi.yandex.ru/profile/DmitrijRozhkov-2763249",
+        "https://uslugi.yandex.ru/profile/MaksimCh-1455046",
+        "https://uslugi.yandex.ru/profile/OlegGripas-2457886",
+        "https://uslugi.yandex.ru/profile/SergejG-606283"
+      ],
+      "operation_counts": {
+        "0": 1,
+        "1": 0,
+        "2": 4,
+        "unknown": 0
+      },
+      "full_match_counts": {
+        "exact": 4,
+        "not_exact": 1,
+        "unknown": 0
+      },
+      "missing_annotations": 0,
+      "operation": {
+        "lower": 0.8,
+        "upper": 0.8,
+        "hit": 1,
+        "hit_upper": 1
+      },
+      "full_match": {
+        "lower": 0.8,
+        "upper": 0.8,
+        "hit": 1,
+        "hit_upper": 1
+      }
+    },
+    {
+      "id": 19,
+      "query": "Установка смесителя Grohe",
+      "platform": "Яндекс Исполнители",
+      "status": "ok",
+      "city": "Санкт-Петербург",
+      "category": "Сантехника и подключение бытовой техники",
+      "source_url": "https://uslugi.yandex.ru/2-saint-petersburg/category?text=%D0%A3%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%BA%D0%B0%20%D1%81%D0%BC%D0%B5%D1%81%D0%B8%D1%82%D0%B5%D0%BB%D1%8F%20Grohe",
+      "query_type": "object_or_brand",
+      "organic_count": 5,
+      "ads_count": 0,
+      "available": true,
+      "urls": [
+        "https://uslugi.yandex.ru/profile/AntonPetrachenko-541781",
+        "https://uslugi.yandex.ru/profile/DmitrijRozhkov-2763249",
+        "https://uslugi.yandex.ru/profile/SergejG-606283",
+        "https://uslugi.yandex.ru/profile/ViktorDzyuba-1057008",
+        "https://uslugi.yandex.ru/profile/VladislavMisyurin-229696"
+      ],
+      "operation_counts": {
+        "0": 0,
+        "1": 0,
+        "2": 5,
+        "unknown": 0
+      },
+      "full_match_counts": {
+        "exact": 0,
+        "not_exact": 0,
+        "unknown": 5
+      },
+      "missing_annotations": 0,
+      "operation": {
+        "lower": 1.0,
+        "upper": 1.0,
+        "hit": 1,
+        "hit_upper": 1
+      },
+      "full_match": {
+        "lower": 0.0,
+        "upper": 1.0,
+        "hit": 0,
+        "hit_upper": 1
+      }
+    },
+    {
+      "id": 20,
+      "query": "Установка смесителя Grohe в Санкт-Петербурге",
+      "platform": "Яндекс Исполнители",
+      "status": "ok",
+      "city": "Санкт-Петербург",
+      "category": "Сантехника и подключение бытовой техники",
+      "source_url": "https://uslugi.yandex.ru/2-saint-petersburg/category?text=%D0%A3%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%BA%D0%B0%20%D1%81%D0%BC%D0%B5%D1%81%D0%B8%D1%82%D0%B5%D0%BB%D1%8F%20Grohe%20%D0%B2%20%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%D0%B5",
+      "query_type": "object_or_brand",
+      "organic_count": 5,
+      "ads_count": 0,
+      "available": true,
+      "urls": [
+        "https://uslugi.yandex.ru/profile/AndrejB-332226",
+        "https://uslugi.yandex.ru/profile/DmitrijRozhkov-2763249",
+        "https://uslugi.yandex.ru/profile/EvgenijAleksandrovichB-365581",
+        "https://uslugi.yandex.ru/profile/PavelAleksandrovichE-2687728",
+        "https://uslugi.yandex.ru/profile/VladislavMisyurin-229696"
+      ],
+      "operation_counts": {
+        "0": 0,
+        "1": 0,
+        "2": 5,
+        "unknown": 0
+      },
+      "full_match_counts": {
+        "exact": 0,
+        "not_exact": 0,
+        "unknown": 5
+      },
+      "missing_annotations": 0,
+      "operation": {
+        "lower": 1.0,
+        "upper": 1.0,
+        "hit": 1,
+        "hit_upper": 1
+      },
+      "full_match": {
+        "lower": 0.0,
+        "upper": 1.0,
+        "hit": 0,
+        "hit_upper": 1
+      }
+    },
+    {
+      "id": 21,
+      "query": "Установка смесителя в СПб",
+      "platform": "Яндекс Исполнители",
+      "status": "ok",
+      "city": "Санкт-Петербург",
+      "category": "Сантехника и подключение бытовой техники",
+      "source_url": "https://uslugi.yandex.ru/2-saint-petersburg/category?text=%D0%A3%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%BA%D0%B0%20%D1%81%D0%BC%D0%B5%D1%81%D0%B8%D1%82%D0%B5%D0%BB%D1%8F%20%D0%B2%20%D0%A1%D0%9F%D0%B1",
+      "query_type": "specific_operation",
+      "organic_count": 5,
+      "ads_count": 0,
+      "available": true,
+      "urls": [
+        "https://uslugi.yandex.ru/profile/DmitrijRozhkov-2763249",
+        "https://uslugi.yandex.ru/profile/NikolajAleksandrovichK-1829851",
+        "https://uslugi.yandex.ru/profile/OlegGripas-2457886",
+        "https://uslugi.yandex.ru/profile/PavelAleksandrovichE-2687728",
+        "https://uslugi.yandex.ru/profile/RaulYa-1390302"
+      ],
+      "operation_counts": {
+        "0": 0,
+        "1": 0,
+        "2": 5,
+        "unknown": 0
+      },
+      "full_match_counts": {
+        "exact": 5,
+        "not_exact": 0,
+        "unknown": 0
+      },
+      "missing_annotations": 0,
+      "operation": {
+        "lower": 1.0,
+        "upper": 1.0,
+        "hit": 1,
+        "hit_upper": 1
+      },
+      "full_match": {
+        "lower": 1.0,
+        "upper": 1.0,
+        "hit": 1,
+        "hit_upper": 1
+      }
+    },
+    {
+      "id": 22,
+      "query": "Установка смесителя в Санкт-Петербурге",
+      "platform": "Яндекс Исполнители",
+      "status": "ok",
+      "city": "Санкт-Петербург",
+      "category": "Сантехника и подключение бытовой техники",
+      "source_url": "https://uslugi.yandex.ru/2-saint-petersburg/category?text=%D0%A3%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%BA%D0%B0%20%D1%81%D0%BC%D0%B5%D1%81%D0%B8%D1%82%D0%B5%D0%BB%D1%8F%20%D0%B2%20%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%D0%B5",
+      "query_type": "specific_operation",
+      "organic_count": 5,
+      "ads_count": 0,
+      "available": true,
+      "urls": [
+        "https://uslugi.yandex.ru/profile/DmitrijRozhkov-2763249",
+        "https://uslugi.yandex.ru/profile/NikolajAleksandrovichK-1829851",
+        "https://uslugi.yandex.ru/profile/OlegGripas-2457886",
+        "https://uslugi.yandex.ru/profile/PavelAleksandrovichE-2687728",
+        "https://uslugi.yandex.ru/profile/RaulYa-1390302"
+      ],
+      "operation_counts": {
+        "0": 0,
+        "1": 0,
+        "2": 5,
+        "unknown": 0
+      },
+      "full_match_counts": {
+        "exact": 4,
+        "not_exact": 0,
+        "unknown": 1
+      },
+      "missing_annotations": 0,
+      "operation": {
+        "lower": 1.0,
+        "upper": 1.0,
+        "hit": 1,
+        "hit_upper": 1
+      },
+      "full_match": {
+        "lower": 0.8,
+        "upper": 1.0,
+        "hit": 1,
+        "hit_upper": 1
+      }
+    },
+    {
+      "id": 23,
+      "query": "Установка счётчиков воды",
+      "platform": "Яндекс Исполнители",
+      "status": "ok",
+      "city": "Санкт-Петербург",
+      "category": "Сантехника и подключение бытовой техники",
+      "source_url": "https://uslugi.yandex.ru/2-saint-petersburg/category?text=%D0%A3%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%BA%D0%B0%20%D1%81%D1%87%D1%91%D1%82%D1%87%D0%B8%D0%BA%D0%BE%D0%B2%20%D0%B2%D0%BE%D0%B4%D1%8B",
+      "query_type": "specific_operation",
+      "organic_count": 5,
+      "ads_count": 0,
+      "available": true,
+      "urls": [
+        "https://uslugi.yandex.ru/profile/AntonPetrachenko-541781",
+        "https://uslugi.yandex.ru/profile/DanilAnipko-990787",
+        "https://uslugi.yandex.ru/profile/GrigorijLukashejko-1799761",
+        "https://uslugi.yandex.ru/profile/Lenmetroservis-2947296",
+        "https://uslugi.yandex.ru/profile/SergejG-606283"
+      ],
+      "operation_counts": {
+        "0": 0,
+        "1": 0,
+        "2": 5,
+        "unknown": 0
+      },
+      "full_match_counts": {
+        "exact": 5,
+        "not_exact": 0,
+        "unknown": 0
+      },
+      "missing_annotations": 0,
+      "operation": {
+        "lower": 1.0,
+        "upper": 1.0,
+        "hit": 1,
+        "hit_upper": 1
+      },
+      "full_match": {
+        "lower": 1.0,
+        "upper": 1.0,
+        "hit": 1,
+        "hit_upper": 1
+      }
+    },
+    {
+      "id": 24,
+      "query": "Устранение засора раковины",
+      "platform": "Яндекс Исполнители",
+      "status": "ok",
+      "city": "Санкт-Петербург",
+      "category": "Сантехника и подключение бытовой техники",
+      "source_url": "https://uslugi.yandex.ru/2-saint-petersburg/category?text=%D0%A3%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%B7%D0%B0%D1%81%D0%BE%D1%80%D0%B0%20%D1%80%D0%B0%D0%BA%D0%BE%D0%B2%D0%B8%D0%BD%D1%8B",
+      "query_type": "specific_operation",
+      "organic_count": 5,
+      "ads_count": 0,
+      "available": true,
+      "urls": [
+        "https://uslugi.yandex.ru/profile/SergejG-606283",
+        "https://uslugi.yandex.ru/profile/SergejNovokreshhenov-347132",
+        "https://uslugi.yandex.ru/profile/ViktorB-379210",
+        "https://uslugi.yandex.ru/profile/ViktorDzyuba-1057008",
+        "https://uslugi.yandex.ru/profile/Zasoramnet-3056139"
+      ],
+      "operation_counts": {
+        "0": 0,
+        "1": 0,
+        "2": 5,
+        "unknown": 0
+      },
+      "full_match_counts": {
+        "exact": 5,
+        "not_exact": 0,
+        "unknown": 0
+      },
+      "missing_annotations": 0,
+      "operation": {
+        "lower": 1.0,
+        "upper": 1.0,
+        "hit": 1,
+        "hit_upper": 1
+      },
+      "full_match": {
+        "lower": 1.0,
+        "upper": 1.0,
+        "hit": 1,
+        "hit_upper": 1
+      }
+    }
+  ]
+}

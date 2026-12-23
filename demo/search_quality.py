@@ -53,6 +53,27 @@ STYLE = """
     gap: 12px;
     margin: 16px 0;
 }
+#search-quality .sq-paired {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
+}
+#search-quality .sq-paired h3 {
+    margin: 0 0 14px;
+}
+#search-quality .sq-paired .sq-bar {
+    display: flex;
+    height: 12px;
+}
+#search-quality .sq-paired .sq-label {
+    margin-bottom: 16px;
+    font-size: 14px;
+}
+#search-quality .sq-paired strong {
+    color: #006458;
+    font-size: 21px;
+}
+#search-quality .sq-paired .sq-unknown {
+    background: repeating-linear-gradient(120deg, #f8deac 0 4px, #eac57c 4px 7px);
+}
 #search-quality .sq-card {
     background: white;
     padding: 18px;
@@ -227,7 +248,7 @@ def interval(metric):
     )
 
 
-def navigation():
+def navigation(with_experiment=False):
     links = (
         ("sq-overview", "Сводка"),
         ("sq-comparison", "Площадки"),
@@ -240,6 +261,8 @@ def navigation():
         ("sq-methodology", "Методология")
     )
 
+    if with_experiment:
+        links = links[:2] + (("sq-gis-ab", "Эксперимент 2ГИС"),) + links[2:]
     return "<nav>" + "".join(
         f'<a href="#{key}">{esc(label)}</a>'
         for key, label in links
@@ -263,7 +286,7 @@ def overview(data):
         f'Повторный срез: {esc(data["repeat_date"])}.</p>'
     )
 
-    text += navigation()
+    text += navigation(has_profile_experiment(data))
     text += '<div class="sq-grid">'
 
     for label, value in (
@@ -283,16 +306,62 @@ def overview(data):
 
     identity = data["annotation_identity"]
 
+    model = identity["model_version"].split("@")[0]
+    stage = (f'после evidence.py ({esc(data["postprocess"])})'
+             if data.get("postprocess") else "без подтверждённой постобработки")
     text += (
-        '<p class="sq-note">'
-        "Релевантность рассчитана по оценкам LLM, "
-        "а не по полной ручной разметке. "
-        f'Модель: {esc(identity["model_version"])}. '
-        f'Промпт: {esc(identity["prompt_version"])}. '
-        f'Прогон: {esc(identity["annotator_id"])}.'
-        "</p>"
+        f'<p class="sq-note"><strong>{esc(model)} {stage}.</strong> '
+        'Оценки основаны на тексте карточек. Ручная проверка охватывает часть выборки.</p>'
+        '<details><summary>Версии и источник оценок</summary>'
+        f'<p>Модель {esc(identity["model_version"])}<br>'
+        f'Промпт {esc(identity["prompt_version"])}<br>'
+        f'Прогон {esc(identity["annotator_id"])}</p>'
     )
+    if data.get("archive_sha256"):
+        text += (f'<p>Пересчёт сохранённых ответов через rescore.py. '
+                 f'SHA-256 исходной базы {esc(data["archive_sha256"])}</p>')
+    text += "</details>"
 
+    return text
+
+
+def paired_comparison(data):
+    common = set(data["common_queries"])
+    if not common:
+        return "<p>Нет общих запросов с полными оценками.</p>"
+
+    text = (
+        f'<p>Общих запросов с оценками на обеих площадках — <b>{len(common)}</b>. '
+        'Зелёный цвет показывает подтверждённые совпадения. '
+        'Полосатая часть добавляет карточки с недостатком данных до верхней границы.</p>'
+        '<div class="sq-grid sq-paired">'
+    )
+    for platform, metrics in data["by_platform_common"].items():
+        rows = [r for r in data["scenarios"]
+                if r["platform"] == platform and r["query"] in common]
+        total = len(rows) * data["denominator"]
+        text += f'<div class="sq-card"><h3>{esc(platform)}</h3>'
+        for key, label, match in (("operation", "Точная операция", "2"),
+                                  ("full_match", "Полное совпадение", "exact")):
+            metric = metrics[key]
+            hits = sum(r[key + "_counts"][match] for r in rows)
+            unknown = sum(r[key + "_counts"]["unknown"] for r in rows)
+            text += (
+                f'<div>{label} · <strong>{pct(metric["lower"])}</strong></div>'
+                '<div class="sq-bar" aria-hidden="true">'
+                f'<span style="background:#007666;width:{hits / total:.4%}"></span>'
+                f'<span class="sq-unknown" style="width:{unknown / total:.4%}"></span></div>'
+                f'<div class="sq-label">Подтверждено {hits} из {total} · '
+                f'Неизвестно {unknown}<br>Верхняя граница {pct(metric["upper"])}</div>'
+            )
+        text += (f'<div>Хотя бы одно полное совпадение в топ-5 '
+                 f'— <b>{pct(metrics["full_match"]["hit"])}</b> запросов</div></div>')
+    text += "</div>"
+    excluded = sorted({r["query"] for r in data["scenarios"]} - common)
+    if excluded:
+        text += ('<p class="sq-note">Из сравнения исключены запросы без полной оценки '
+                 'хотя бы на одной площадке. В статистике доступности они сохранены. '
+                 + esc(", ".join(excluded)) + '.</p>')
     return text
 
 
@@ -301,6 +370,11 @@ def comparison(data):
         '<h3 id="sq-comparison">'
         "Сравнение площадок</h3>"
     )
+
+    paired = "by_platform_common" in data
+    if paired:
+        text += paired_comparison(data)
+        text += "<details><summary>Все снимки каждой площадки, включая необщие запросы</summary>"
 
     rows = []
 
@@ -382,7 +456,7 @@ def comparison(data):
 
         text += "</div>"
 
-    return text + "</div>"
+    return text + "</div>" + ("</details>" if paired else "")
 
 
 def availability_section(data):
@@ -433,7 +507,7 @@ def query_types_section(data):
                 pct(m["full_match"]["hit"])
             ))
 
-    return "<h3>Метрики по типам запросов</h3>" + table((
+    return "<h3>Типы запросов по всем снимкам каждой площадки</h3>" + table((
         "Площадка",
         "Тип",
         "Снимков",
@@ -776,10 +850,11 @@ def agreement_section(data):
     return text
 
 
-def evaluation_section(data):
+def evaluation_section(data, reviewed=False):
+    stage = "после evidence.py" if reviewed else "исходный прогон"
     text = (
         '<h2 id="sq-evaluation">'
-        "Qwen vs Gold — исходный прогон</h2>"
+        f"Qwen vs Gold — {stage}</h2>"
     )
 
     text += (
@@ -787,6 +862,11 @@ def evaluation_section(data):
         f'Промпт: {esc(data["prompt_version"])}. '
         f'Прогон: {esc(data["llm_id"])}.</p>'
     )
+
+    if reviewed:
+        n = data["overall"]["full_match"]["total"]
+        text += (f'<p class="sq-note">Правила evidence.py подбирали на этих же парах '
+                 f'({n}). Согласие с Gold на них может быть выше, чем на новых данных.</p>')
 
     overall = data["overall"]
 
@@ -894,18 +974,17 @@ def evaluation_section(data):
         "Qwen с Gold, а не качество поисковой площадки. "
         "Macro-F1 усредняется по классам, "
         "представленным в Gold. "
-        "Улучшенная версия Qwen с постобработкой "
-        "не смешивается с исходным прогоном."
         "</p>"
     )
 
     return text
 
 
-def errors_section(data):
+def errors_section(data, reviewed=False):
+    stage = "после evidence.py" if reviewed else "в исходном прогоне"
     text = (
         '<h2 id="sq-errors">'
-        "Ошибки исходного Qwen</h2>"
+        f"Ошибки Qwen {stage}</h2>"
     )
 
     counts = data["overall"]["error_counts"]
@@ -1070,30 +1149,115 @@ def validate_reports(search, agreement, evaluation):
         )
 
 
+def has_profile_experiment(search):
+    return (search["date"] == "2026-12-20"
+            and search.get("postprocess") == "evidence-1.1"
+            and search["annotation_identity"]["annotator_id"] == "ollama:qwen3:8b/5decc4f9e3d9dfa2")
+
+
+def profile_experiment(search, experiment):
+    """Проверяем парность и показываем эксперимент отдельно от основной выдачи."""
+    identity = search["annotation_identity"]
+    if (experiment["mode"] != "ollama" or experiment["model"] != identity["model_version"]
+            or experiment["rules"] != search["postprocess"]
+            or experiment["prompt"] != identity["prompt_version"]):
+        raise ValueError("Версии оценки 2ГИС не совпадают")
+
+    rows = experiment["rows"]
+    snapshots = {r["query"]: r for r in search["scenarios"]
+                 if r["platform"] == "2ГИС" and r["available"]}
+    if len(rows) != 115 or len({r["id"] for r in rows}) != 115 or len(snapshots) != 23:
+        raise ValueError("Нарушен состав пар 2ГИС")
+    for query, source in snapshots.items():
+        group = [r for r in rows if r["query"] == query]
+        if len(group) != 5:
+            raise ValueError("Нарушен топ-5 в эксперименте")
+        for field in ("operation", "full_match"):
+            key = "operation_score" if field == "operation" else field
+            for value, n in source[field + "_counts"].items():
+                if sum(str(r["A"][key]) == value for r in group) != n:
+                    raise ValueError("Базовые оценки 2ГИС не совпадают")
+    if any(r[s]["pair_id"] != r["id"] for r in rows for s in "AB"):
+        raise ValueError("Нарушена привязка ответов к карточкам")
+    added = [r for r in rows if r["extra"]]
+    if len(added) != 24 or any(r["A"] != r["B"] for r in rows if not r["extra"]):
+        raise ValueError("Изменились условия эксперимента 2ГИС")
+
+    stats = {}
+    for side in "AB":
+        counts = {label: sum(r[side]["full_match"] == label for r in rows)
+                  for label in ("exact", "not_exact", "unknown")}
+        counts["operation_2"] = sum(r[side]["operation_score"] == 2 for r in rows)
+        counts["hit"] = len({r["query"] for r in rows if r[side]["full_match"] == "exact"})
+        if counts != experiment["stats"][side]:
+            raise ValueError("Итоги эксперимента не совпадают с ответами Qwen")
+        stats[side] = counts
+
+    summary = []
+    for key, label in (("operation_2", "Точная операция"), ("exact", "Полное совпадение"),
+                       ("unknown", "Недостаточно данных"), ("not_exact", "Нет полного совпадения"),
+                       ("hit", "Запросы с полным совпадением в топ-5")):
+        total = len(snapshots) if key == "hit" else len(rows)
+        a, b = stats["A"][key], stats["B"][key]
+        summary.append((label, f"{a}/{total} · {pct(a/total)}", f"{b}/{total} · {pct(b/total)}",
+                        f"{100 * (b-a)/total:+.2f} п. п."))
+
+    text = (
+        '<h2 id="sq-gis-ab">2ГИС · Что меняют сведения из профиля</h2>'
+        '<p>Вариант A использует текст выдачи. В варианте B у 24 из 115 пар добавлены '
+        'рубрики и признаки услуг из профилей филиалов в сохранённых HTML. '
+        'Для 91 пары с тем же текстом ответ использован повторно. '
+        'Порядок карточек и настройки Qwen одинаковы.</p>'
+    )
+    text += table(("Метрика", "A · Выдача", "B · С профилем", "Разница"), summary)
+    text += (
+        '<p class="sq-note"><strong>Три из четырёх новых полных совпадений</strong> '
+        'относятся к запросу «Услуги сантехника». Четвёртое спорное. '
+        'У «Дим-Сервиса» (29:5) ремонт стиральных машин и установка техники указаны '
+        'раздельно. Подключение именно стиральной машины не подтверждено.</p>'
+        '<p>В паре 34:6 общий выезд «Ленремонта» нельзя уверенно связать с сантехником. '
+        'При дополнительной оценке ИИ пары 29:5 и 34:6 получили соответственно '
+        'not_exact и unknown. Тогда остаётся 8 полных совпадений из 115 (6,96%). '
+        'В таблице сохранены ответы Qwen. Независимой разметки расширенных карточек нет. '
+        'Эксперимент показывает, как сведения влияют на оценку при неизменной выдаче.</p>'
+        '<details><summary>Посмотреть 24 дополненные пары</summary>'
+    )
+    text += table(("ID", "Запрос", "Исполнитель", "Дополнительные сведения", "A → B"), [
+        (r["id"], r["query"], r["name"], " · ".join(r["extra"]),
+         r["A"]["full_match"] + " → " + r["B"]["full_match"]) for r in added
+    ])
+    return text + "</details>"
+
+
 def search_quality_section(
     report_path=REPORTS / "search_metrics.json",
     agreement_path=REPORTS / "agreement.json",
-    evaluation_path=REPORTS / "evaluation_final.json"
+    evaluation_path=REPORTS / "evaluation_reviewed.json"
 ):
     search = read_json(report_path)
     agreement = read_json(agreement_path)
     evaluation = read_json(evaluation_path)
 
     validate_reports(search, agreement, evaluation)
+    reviewed = bool(search.get("postprocess"))
+    experiment = ""
+    if has_profile_experiment(search):
+        experiment = profile_experiment(search, read_json(REPORTS / "2gis_ab.json"))
 
     return (
         STYLE
         + '<section id="search-quality">'
         + overview(search)
         + comparison(search)
+        + experiment
         + availability_section(search)
         + query_types_section(search)
         + jaccard_section(search)
         + scenarios_section(search)
         + problematic_section(search)
         + agreement_section(agreement)
-        + evaluation_section(evaluation)
-        + errors_section(evaluation)
+        + evaluation_section(evaluation, reviewed)
+        + errors_section(evaluation, reviewed)
         + methodology()
         + "</section>"
     )
@@ -1104,7 +1268,7 @@ def render(
     report,
     output,
     agreement=REPORTS / "agreement.json",
-    evaluation=REPORTS / "evaluation_final.json"
+    evaluation=REPORTS / "evaluation_reviewed.json"
 ):
     template = Path(template)
     output = Path(output)
@@ -1183,7 +1347,7 @@ def main():
     parser.add_argument(
         "--evaluation",
         type=Path,
-        default=REPORTS / "evaluation_final.json"
+        default=REPORTS / "evaluation_reviewed.json"
     )
 
     parser.add_argument(
