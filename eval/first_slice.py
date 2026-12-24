@@ -2,8 +2,6 @@
 import argparse
 import csv
 import json
-import os
-import shutil
 import sqlite3
 import subprocess
 import sys
@@ -47,25 +45,13 @@ def check_slice(db, path):
 
 
 def choose_host(args):
-    """Сначала явно заданный адрес, иначе локальный сервер, включая привязку к Tailscale."""
-    host = args.host or os.environ.get("OLLAMA_HOST")
-    candidates = [host or "http://127.0.0.1:11434"]
-    if not host and shutil.which("tailscale"):
-        try:
-            ip = subprocess.check_output(["tailscale", "ip", "-4"], text=True,
-                                         stderr=subprocess.DEVNULL, timeout=4).strip()
-            if ip:
-                candidates.append("http://" + ip.splitlines()[0] + ":11434")
-        except (OSError, subprocess.SubprocessError):
-            pass
-    for url in candidates:
-        if "://" not in url:
-            url = "http://" + url
-        args.host = url.replace("://0.0.0.0:", "://127.0.0.1:")
-        client = sc.Ollama(args)
-        if client.version.startswith(args.model + "@"):
-            return client
-    raise ValueError("Нет доступа к qwen3:8b. Проверь ollama list, запусти Ollama и укажи --host при необходимости.")
+    if "://" not in args.host:
+        args.host = "http://" + args.host
+    args.host = args.host.replace("://0.0.0.0:", "://127.0.0.1:")
+    client = sc.Ollama(args)
+    require(client.version.startswith(args.model + "@"),
+            f"Нет доступа к {args.model} на {args.host}. Для локального запуска выполните eval/setup_local.py.")
+    return client
 
 
 def demo(source, client):
@@ -211,7 +197,7 @@ def export_results(path, directory):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--db", type=Path, default=ROOT / "data/project.sqlite")
-    parser.add_argument("--host", help="Адрес Ollama, например http://127.0.0.1:11434")
+    parser.add_argument("--host", default="http://127.0.0.1:11434", help="Адрес Ollama, например http://127.0.0.1:11434")
     parser.add_argument("--timeout", type=int, default=90)
     parser.set_defaults(model="qwen3:8b", max_tokens=192)
     mode = parser.add_mutually_exclusive_group()
