@@ -1,0 +1,266 @@
+{
+  "annotator_a": "annotator_a",
+  "annotator_b": "annotator_b",
+  "rubric_version": "1.1",
+  "split_tag": "double_check_25",
+  "operation": {
+    "n": 61,
+    "matches": 47,
+    "disagreements": 14,
+    "observed_agreement": 0.7704918032786885,
+    "expected_agreement": 0.37946788497715667,
+    "cohen_kappa": 0.6301429190125595,
+    "confusion_matrix": {
+      "0": {
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "unknown": 1
+      },
+      "1": {
+        "0": 0,
+        "1": 14,
+        "2": 0,
+        "unknown": 6
+      },
+      "2": {
+        "0": 0,
+        "1": 4,
+        "2": 28,
+        "unknown": 0
+      },
+      "unknown": {
+        "0": 0,
+        "1": 3,
+        "2": 0,
+        "unknown": 5
+      }
+    }
+  },
+  "constraints": {
+    "n": 39,
+    "matches": 36,
+    "disagreements": 3,
+    "observed_agreement": 0.9230769230769231,
+    "expected_agreement": 0.4819197896120973,
+    "cohen_kappa": 0.8515228426395939,
+    "confusion_matrix": {
+      "yes": {
+        "yes": 15,
+        "no": 0,
+        "unknown": 0
+      },
+      "no": {
+        "yes": 0,
+        "no": 0,
+        "unknown": 2
+      },
+      "unknown": {
+        "yes": 0,
+        "no": 1,
+        "unknown": 21
+      }
+    }
+  },
+  "full_match": {
+    "n": 61,
+    "matches": 45,
+    "disagreements": 16,
+    "observed_agreement": 0.7377049180327869,
+    "expected_agreement": 0.3308250470303682,
+    "cohen_kappa": 0.6080321285140563,
+    "confusion_matrix": {
+      "exact": {
+        "exact": 17,
+        "not_exact": 4,
+        "unknown": 0
+      },
+      "not_exact": {
+        "exact": 0,
+        "not_exact": 14,
+        "unknown": 9
+      },
+      "unknown": {
+        "exact": 0,
+        "not_exact": 3,
+        "unknown": 14
+      }
+    }
+  },
+  "disagreements": {
+    "operation": [
+      {
+        "pair_id": "13:5",
+        "a": "unknown",
+        "b": "1"
+      },
+      {
+        "pair_id": "25:10",
+        "a": "2",
+        "b": "1"
+      },
+      {
+        "pair_id": "25:7",
+        "a": "unknown",
+        "b": "1"
+      },
+      {
+        "pair_id": "26:4",
+        "a": "2",
+        "b": "1"
+      },
+      {
+        "pair_id": "28:2",
+        "a": "2",
+        "b": "1"
+      },
+      {
+        "pair_id": "28:6",
+        "a": "unknown",
+        "b": "1"
+      },
+      {
+        "pair_id": "29:4",
+        "a": "1",
+        "b": "unknown"
+      },
+      {
+        "pair_id": "31:2",
+        "a": "1",
+        "b": "unknown"
+      },
+      {
+        "pair_id": "32:2",
+        "a": "0",
+        "b": "unknown"
+      },
+      {
+        "pair_id": "32:3",
+        "a": "1",
+        "b": "unknown"
+      },
+      {
+        "pair_id": "32:4",
+        "a": "1",
+        "b": "unknown"
+      },
+      {
+        "pair_id": "34:6",
+        "a": "1",
+        "b": "unknown"
+      },
+      {
+        "pair_id": "34:8",
+        "a": "1",
+        "b": "unknown"
+      },
+      {
+        "pair_id": "3:1",
+        "a": "2",
+        "b": "1"
+      }
+    ],
+    "constraints": [
+      {
+        "pair_id": "17:5",
+        "constraint_key": "budget",
+        "a": "no",
+        "b": "unknown"
+      },
+      {
+        "pair_id": "19:1",
+        "constraint_key": "brand",
+        "a": "no",
+        "b": "unknown"
+      },
+      {
+        "pair_id": "36:6",
+        "constraint_key": "deadline",
+        "a": "unknown",
+        "b": "no"
+      }
+    ],
+    "full_match": [
+      {
+        "pair_id": "13:5",
+        "a": "unknown",
+        "b": "not_exact"
+      },
+      {
+        "pair_id": "17:5",
+        "a": "not_exact",
+        "b": "unknown"
+      },
+      {
+        "pair_id": "19:1",
+        "a": "not_exact",
+        "b": "unknown"
+      },
+      {
+        "pair_id": "25:10",
+        "a": "exact",
+        "b": "not_exact"
+      },
+      {
+        "pair_id": "25:7",
+        "a": "unknown",
+        "b": "not_exact"
+      },
+      {
+        "pair_id": "26:4",
+        "a": "exact",
+        "b": "not_exact"
+      },
+      {
+        "pair_id": "28:2",
+        "a": "exact",
+        "b": "not_exact"
+      },
+      {
+        "pair_id": "28:6",
+        "a": "unknown",
+        "b": "not_exact"
+      },
+      {
+        "pair_id": "29:4",
+        "a": "not_exact",
+        "b": "unknown"
+      },
+      {
+        "pair_id": "31:2",
+        "a": "not_exact",
+        "b": "unknown"
+      },
+      {
+        "pair_id": "32:2",
+        "a": "not_exact",
+        "b": "unknown"
+      },
+      {
+        "pair_id": "32:3",
+        "a": "not_exact",
+        "b": "unknown"
+      },
+      {
+        "pair_id": "32:4",
+        "a": "not_exact",
+        "b": "unknown"
+      },
+      {
+        "pair_id": "34:6",
+        "a": "not_exact",
+        "b": "unknown"
+      },
+      {
+        "pair_id": "34:8",
+        "a": "not_exact",
+        "b": "unknown"
+      },
+      {
+        "pair_id": "3:1",
+        "a": "exact",
+        "b": "not_exact"
+      }
+    ]
+  }
+}

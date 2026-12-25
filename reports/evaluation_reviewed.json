@@ -1,0 +1,912 @@
+{
+  "gold_id": "gold",
+  "llm_id": "ollama:qwen3:8b/5decc4f9e3d9dfa2",
+  "rubric_version": "1.1",
+  "model_version": "qwen3:8b@500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "prompt_version": "4.2.1-75fb2bb3d54d",
+  "overall": {
+    "operation": {
+      "total": 61,
+      "valid": 61,
+      "correct": 60,
+      "coverage": 1.0,
+      "accuracy": 0.9836065573770492,
+      "end_to_end_accuracy": 0.9836065573770492,
+      "macro_f1": 0.9797235023041475,
+      "confusion_matrix": {
+        "0": {
+          "0": 0,
+          "1": 0,
+          "2": 0,
+          "unknown": 0
+        },
+        "1": {
+          "0": 0,
+          "1": 17,
+          "2": 0,
+          "unknown": 1
+        },
+        "2": {
+          "0": 0,
+          "1": 0,
+          "2": 28,
+          "unknown": 0
+        },
+        "unknown": {
+          "0": 0,
+          "1": 0,
+          "2": 0,
+          "unknown": 15
+        }
+      },
+      "per_class": {
+        "0": {
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "support": 0
+        },
+        "1": {
+          "precision": 1.0,
+          "recall": 0.9444444444444444,
+          "f1": 0.9714285714285714,
+          "support": 18
+        },
+        "2": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 28
+        },
+        "unknown": {
+          "precision": 0.9375,
+          "recall": 1.0,
+          "f1": 0.967741935483871,
+          "support": 15
+        }
+      }
+    },
+    "full_match": {
+      "total": 61,
+      "valid": 61,
+      "correct": 59,
+      "coverage": 1.0,
+      "accuracy": 0.9672131147540983,
+      "end_to_end_accuracy": 0.9672131147540983,
+      "macro_f1": 0.9680295013628347,
+      "confusion_matrix": {
+        "exact": {
+          "exact": 16,
+          "not_exact": 0,
+          "unknown": 1
+        },
+        "not_exact": {
+          "exact": 0,
+          "not_exact": 17,
+          "unknown": 1
+        },
+        "unknown": {
+          "exact": 0,
+          "not_exact": 0,
+          "unknown": 26
+        }
+      },
+      "per_class": {
+        "exact": {
+          "precision": 1.0,
+          "recall": 0.9411764705882353,
+          "f1": 0.9696969696969697,
+          "support": 17
+        },
+        "not_exact": {
+          "precision": 1.0,
+          "recall": 0.9444444444444444,
+          "f1": 0.9714285714285714,
+          "support": 18
+        },
+        "unknown": {
+          "precision": 0.9285714285714286,
+          "recall": 1.0,
+          "f1": 0.962962962962963,
+          "support": 26
+        }
+      }
+    },
+    "constraints": {
+      "total": 39,
+      "valid": 39,
+      "correct": 30,
+      "coverage": 1.0,
+      "accuracy": 0.7692307692307693,
+      "end_to_end_accuracy": 0.7692307692307693,
+      "macro_f1": 0.7067669172932332,
+      "confusion_matrix": {
+        "yes": {
+          "yes": 6,
+          "no": 0,
+          "unknown": 9
+        },
+        "no": {
+          "yes": 0,
+          "no": 0,
+          "unknown": 0
+        },
+        "unknown": {
+          "yes": 0,
+          "no": 0,
+          "unknown": 24
+        }
+      },
+      "per_class": {
+        "yes": {
+          "precision": 1.0,
+          "recall": 0.4,
+          "f1": 0.5714285714285715,
+          "support": 15
+        },
+        "no": {
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "support": 0
+        },
+        "unknown": {
+          "precision": 0.7272727272727273,
+          "recall": 1.0,
+          "f1": 0.8421052631578948,
+          "support": 24
+        }
+      }
+    },
+    "error_counts": {
+      "constraint_mismatch": 9,
+      "full_match_mismatch": 2,
+      "operation_mismatch": 1
+    },
+    "errors": [
+      {
+        "pair_id": "22:3",
+        "platform": "Яндекс Исполнители",
+        "query": "Установка смесителя в Санкт-Петербурге",
+        "name": "Олег Грипас",
+        "raw_text": "4.9 48 оценок Паспорт проверен Олег Грипас Санкт-Петербург и Ленинградская область Олег, мастер-универсал Работаю в этой сфере шестой год, оказываю широкий спектр услуг! В основном с опыт... Читать ещё Установка смесителя от 1500 ₽ Ещё 15 услуг Телефон Чат Предложить заказ",
+        "gold_operation": "2",
+        "llm_operation": "2",
+        "gold_reason": "В описании явно указана услуга",
+        "llm_reason": "Упоминается установка смесителя как конкретная услуга.",
+        "gold_full_match": "exact",
+        "llm_full_match": "unknown",
+        "constraint_errors": [
+          {
+            "key": "city",
+            "gold": "yes",
+            "llm": "unknown"
+          }
+        ],
+        "types": [
+          "full_match_mismatch"
+        ]
+      },
+      {
+        "pair_id": "31:2",
+        "platform": "2ГИС",
+        "query": "Сантехник для дачи",
+        "name": "Все для дома и дачи",
+        "raw_text": "Все для дома и дачи Магазин стройхозтоваров Ж/д станция Удельная, проспект Удельный, 2а, Санкт-Петербург",
+        "gold_operation": "unknown",
+        "llm_operation": "unknown",
+        "gold_reason": "Продажа товаров не подтверждает и не исключает оказание сантехнических услуг.",
+        "llm_reason": "Вид организации, товары и перечень систем не подтверждают выполнение работы.",
+        "gold_full_match": "unknown",
+        "llm_full_match": "unknown",
+        "constraint_errors": [
+          {
+            "key": "other",
+            "gold": "yes",
+            "llm": "unknown"
+          }
+        ],
+        "types": []
+      },
+      {
+        "pair_id": "39:9",
+        "platform": "2ГИС",
+        "query": "Услуги сантехника в Санкт-Петербурге",
+        "name": "Ленремонт",
+        "raw_text": "Ленремонт Ремонтное городское предприятие 3.5 245 оценок Звёздная улица, 5 к1, Санкт-Петербург 22 филиала Закрыто до завтра",
+        "gold_operation": "unknown",
+        "llm_operation": "unknown",
+        "gold_reason": "В описании ничего не сказано про сантехнические услуги",
+        "llm_reason": "Вид организации, товары и перечень систем не подтверждают выполнение работы.",
+        "gold_full_match": "unknown",
+        "llm_full_match": "unknown",
+        "constraint_errors": [
+          {
+            "key": "city",
+            "gold": "yes",
+            "llm": "unknown"
+          }
+        ],
+        "types": []
+      },
+      {
+        "pair_id": "44:4",
+        "platform": "2ГИС",
+        "query": "Установка смесителя Grohe в Санкт-Петербурге",
+        "name": "Ленремонт",
+        "raw_text": "Ленремонт Ремонтное городское предприятие 3.7 256 оценок Проспект Авиаконструкторов, 4, Санкт-Петербург 22 филиала Монтаж сантехнического оборудования Закрыто до завтра",
+        "gold_operation": "1",
+        "llm_operation": "1",
+        "gold_reason": "В описании явно не указана услуга замены смесителя",
+        "llm_reason": "Указан общий монтаж сантехники. Конкретный прибор не назван.",
+        "gold_full_match": "not_exact",
+        "llm_full_match": "not_exact",
+        "constraint_errors": [
+          {
+            "key": "city",
+            "gold": "yes",
+            "llm": "unknown"
+          }
+        ],
+        "types": []
+      },
+      {
+        "pair_id": "44:8",
+        "platform": "2ГИС",
+        "query": "Установка смесителя Grohe в Санкт-Петербурге",
+        "name": "Ленремонт",
+        "raw_text": "Ленремонт Ремонтное городское предприятие 4.5 172 оценки Проспект Маршала Жукова, 35 к3, Санкт-Петербург 22 филиала Монтаж сантехнического оборудования Закрыто до завтра",
+        "gold_operation": "1",
+        "llm_operation": "1",
+        "gold_reason": "В описании явно не указана услуга установки смесителя",
+        "llm_reason": "Указан общий монтаж сантехники. Конкретный прибор не назван.",
+        "gold_full_match": "not_exact",
+        "llm_full_match": "not_exact",
+        "constraint_errors": [
+          {
+            "key": "city",
+            "gold": "yes",
+            "llm": "unknown"
+          }
+        ],
+        "types": []
+      },
+      {
+        "pair_id": "45:4",
+        "platform": "2ГИС",
+        "query": "Установка смесителя в СПб",
+        "name": "Ленремонт",
+        "raw_text": "Ленремонт Ремонтное городское предприятие 3.7 256 оценок Проспект Авиаконструкторов, 4, Санкт-Петербург 22 филиала Монтаж сантехнического оборудования Закрыто до завтра",
+        "gold_operation": "1",
+        "llm_operation": "1",
+        "gold_reason": "В описании явно не указана услуга установки смесителя",
+        "llm_reason": "Указан общий монтаж сантехники. Конкретный прибор не назван.",
+        "gold_full_match": "not_exact",
+        "llm_full_match": "not_exact",
+        "constraint_errors": [
+          {
+            "key": "city",
+            "gold": "yes",
+            "llm": "unknown"
+          }
+        ],
+        "types": []
+      },
+      {
+        "pair_id": "45:6",
+        "platform": "2ГИС",
+        "query": "Установка смесителя в СПб",
+        "name": "Ленремонт",
+        "raw_text": "Ленремонт Ремонтное городское предприятие 3.5 245 оценок Звёздная улица, 5 к1, Санкт-Петербург 22 филиала Монтаж сантехнического оборудования Закрыто до завтра",
+        "gold_operation": "1",
+        "llm_operation": "1",
+        "gold_reason": "В описании явно не указана услуга установки смесителя",
+        "llm_reason": "Указан общий монтаж сантехники. Конкретный прибор не назван.",
+        "gold_full_match": "not_exact",
+        "llm_full_match": "not_exact",
+        "constraint_errors": [
+          {
+            "key": "city",
+            "gold": "yes",
+            "llm": "unknown"
+          }
+        ],
+        "types": []
+      },
+      {
+        "pair_id": "46:5",
+        "platform": "2ГИС",
+        "query": "Установка смесителя в Санкт-Петербурге",
+        "name": "Ленремонт",
+        "raw_text": "Ленремонт Ремонтное городское предприятие 4.2 227 оценок Киевская улица, 32 лит В, Санкт-Петербург 22 филиала Монтаж сантехнического оборудования Закрыто до завтра",
+        "gold_operation": "1",
+        "llm_operation": "1",
+        "gold_reason": "В описании явно не указана услуга установки смесителя",
+        "llm_reason": "Указан общий монтаж сантехники. Конкретный прибор не назван.",
+        "gold_full_match": "not_exact",
+        "llm_full_match": "not_exact",
+        "constraint_errors": [
+          {
+            "key": "city",
+            "gold": "yes",
+            "llm": "unknown"
+          }
+        ],
+        "types": []
+      },
+      {
+        "pair_id": "46:8",
+        "platform": "2ГИС",
+        "query": "Установка смесителя в Санкт-Петербурге",
+        "name": "Ленремонт",
+        "raw_text": "Ленремонт Ремонтное городское предприятие 4.5 172 оценки Проспект Маршала Жукова, 35 к3, Санкт-Петербург 22 филиала Монтаж сантехнического оборудования Закрыто до завтра",
+        "gold_operation": "1",
+        "llm_operation": "1",
+        "gold_reason": "В описании явно не указана услуга установки смесителя",
+        "llm_reason": "Указан общий монтаж сантехники. Конкретный прибор не назван.",
+        "gold_full_match": "not_exact",
+        "llm_full_match": "not_exact",
+        "constraint_errors": [
+          {
+            "key": "city",
+            "gold": "yes",
+            "llm": "unknown"
+          }
+        ],
+        "types": []
+      },
+      {
+        "pair_id": "47:3",
+        "platform": "2ГИС",
+        "query": "Установка счётчиков воды",
+        "name": "Ленремонт",
+        "raw_text": "Ленремонт Ремонтное городское предприятие 4.2 227 оценок Киевская улица, 32 лит В, Санкт-Петербург 22 филиала Внутренние системы отопления, водоснабжения, канализации Закрыто до завтра",
+        "gold_operation": "1",
+        "llm_operation": "unknown",
+        "gold_reason": "В описании указаны услуги связанные с установкой счётчиков воды",
+        "llm_reason": "Вид организации, товары и перечень систем не подтверждают выполнение работы.",
+        "gold_full_match": "not_exact",
+        "llm_full_match": "unknown",
+        "constraint_errors": [],
+        "types": [
+          "operation_mismatch",
+          "full_match_mismatch"
+        ]
+      }
+    ]
+  },
+  "by_platform": {
+    "2ГИС": {
+      "operation": {
+        "total": 30,
+        "valid": 30,
+        "correct": 29,
+        "coverage": 1.0,
+        "accuracy": 0.9666666666666667,
+        "end_to_end_accuracy": 0.9666666666666667,
+        "macro_f1": 0.9666295884315907,
+        "confusion_matrix": {
+          "0": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "unknown": 0
+          },
+          "1": {
+            "0": 0,
+            "1": 14,
+            "2": 0,
+            "unknown": 1
+          },
+          "2": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "unknown": 0
+          },
+          "unknown": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "unknown": 15
+          }
+        },
+        "per_class": {
+          "0": {
+            "precision": 0,
+            "recall": 0,
+            "f1": 0,
+            "support": 0
+          },
+          "1": {
+            "precision": 1.0,
+            "recall": 0.9333333333333333,
+            "f1": 0.9655172413793104,
+            "support": 15
+          },
+          "2": {
+            "precision": 0,
+            "recall": 0,
+            "f1": 0,
+            "support": 0
+          },
+          "unknown": {
+            "precision": 0.9375,
+            "recall": 1.0,
+            "f1": 0.967741935483871,
+            "support": 15
+          }
+        }
+      },
+      "full_match": {
+        "total": 30,
+        "valid": 30,
+        "correct": 29,
+        "coverage": 1.0,
+        "accuracy": 0.9666666666666667,
+        "end_to_end_accuracy": 0.9666666666666667,
+        "macro_f1": 0.9666295884315907,
+        "confusion_matrix": {
+          "exact": {
+            "exact": 0,
+            "not_exact": 0,
+            "unknown": 0
+          },
+          "not_exact": {
+            "exact": 0,
+            "not_exact": 14,
+            "unknown": 1
+          },
+          "unknown": {
+            "exact": 0,
+            "not_exact": 0,
+            "unknown": 15
+          }
+        },
+        "per_class": {
+          "exact": {
+            "precision": 0,
+            "recall": 0,
+            "f1": 0,
+            "support": 0
+          },
+          "not_exact": {
+            "precision": 1.0,
+            "recall": 0.9333333333333333,
+            "f1": 0.9655172413793104,
+            "support": 15
+          },
+          "unknown": {
+            "precision": 0.9375,
+            "recall": 1.0,
+            "f1": 0.967741935483871,
+            "support": 15
+          }
+        }
+      },
+      "constraints": {
+        "total": 19,
+        "valid": 19,
+        "correct": 11,
+        "coverage": 1.0,
+        "accuracy": 0.5789473684210527,
+        "end_to_end_accuracy": 0.5789473684210527,
+        "macro_f1": 0.3666666666666667,
+        "confusion_matrix": {
+          "yes": {
+            "yes": 0,
+            "no": 0,
+            "unknown": 8
+          },
+          "no": {
+            "yes": 0,
+            "no": 0,
+            "unknown": 0
+          },
+          "unknown": {
+            "yes": 0,
+            "no": 0,
+            "unknown": 11
+          }
+        },
+        "per_class": {
+          "yes": {
+            "precision": 0,
+            "recall": 0.0,
+            "f1": 0,
+            "support": 8
+          },
+          "no": {
+            "precision": 0,
+            "recall": 0,
+            "f1": 0,
+            "support": 0
+          },
+          "unknown": {
+            "precision": 0.5789473684210527,
+            "recall": 1.0,
+            "f1": 0.7333333333333334,
+            "support": 11
+          }
+        }
+      },
+      "error_counts": {
+        "constraint_mismatch": 8,
+        "operation_mismatch": 1,
+        "full_match_mismatch": 1
+      },
+      "errors": [
+        {
+          "pair_id": "31:2",
+          "platform": "2ГИС",
+          "query": "Сантехник для дачи",
+          "name": "Все для дома и дачи",
+          "raw_text": "Все для дома и дачи Магазин стройхозтоваров Ж/д станция Удельная, проспект Удельный, 2а, Санкт-Петербург",
+          "gold_operation": "unknown",
+          "llm_operation": "unknown",
+          "gold_reason": "Продажа товаров не подтверждает и не исключает оказание сантехнических услуг.",
+          "llm_reason": "Вид организации, товары и перечень систем не подтверждают выполнение работы.",
+          "gold_full_match": "unknown",
+          "llm_full_match": "unknown",
+          "constraint_errors": [
+            {
+              "key": "other",
+              "gold": "yes",
+              "llm": "unknown"
+            }
+          ],
+          "types": []
+        },
+        {
+          "pair_id": "39:9",
+          "platform": "2ГИС",
+          "query": "Услуги сантехника в Санкт-Петербурге",
+          "name": "Ленремонт",
+          "raw_text": "Ленремонт Ремонтное городское предприятие 3.5 245 оценок Звёздная улица, 5 к1, Санкт-Петербург 22 филиала Закрыто до завтра",
+          "gold_operation": "unknown",
+          "llm_operation": "unknown",
+          "gold_reason": "В описании ничего не сказано про сантехнические услуги",
+          "llm_reason": "Вид организации, товары и перечень систем не подтверждают выполнение работы.",
+          "gold_full_match": "unknown",
+          "llm_full_match": "unknown",
+          "constraint_errors": [
+            {
+              "key": "city",
+              "gold": "yes",
+              "llm": "unknown"
+            }
+          ],
+          "types": []
+        },
+        {
+          "pair_id": "44:4",
+          "platform": "2ГИС",
+          "query": "Установка смесителя Grohe в Санкт-Петербурге",
+          "name": "Ленремонт",
+          "raw_text": "Ленремонт Ремонтное городское предприятие 3.7 256 оценок Проспект Авиаконструкторов, 4, Санкт-Петербург 22 филиала Монтаж сантехнического оборудования Закрыто до завтра",
+          "gold_operation": "1",
+          "llm_operation": "1",
+          "gold_reason": "В описании явно не указана услуга замены смесителя",
+          "llm_reason": "Указан общий монтаж сантехники. Конкретный прибор не назван.",
+          "gold_full_match": "not_exact",
+          "llm_full_match": "not_exact",
+          "constraint_errors": [
+            {
+              "key": "city",
+              "gold": "yes",
+              "llm": "unknown"
+            }
+          ],
+          "types": []
+        },
+        {
+          "pair_id": "44:8",
+          "platform": "2ГИС",
+          "query": "Установка смесителя Grohe в Санкт-Петербурге",
+          "name": "Ленремонт",
+          "raw_text": "Ленремонт Ремонтное городское предприятие 4.5 172 оценки Проспект Маршала Жукова, 35 к3, Санкт-Петербург 22 филиала Монтаж сантехнического оборудования Закрыто до завтра",
+          "gold_operation": "1",
+          "llm_operation": "1",
+          "gold_reason": "В описании явно не указана услуга установки смесителя",
+          "llm_reason": "Указан общий монтаж сантехники. Конкретный прибор не назван.",
+          "gold_full_match": "not_exact",
+          "llm_full_match": "not_exact",
+          "constraint_errors": [
+            {
+              "key": "city",
+              "gold": "yes",
+              "llm": "unknown"
+            }
+          ],
+          "types": []
+        },
+        {
+          "pair_id": "45:4",
+          "platform": "2ГИС",
+          "query": "Установка смесителя в СПб",
+          "name": "Ленремонт",
+          "raw_text": "Ленремонт Ремонтное городское предприятие 3.7 256 оценок Проспект Авиаконструкторов, 4, Санкт-Петербург 22 филиала Монтаж сантехнического оборудования Закрыто до завтра",
+          "gold_operation": "1",
+          "llm_operation": "1",
+          "gold_reason": "В описании явно не указана услуга установки смесителя",
+          "llm_reason": "Указан общий монтаж сантехники. Конкретный прибор не назван.",
+          "gold_full_match": "not_exact",
+          "llm_full_match": "not_exact",
+          "constraint_errors": [
+            {
+              "key": "city",
+              "gold": "yes",
+              "llm": "unknown"
+            }
+          ],
+          "types": []
+        },
+        {
+          "pair_id": "45:6",
+          "platform": "2ГИС",
+          "query": "Установка смесителя в СПб",
+          "name": "Ленремонт",
+          "raw_text": "Ленремонт Ремонтное городское предприятие 3.5 245 оценок Звёздная улица, 5 к1, Санкт-Петербург 22 филиала Монтаж сантехнического оборудования Закрыто до завтра",
+          "gold_operation": "1",
+          "llm_operation": "1",
+          "gold_reason": "В описании явно не указана услуга установки смесителя",
+          "llm_reason": "Указан общий монтаж сантехники. Конкретный прибор не назван.",
+          "gold_full_match": "not_exact",
+          "llm_full_match": "not_exact",
+          "constraint_errors": [
+            {
+              "key": "city",
+              "gold": "yes",
+              "llm": "unknown"
+            }
+          ],
+          "types": []
+        },
+        {
+          "pair_id": "46:5",
+          "platform": "2ГИС",
+          "query": "Установка смесителя в Санкт-Петербурге",
+          "name": "Ленремонт",
+          "raw_text": "Ленремонт Ремонтное городское предприятие 4.2 227 оценок Киевская улица, 32 лит В, Санкт-Петербург 22 филиала Монтаж сантехнического оборудования Закрыто до завтра",
+          "gold_operation": "1",
+          "llm_operation": "1",
+          "gold_reason": "В описании явно не указана услуга установки смесителя",
+          "llm_reason": "Указан общий монтаж сантехники. Конкретный прибор не назван.",
+          "gold_full_match": "not_exact",
+          "llm_full_match": "not_exact",
+          "constraint_errors": [
+            {
+              "key": "city",
+              "gold": "yes",
+              "llm": "unknown"
+            }
+          ],
+          "types": []
+        },
+        {
+          "pair_id": "46:8",
+          "platform": "2ГИС",
+          "query": "Установка смесителя в Санкт-Петербурге",
+          "name": "Ленремонт",
+          "raw_text": "Ленремонт Ремонтное городское предприятие 4.5 172 оценки Проспект Маршала Жукова, 35 к3, Санкт-Петербург 22 филиала Монтаж сантехнического оборудования Закрыто до завтра",
+          "gold_operation": "1",
+          "llm_operation": "1",
+          "gold_reason": "В описании явно не указана услуга установки смесителя",
+          "llm_reason": "Указан общий монтаж сантехники. Конкретный прибор не назван.",
+          "gold_full_match": "not_exact",
+          "llm_full_match": "not_exact",
+          "constraint_errors": [
+            {
+              "key": "city",
+              "gold": "yes",
+              "llm": "unknown"
+            }
+          ],
+          "types": []
+        },
+        {
+          "pair_id": "47:3",
+          "platform": "2ГИС",
+          "query": "Установка счётчиков воды",
+          "name": "Ленремонт",
+          "raw_text": "Ленремонт Ремонтное городское предприятие 4.2 227 оценок Киевская улица, 32 лит В, Санкт-Петербург 22 филиала Внутренние системы отопления, водоснабжения, канализации Закрыто до завтра",
+          "gold_operation": "1",
+          "llm_operation": "unknown",
+          "gold_reason": "В описании указаны услуги связанные с установкой счётчиков воды",
+          "llm_reason": "Вид организации, товары и перечень систем не подтверждают выполнение работы.",
+          "gold_full_match": "not_exact",
+          "llm_full_match": "unknown",
+          "constraint_errors": [],
+          "types": [
+            "operation_mismatch",
+            "full_match_mismatch"
+          ]
+        }
+      ]
+    },
+    "Яндекс Исполнители": {
+      "operation": {
+        "total": 31,
+        "valid": 31,
+        "correct": 31,
+        "coverage": 1.0,
+        "accuracy": 1.0,
+        "end_to_end_accuracy": 1.0,
+        "macro_f1": 1.0,
+        "confusion_matrix": {
+          "0": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "unknown": 0
+          },
+          "1": {
+            "0": 0,
+            "1": 3,
+            "2": 0,
+            "unknown": 0
+          },
+          "2": {
+            "0": 0,
+            "1": 0,
+            "2": 28,
+            "unknown": 0
+          },
+          "unknown": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "unknown": 0
+          }
+        },
+        "per_class": {
+          "0": {
+            "precision": 0,
+            "recall": 0,
+            "f1": 0,
+            "support": 0
+          },
+          "1": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 3
+          },
+          "2": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 28
+          },
+          "unknown": {
+            "precision": 0,
+            "recall": 0,
+            "f1": 0,
+            "support": 0
+          }
+        }
+      },
+      "full_match": {
+        "total": 31,
+        "valid": 31,
+        "correct": 30,
+        "coverage": 1.0,
+        "accuracy": 0.967741935483871,
+        "end_to_end_accuracy": 0.967741935483871,
+        "macro_f1": 0.9754062362758015,
+        "confusion_matrix": {
+          "exact": {
+            "exact": 16,
+            "not_exact": 0,
+            "unknown": 1
+          },
+          "not_exact": {
+            "exact": 0,
+            "not_exact": 3,
+            "unknown": 0
+          },
+          "unknown": {
+            "exact": 0,
+            "not_exact": 0,
+            "unknown": 11
+          }
+        },
+        "per_class": {
+          "exact": {
+            "precision": 1.0,
+            "recall": 0.9411764705882353,
+            "f1": 0.9696969696969697,
+            "support": 17
+          },
+          "not_exact": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 3
+          },
+          "unknown": {
+            "precision": 0.9166666666666666,
+            "recall": 1.0,
+            "f1": 0.9565217391304348,
+            "support": 11
+          }
+        }
+      },
+      "constraints": {
+        "total": 20,
+        "valid": 20,
+        "correct": 19,
+        "coverage": 1.0,
+        "accuracy": 0.95,
+        "end_to_end_accuracy": 0.95,
+        "macro_f1": 0.9430199430199431,
+        "confusion_matrix": {
+          "yes": {
+            "yes": 6,
+            "no": 0,
+            "unknown": 1
+          },
+          "no": {
+            "yes": 0,
+            "no": 0,
+            "unknown": 0
+          },
+          "unknown": {
+            "yes": 0,
+            "no": 0,
+            "unknown": 13
+          }
+        },
+        "per_class": {
+          "yes": {
+            "precision": 1.0,
+            "recall": 0.8571428571428571,
+            "f1": 0.923076923076923,
+            "support": 7
+          },
+          "no": {
+            "precision": 0,
+            "recall": 0,
+            "f1": 0,
+            "support": 0
+          },
+          "unknown": {
+            "precision": 0.9285714285714286,
+            "recall": 1.0,
+            "f1": 0.962962962962963,
+            "support": 13
+          }
+        }
+      },
+      "error_counts": {
+        "constraint_mismatch": 1,
+        "full_match_mismatch": 1
+      },
+      "errors": [
+        {
+          "pair_id": "22:3",
+          "platform": "Яндекс Исполнители",
+          "query": "Установка смесителя в Санкт-Петербурге",
+          "name": "Олег Грипас",
+          "raw_text": "4.9 48 оценок Паспорт проверен Олег Грипас Санкт-Петербург и Ленинградская область Олег, мастер-универсал Работаю в этой сфере шестой год, оказываю широкий спектр услуг! В основном с опыт... Читать ещё Установка смесителя от 1500 ₽ Ещё 15 услуг Телефон Чат Предложить заказ",
+          "gold_operation": "2",
+          "llm_operation": "2",
+          "gold_reason": "В описании явно указана услуга",
+          "llm_reason": "Упоминается установка смесителя как конкретная услуга.",
+          "gold_full_match": "exact",
+          "llm_full_match": "unknown",
+          "constraint_errors": [
+            {
+              "key": "city",
+              "gold": "yes",
+              "llm": "unknown"
+            }
+          ],
+          "types": [
+            "full_match_mismatch"
+          ]
+        }
+      ]
+    }
+  }
+}
