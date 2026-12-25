@@ -550,7 +550,6 @@ def operation_parts(parts):
         suffix = PLACE_SUFFIX.search(text)
         if suffix:
             prefix = text[:suffix.start()].rstrip(" ,—-")
-            # Сохраняем отрицание или противопоставление целиком.
             if not re.search(r"\b(?:не|ни|кроме|без)\b|\b(?:но|а)\s*$", prefix, re.I):
                 text = prefix
         if text:
@@ -613,7 +612,6 @@ def interpret(stage, data, reply):
     else:
         label = reply["result"]
     # При единственном коротком фрагменте он и есть источник явного утверждения.
-    # Для нескольких фрагментов проверяем номера до извлечения цитат.
     if len(parts) == 1:
         ids = [] if label == "unknown" else [1]
     else:
@@ -1082,7 +1080,6 @@ def score_pair(db, client, pair, record_id, sid, plan_attempt, annotation_writer
                       for c in pair["constraints"]]
         raw["profile_only"] = True
     elif parts:
-        # Условия проверяются по полному тексту, включая отказы от выезда.
         work = operation_parts(parts)
         if work:
             operation, n, raw["operation"] = request_stage(

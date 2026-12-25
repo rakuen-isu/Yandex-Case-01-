@@ -4,13 +4,13 @@ PRAGMA foreign_keys = ON;
 CREATE TABLE IF NOT EXISTS scenario (
     query            TEXT PRIMARY KEY,
     query_type       TEXT NOT NULL CHECK(query_type IN (
-                         'general_service',     -- общая услуга
-                         'specific_operation',  -- конкретная операция
-                         'object_or_brand',     -- объект или бренд
-                         'constrained'          -- запрос с ограничением
+                         'general_service',
+                         'specific_operation',
+                         'object_or_brand',
+                         'constrained'
                      )),
     additional_tags  TEXT NOT NULL DEFAULT '[]', -- JSON-массив доп. тегов типов
-    operation        TEXT NOT NULL,              -- выделенное действие/услуга
+    operation        TEXT NOT NULL,
     object           TEXT NOT NULL,              -- вид техники / деталь / тип устройства
     constraints_json TEXT NOT NULL DEFAULT '[]', -- JSON-массив: [{"key": "home_visit", "value": "на дому"}]
     created_at       TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
@@ -74,7 +74,7 @@ CREATE TABLE IF NOT EXISTS pair (
     split_tag    TEXT NOT NULL DEFAULT 'main' CHECK(split_tag IN (
                      'calibration',     -- 8-12 калибровочных пар
                      'double_check_25', -- >=25% выборка для слепой двойной разметки
-                     'main',            -- остальной массив
+                     'main',
                      'control'          -- синтетические/контрольные кейсы
                  )),
     created_at   TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
