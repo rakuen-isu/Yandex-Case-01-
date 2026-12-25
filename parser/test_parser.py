@@ -131,7 +131,6 @@ def test_batch(binary, folder, server):
     run(command, folder, 1)
     assert hits["/d"] == 1 and read(path)["d"]["status"] == "parse_error"
     run(checker, folder)
-    # Обрыв между сохранением исходного ответа и записью журнала.
     log = snap / "downloads.jsonl"
     pending = json.loads(log.read_text().splitlines()[0])
     pending.update(query="e", source_url=base+"e", final_url=base+"e", status="parse_error")
@@ -286,7 +285,6 @@ def test_import(binary, folder, gis):
     run(command + [day], folder, 1)
     assert all(path.read_bytes() == data for path, data in saved.items())
     assert len(list((snap / "raw").glob("*.html"))) == 1
-    # При наличии текста в форме нельзя присвоить HTML чужому сценарию.
     (folder / (other + ".html")).write_bytes(source.read_bytes())
     run(command + [day], folder, 1)
     ranks(read(snap / "result.json")[other], "parse_error", [], [])

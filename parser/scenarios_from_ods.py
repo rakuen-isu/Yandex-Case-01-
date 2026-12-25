@@ -16,7 +16,6 @@ REPEAT = ("S01", "S04", "S06", "S08", "S11", "S12", "S19", "S21")
 
 def expanded(original, count):
     """Derive search phrases from the operations and constraints of S01–S24."""
-    # Согласование «срочный/срочная/срочное» с названием услуги.
     operations = {
         "S03": "Срочный", "S04": "Срочный", "S05": "Срочная",
         "S06": "Срочная", "S09": "Срочная", "S10": "Срочная",
@@ -35,7 +34,7 @@ def expanded(original, count):
                 place = {" в частном доме": " в частный дом", " на даче": " на дачу"}.get(location, location)
             services = [original[code]]
             if code == "S05":
-                services.append(original[code] + " Grohe")  # Бренд смесителя из S19.
+                services.append(original[code] + " Grohe")
             for service in services:
                 urgent = adjective + " " + service[0].lower() + service[1:]
                 for phrase in (service + place, service + place + " недорого", urgent + place):
@@ -60,9 +59,9 @@ def cells(row):
 def from_ods(parser, args, use_ids):
     query_column = (args.query if args.query is not None else "B" if args.prefix else "A").upper()
     columns = [query_column, query_column if args.prefix else args.url.upper()]
-    if any(len(x) != 1 or not 'A' <= x <= 'Z' for x in columns) or args.start < 1:
+    if any(len(column) != 1 or not "A" <= column <= "Z" for column in columns) or args.start < 1:
         parser.error("Укажи буквы столбцов A–Z и номер строки от 1")
-    q, u = [ord(x) - ord('A') for x in columns]
+    query_index, url_index = [ord(column) - ord("A") for column in columns]
     try:
         with ZipFile(args.file) as archive:
             root = ET.fromstring(archive.read("content.xml"))
@@ -81,8 +80,8 @@ def from_ods(parser, args, use_ids):
         if number < args.start:
             continue
         values = cells(row)
-        data = [next(values, ("", "")) for _ in range(max(q, u) + 1)]
-        query = data[q][0]
+        data = [next(values, ("", "")) for _ in range(max(query_index, url_index) + 1)]
+        query = data[query_index][0]
         if args.prefix:
             if not query:
                 continue
@@ -93,7 +92,7 @@ def from_ods(parser, args, use_ids):
                 original[code] = query
             url = args.prefix + quote(query, safe="")
         else:
-            url = data[u][1] or data[u][0]
+            url = data[url_index][1] or data[url_index][0]
             if not query and not url:
                 continue
             address = urlparse(url)

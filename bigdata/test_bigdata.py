@@ -2,7 +2,6 @@
 import argparse
 import itertools
 import json
-import sqlite3
 import tempfile
 import unittest
 from collections import Counter
@@ -89,7 +88,6 @@ class AnalyticsTest(unittest.TestCase):
         sources = [(FIRST.name, FIRST), (SECOND.name, SECOND)]
         with closing(connect(":memory:")) as db:
             self.assertEqual(update(db, sources[:1], "snapshot"), 24)
-            # Во время добавления разрешено читать только вход новой партии.
             open_file = Path.open
 
             def only_new(path, *args, **kwargs):

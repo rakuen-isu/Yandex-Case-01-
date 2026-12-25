@@ -7,7 +7,6 @@ CREATE TABLE IF NOT EXISTS serp_batch (
     fingerprint TEXT NOT NULL
 );
 
--- round_date в serp_batch хранит дату фактического запуска реплея по UTC.
 CREATE TABLE IF NOT EXISTS serp_experiment (
     batch_id TEXT PRIMARY KEY REFERENCES serp_batch ON DELETE CASCADE,
     anchor_date TEXT NOT NULL,
@@ -32,7 +31,6 @@ CREATE TABLE IF NOT EXISTS serp_fact (
 
 CREATE INDEX IF NOT EXISTS serp_comparable ON serp_fact(query, city, category, source_url);
 
--- n_ok включает короткие выдачи. n_empty_with_ads — выдачи без органики со статусом ok.
 CREATE TABLE IF NOT EXISTS serp_counter (
     batch_id TEXT NOT NULL REFERENCES serp_batch ON DELETE CASCADE,
     query_type TEXT NOT NULL,

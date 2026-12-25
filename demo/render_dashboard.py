@@ -25,11 +25,15 @@ OPERATIONS = {
 
 
 def table(headers, rows):
-    head = "".join(f'<th scope="col">{escape(h)}</th>' for h in headers)
-    body = "".join("<tr>" + "".join(f"<td>{escape(str(value))}</td>" for value in row) + "</tr>"
-                   for row in rows)
-    return (f'<div class="demo-scroll"><table><thead><tr>{head}</tr></thead>'
-            f'<tbody>{body}</tbody></table></div>')
+    head = "".join(f'<th scope="col">{escape(header)}</th>' for header in headers)
+    body = "".join(
+        "<tr>" + "".join(f"<td>{escape(str(value))}</td>" for value in row) + "</tr>"
+        for row in rows
+    )
+    return (
+        f'<div class="demo-scroll"><table><thead><tr>{head}</tr></thead>'
+        f"<tbody>{body}</tbody></table></div>"
+    )
 
 
 def score_section(db, model):
@@ -38,14 +42,15 @@ def score_section(db, model):
         SELECT s.query, p.source_rank, c.name, a.operation_score, a.full_match,
                (SELECT group_concat(constraint_key || ' = ' || result, ', ')
                 FROM (SELECT constraint_key, result FROM annotation_constraint
-                      WHERE annotation_id=a.id ORDER BY constraint_key)),
+                      WHERE annotation_id = a.id ORDER BY constraint_key)),
                a.model_version, a.prompt_version, a.annotator_id, a.pair_id
         FROM annotation a
         JOIN pair p USING (pair_id)
-        JOIN snapshot s ON s.id=p.snapshot_id
-        JOIN card c ON c.snapshot_id=p.snapshot_id AND c.source_rank=p.source_rank
-        WHERE a.annotator_kind='llm' AND a.validation_status IN ('valid', 'retried_valid')
-          AND (a.model_version=? OR substr(a.model_version, 1, length(?)+1)=?||'@')
+        JOIN snapshot s ON s.id = p.snapshot_id
+        JOIN card c ON c.snapshot_id = p.snapshot_id AND c.source_rank = p.source_rank
+        WHERE a.annotator_kind = 'llm'
+          AND a.validation_status IN ('valid', 'retried_valid')
+          AND (a.model_version = ? OR substr(a.model_version, 1, length(?) + 1) = ? || '@')
         ORDER BY a.model_version, a.prompt_version, a.annotator_id, s.query, p.source_rank
     """, (model, model, model)).fetchall()
     scored = len({row[-1] for row in scores})
@@ -67,40 +72,50 @@ def decimal(value, pattern):
 
 def analytics_section(db, benchmark):
     text = "<h2>Big Data · выдача Яндекса</h2>"
-    for kind, modeled, title in (("snapshot", False, "Исторические и сетевые снимки"),
-                                 ("replay", False, "Тестовые реплеи"),
-                                 ("replay", True, "Тестовый эксперимент с недельными интервалами")):
+    sections = (
+        ("snapshot", False, "Исторические и сетевые снимки"),
+        ("replay", False, "Тестовые реплеи"),
+        ("replay", True, "Тестовый эксперимент с недельными интервалами"),
+    )
+    for provenance, modeled, title in sections:
         rows = db.execute("""
             SELECT s.batch_id, round_date, n_scenarios, n_available, n_ok, n_empty_organic,
                    n_short_top5, n_unavailable, n_download_error, n_parse_error,
                    organic_cards_cnt, ads_cards_cnt, mean_organic, repeated_slots, availability,
                    e.experiment_date, e.offset_days
             FROM serp_batch_summary AS s LEFT JOIN serp_experiment AS e USING (batch_id)
-            WHERE provenance=? AND (e.batch_id IS NOT NULL)=?
+            WHERE provenance = ? AND (e.batch_id IS NOT NULL) = ?
             ORDER BY e.experiment_date, round_date, s.batch_id
-        """, (kind, modeled)).fetchall()
+        """, (provenance, modeled)).fetchall()
         if not rows:
             continue
         text += f"<h3>{title}</h3>"
         date_headers = ("Дата запуска UTC", "Условная дата", "Интервал, дни") if modeled else ("Дата",)
         display_rows = []
         for row in rows:
-            dates = (row[1], row[15], f"+{row[16]}") if modeled else (row[1],)
-            display_rows.append((row[0], *dates, *row[2:12],
-                                 decimal(row[12], ".2f"), row[13], decimal(row[14], ".1%")))
+            (
+                batch_id, round_date, *counts, mean_organic, repeated_slots,
+                availability, experiment_date, offset_days,
+            ) = row
+            dates = (round_date, experiment_date, f"+{offset_days}") if modeled else (round_date,)
+            display_rows.append((
+                batch_id, *dates, *counts, decimal(mean_organic, ".2f"),
+                repeated_slots, decimal(availability, ".1%"),
+            ))
         text += table(("Партия", *date_headers, "Наблюдений", "Доступно", "Статус ok", "Без органики",
                        "Коротких", "Недоступно", "Ошибок загрузки", "Ошибок разбора",
                        "Органика", "Реклама", "Средний топ‑5", "Повторных позиций", "Доступность"),
                       display_rows)
         overlaps = db.execute("""
             SELECT j.batch_a, j.batch_b, j.query, j.common_profiles, j.total_profiles, j.jaccard
-            FROM serp_jaccard AS j LEFT JOIN serp_experiment AS e ON e.batch_id=j.batch_a
-            WHERE provenance=? AND (e.batch_id IS NOT NULL)=? ORDER BY j.batch_a, j.batch_b, j.query
-        """, (kind, modeled)).fetchall()
+            FROM serp_jaccard AS j LEFT JOIN serp_experiment AS e ON e.batch_id = j.batch_a
+            WHERE provenance = ? AND (e.batch_id IS NOT NULL) = ?
+            ORDER BY j.batch_a, j.batch_b, j.query
+        """, (provenance, modeled)).fetchall()
         if overlaps:
-            indices = [row[-1] for row in overlaps if row[-1] is not None]
-            average = sum(indices) / len(indices) if indices else None
-            text += (f"<details><summary>Жаккар · {len(indices)} значений · "
+            jaccard_values = [row[-1] for row in overlaps if row[-1] is not None]
+            average = sum(jaccard_values) / len(jaccard_values) if jaccard_values else None
+            text += (f"<details><summary>Жаккар · {len(jaccard_values)} значений · "
                      f"среднее {decimal(average, '.3f')}</summary>")
             text += table(("Партия A", "Партия B", "Запрос", "Пересечение", "Объединение", "Жаккар"),
                           [(*r[:-1], decimal(r[-1], ".3f")) for r in overlaps])
@@ -123,8 +138,14 @@ def readonly(path):
 
 
 def render(scores, analytics, benchmark, output, model="qwen3:8b"):
-    if output.resolve() == TEMPLATE.resolve():
+    output_path = output.resolve()
+    if output_path == TEMPLATE.resolve():
         raise ValueError("Укажите отдельный выходной HTML для демо")
+    for input_path in (scores, analytics):
+        if output_path == input_path.resolve() or (
+            output_path.exists() and input_path.exists() and output_path.samefile(input_path)
+        ):
+            raise ValueError("--out не должен совпадать с --db или --analytics")
     html = TEMPLATE.read_text(encoding="utf-8")
     html = html.replace("Соответствие услуг запросу ещё не оценивали.",
                         'Оценки карточек и покрытие показаны <a href="#demo">в отчёте ниже</a>.', 1)

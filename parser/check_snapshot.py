@@ -57,22 +57,22 @@ def check_raw(folder, entry):
         check("raw_bytes" not in entry and "raw_sha256" not in entry,
               f"{query}: указаны свойства HTML без файла")
         return
-    raw = Path(entry["raw_file"])
-    # Архив можно переносить, поэтому используем путь внутри переданного среза.
-    path = folder / "raw" / raw.name
-    check(raw.parent.name == "raw" and path.is_file(), f"{query}: нет исходного HTML {raw}")
+    recorded_path = Path(entry["raw_file"])
+    path = folder / "raw" / recorded_path.name
+    check(recorded_path.parent.name == "raw" and path.is_file(),
+          f"{query}: нет исходного HTML {recorded_path}")
     size = path.stat().st_size
     if entry["status"] in ("ok", "empty"):
-        check(size > 0, f"{query}: пустой файл {raw}")
+        check(size > 0, f"{query}: пустой файл {recorded_path}")
     if "raw_bytes" in entry:
         check(type(entry["raw_bytes"]) is int and entry["raw_bytes"] == size,
-              f"{query}: не совпадает размер {raw}")
+              f"{query}: не совпадает размер {recorded_path}")
     if "raw_sha256" in entry:
         digest = hashlib.sha256()
         with path.open("rb") as stream:
             while chunk := stream.read(1024 * 1024):
                 digest.update(chunk)
-        check(digest.hexdigest() == entry["raw_sha256"], f"{query}: не совпадает SHA-256 {raw}")
+        check(digest.hexdigest() == entry["raw_sha256"], f"{query}: не совпадает SHA-256 {recorded_path}")
 
 
 def check_attempt(folder, entry, *, verify_raw=True):
@@ -87,9 +87,8 @@ def check_attempt(folder, entry, *, verify_raw=True):
     if "fetched_at" in entry:
         check_timestamp(entry["fetched_at"], query)
 
-    # В прежних журналах не было идентификатора площадки, режима и даты раунда.
-    kind = folder.parent.parent.name
-    if kind in ("snapshots", "replays"):
+    collection = folder.parent.parent.name
+    if collection in ("snapshots", "replays"):
         platform_id = folder.parent.name
         check(platform_id in PLATFORMS, f"Неизвестная площадка {platform_id}")
         check(entry.get("platform_id", platform_id) == platform_id and
@@ -98,7 +97,7 @@ def check_attempt(folder, entry, *, verify_raw=True):
         check(entry.get("round_date", folder.name) == folder.name,
               f"{query}: дата раунда расходится с каталогом")
         if "mode" in entry:
-            check((entry["mode"] == "replay") == (kind == "replays"),
+            check((entry["mode"] == "replay") == (collection == "replays"),
                   f"{query}: режим расходится с каталогом")
     if "round_date" in entry:
         check(date.fromisoformat(entry["round_date"]).isoformat() == entry["round_date"],
@@ -137,13 +136,11 @@ def check_cards(query, record, unnamed):
             last = rank
     check(ranks.isdisjoint(unnamed), f"{query}: позиция карточки без имени занята")
     ranks.update(unnamed)
-    # После пятой органической карточки в результате остаётся только реклама.
     limit = top[-1]["source_rank"] if len(top) == 5 else max(ranks, default=0)
     check(sum(rank <= limit for rank in ranks) == limit, f"{query}: пропуск позиций до {limit}")
 
 
 def export_for_eval(path, results, attempts):
-    # Без контекста score_cards.py подставляет площадку и категорию старого пилота.
     enriched = {}
     for query, record in results.items():
         entry = attempts[query]
@@ -153,8 +150,8 @@ def export_for_eval(path, results, attempts):
               f"{query}: тестовый источник нельзя передавать на оценку")
         check(entry.get("platform") in PLATFORMS.values() and present(entry.get("category"))
               and "round_date" in entry, f"{query}: для оценки нужны площадка, категория и дата")
-        fields = ("platform", "category", "round_date", "fetched_at")
-        enriched[query] = {**record, **{k: entry[k] for k in fields if k in entry}}
+        context_fields = ("platform", "category", "round_date", "fetched_at")
+        enriched[query] = {**record, **{field: entry[field] for field in context_fields if field in entry}}
     with path.open("x", encoding="utf-8") as output:
         json.dump(enriched, output, ensure_ascii=False, indent=2)
         output.write("\n")
