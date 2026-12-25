@@ -14,7 +14,7 @@ ROOT = HERE.parent
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "storage"))
 
-from parser.check_snapshot import (FIELDS, check, check_attempt, check_cards, unique_keys)
+from parser.check_snapshot import FIELDS, check, check_attempt, check_cards, unique_keys
 from storage.import_snapshot import map_status
 from storage.url_utils import normalize_url
 
@@ -48,7 +48,6 @@ def read_batch(folder, provenance, query_types, result_bytes, log_bytes):
         if not line.strip():
             continue
         entry = json.loads(line, object_pairs_hook=unique_keys)
-        # Исторический архив может храниться отдельно от HTML.
         check_attempt(folder, entry, verify_raw=False)
         mode = entry.get("mode")
         platform = entry.get("platform_id")
@@ -74,9 +73,17 @@ def read_batch(folder, provenance, query_types, result_bytes, log_bytes):
         check_cards(query, record, ())
         organic = record["top5"]
         profiles = sorted({normalize_url(card["profile_url"]) for card in organic})
-        rows.append((query, record["city"], entry["category"], record["source_url"],
-                     query_types.get(query, "unclassified"), map_status(record["status"]),
-                     len(organic), len(record["ads"]), json.dumps(profiles, ensure_ascii=False)))
+        rows.append((
+            query,
+            record["city"],
+            entry["category"],
+            record["source_url"],
+            query_types.get(query, "unclassified"),
+            map_status(record["status"]),
+            len(organic),
+            len(record["ads"]),
+            json.dumps(profiles, ensure_ascii=False),
+        ))
     return rows
 
 
@@ -89,13 +96,13 @@ def experiment_info(folder, provenance, raw):
           f"{folder}: неверный формат experiment.json")
     check(meta["actual_date"] == folder.name, f"{folder}: не совпадает фактическая дата запуска")
     anchor = date.fromisoformat(meta["anchor_date"])
-    condition = date.fromisoformat(meta["experiment_date"])
-    offset = meta["offset_days"]
-    check(meta["anchor_date"] == anchor.isoformat() and meta["experiment_date"] == condition.isoformat(),
+    experiment_date = date.fromisoformat(meta["experiment_date"])
+    offset_days = meta["offset_days"]
+    check(meta["anchor_date"] == anchor.isoformat() and meta["experiment_date"] == experiment_date.isoformat(),
           f"{folder}: даты эксперимента должны иметь формат YYYY-MM-DD")
-    check(type(offset) is int and offset > 0 and offset == (condition - anchor).days,
+    check(type(offset_days) is int and offset_days > 0 and offset_days == (experiment_date - anchor).days,
           f"{folder}: условный интервал расходится с датой")
-    return anchor.isoformat(), condition.isoformat(), offset
+    return anchor.isoformat(), experiment_date.isoformat(), offset_days
 
 
 def update(db, sources, provenance, rebuild=False):
@@ -119,16 +126,18 @@ def update(db, sources, provenance, rebuild=False):
             result_bytes, log_bytes = batch_files(folder)
             manifest = folder / "experiment.json"
             experiment_bytes = manifest.read_bytes() if manifest.exists() else None
-            fingerprint = hashlib.sha256(b"\0".join(
-                (result_bytes, log_bytes, types_version, experiment_bytes or b""))).hexdigest()
-            old = db.execute(select_batch, (batch_id,)).fetchone()
-            if old:
-                check(old[:2] == (provenance, folder.name), f"{batch_id}: изменилось происхождение партии")
-                if old[2] == fingerprint:
+            fingerprint = hashlib.sha256(
+                b"\0".join((result_bytes, log_bytes, types_version, experiment_bytes or b""))
+            ).hexdigest()
+            stored_batch = db.execute(select_batch, (batch_id,)).fetchone()
+            if stored_batch:
+                check(stored_batch[:2] == (provenance, folder.name),
+                      f"{batch_id}: изменилось происхождение партии")
+                if stored_batch[2] == fingerprint:
                     continue
             rows = read_batch(folder, provenance, query_types, result_bytes, log_bytes)
             experiment = experiment_info(folder, provenance, experiment_bytes)
-            if old:
+            if stored_batch:
                 db.execute(delete_batch, (batch_id,))
             db.execute(insert_batch, (batch_id, provenance, folder.name, fingerprint))
             if experiment:

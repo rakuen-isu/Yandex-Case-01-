@@ -8,15 +8,17 @@
 #include <chrono>
 #include <climits>
 #include <ctime>
+#include <exception>
 #include <filesystem>
 #include <fstream>
 #include <iomanip>
 #include <iostream>
-#include <sstream>
 #include <set>
+#include <sstream>
 #include <stdexcept>
 #include <string>
 #include <thread>
+#include <utility>
 #include <vector>
 
 using nlohmann::json;
@@ -26,7 +28,9 @@ namespace fs = std::filesystem;
 void extract_html(const string& html, const string& platform_id, json& result);
 
 struct Platform {
-    string id, title, prefix;
+    string id;
+    string title;
+    string prefix;
 };
 
 const Platform yandex{"yandex", "Яндекс Исполнители", "https://uslugi.yandex.ru/2-saint-petersburg/category"};
@@ -38,21 +42,20 @@ const string category = "Сантехника и подключение быто
 string now_utc() {
     const auto now = std::time(nullptr);
     const auto* utc = std::gmtime(&now);
-    char buf[21];
-    if (!utc || !std::strftime(buf, sizeof buf, "%Y-%m-%dT%H:%M:%SZ", utc))
+    char timestamp[21];
+    if (!utc || !std::strftime(timestamp, sizeof timestamp, "%Y-%m-%dT%H:%M:%SZ", utc))
         throw std::runtime_error("Не удалось определить время UTC");
-    return buf;
+    return timestamp;
 }
 
-// Только при импорте архива разрешается указать фактический день исходного сбора.
 string capture_date(const string& value) {
     std::tm parsed{};
     std::istringstream input(value);
     input >> std::get_time(&parsed, "%Y-%m-%d");
     char canonical[11];
     if (input.fail() || value.size() != 10 || timegm(&parsed) < 0 ||
-        !std::strftime(canonical, sizeof canonical, "%Y-%m-%d", &parsed) ||
-        value != canonical || value > now_utc().substr(0, 10))
+        !std::strftime(canonical, sizeof canonical, "%Y-%m-%d", &parsed) || value != canonical ||
+        value > now_utc().substr(0, 10))
         throw std::runtime_error("Ожидается фактическая дата сбора YYYY-MM-DD по UTC");
     return value;
 }
@@ -61,8 +64,8 @@ string encoded(const string& query) {
     constexpr char digits[] = "0123456789ABCDEF";
     string result;
     for (unsigned char c : query) {
-        if ((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') ||
-            (c >= '0' && c <= '9') || c == '-' || c == '_' || c == '.' || c == '~')
+        if ((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') || c == '-' ||
+            c == '_' || c == '.' || c == '~')
             result += c;
         else {
             result += '%';
@@ -91,28 +94,28 @@ string sha256(const string& data) {
     return hex;
 }
 
-// Один писатель на каталог среза. При аварийном завершении блокировка снимается ОС.
 class SnapshotLock {
-    int fd;
+    int descriptor;
+
 public:
-    explicit SnapshotLock(const fs::path& dir) : fd(open(dir.c_str(), O_RDONLY | O_DIRECTORY)) {
-        if (fd < 0 || flock(fd, LOCK_EX | LOCK_NB) != 0) {
-            if (fd >= 0) close(fd);
+    explicit SnapshotLock(const fs::path& dir) : descriptor(open(dir.c_str(), O_RDONLY | O_DIRECTORY)) {
+        if (descriptor < 0 || flock(descriptor, LOCK_EX | LOCK_NB) != 0) {
+            if (descriptor >= 0) close(descriptor);
             throw std::runtime_error("Не удалось заблокировать каталог " + dir.string());
         }
     }
-    ~SnapshotLock() { close(fd); }
+    ~SnapshotLock() { close(descriptor); }
     SnapshotLock(const SnapshotLock&) = delete;
     SnapshotLock& operator=(const SnapshotLock&) = delete;
 };
 
 void write_atomic(const fs::path& path, const string& data) {
-    const auto tmp = path.string() + ".tmp";
-    std::ofstream out(tmp, std::ios::binary);
-    out.exceptions(std::ios::failbit | std::ios::badbit);
-    out << data;
-    out.close();
-    fs::rename(tmp, path);
+    const auto temporary_path = path.string() + ".tmp";
+    std::ofstream output(temporary_path, std::ios::binary);
+    output.exceptions(std::ios::failbit | std::ios::badbit);
+    output << data;
+    output.close();
+    fs::rename(temporary_path, path);
 }
 
 string read_file(const fs::path& file) {
@@ -126,13 +129,12 @@ string read_file(const fs::path& file) {
 }
 
 json parse_json(const string& data) {
-    // Обычный json::parse молча перезаписывает первый запрос при повторе ключа.
-    std::vector<std::set<string>> keys;
+    std::vector<std::set<string>> object_keys;
     return json::parse(data, [&](int, json::parse_event_t event, json& value) {
-        if (event == json::parse_event_t::object_start) keys.emplace_back();
-        if (event == json::parse_event_t::key && !keys.back().insert(value.get<string>()).second)
+        if (event == json::parse_event_t::object_start) object_keys.emplace_back();
+        if (event == json::parse_event_t::key && !object_keys.back().insert(value.get<string>()).second)
             throw std::runtime_error("Повтор ключа: " + value.get<string>());
-        if (event == json::parse_event_t::object_end) keys.pop_back();
+        if (event == json::parse_event_t::object_end) object_keys.pop_back();
         return true;
     });
 }
@@ -166,8 +168,7 @@ json scenarios_from(const fs::path& path, const Platform& platform, const string
                             url.find_first_of("?#") == string::npos;
         const bool showcase = platform.id == "profi" && url.rfind(platform.prefix, 0) == 0 &&
                               url.find_first_of("?#") == string::npos;
-        if ((!direct && !showcase && url != search_url(platform, name)) ||
-            url.find("/../") != string::npos)
+        if ((!direct && !showcase && url != search_url(platform, name)) || url.find("/../") != string::npos)
             throw std::runtime_error("Проверьте площадку, город и URL запроса: " + name);
     }
     return scenarios;
@@ -175,16 +176,23 @@ json scenarios_from(const fs::path& path, const Platform& platform, const string
 
 json context(const Platform& platform, const string& name, const string& url, const string& mode,
              const string& date) {
-    return {{"query", name}, {"city", "Санкт-Петербург"}, {"platform", platform.title},
-            {"platform_id", platform.id}, {"category", category}, {"source_url", url},
+    return {{"query", name},
+            {"city", "Санкт-Петербург"},
+            {"platform", platform.title},
+            {"platform_id", platform.id},
+            {"category", category},
+            {"source_url", url},
             {"source_kind", platform.id == "profi" ? "showcase" : "search"},
-            {"round_date", date}, {"mode", mode}, {"status", "parse_error"},
-            {"discovery_method", mode == "replay" ? "test_fixture" :
-                mode == "single" ? "local_file" : platform.id == "2gis" ? "city_search_path" :
-                url.find("?text=") != string::npos ? "city_category_text" : "direct_url"}};
+            {"round_date", date},
+            {"mode", mode},
+            {"status", "parse_error"},
+            {"discovery_method", mode == "replay"                     ? "test_fixture"
+                                 : mode == "single"                   ? "local_file"
+                                 : platform.id == "2gis"              ? "city_search_path"
+                                 : url.find("?text=") != string::npos ? "city_category_text"
+                                                                      : "direct_url"}};
 }
 
-// Сетевой этап не занимается извлечением карточек. Сохраняем и ответы с ошибками.
 string download(json& meta, bool follow_redirects = true) {
     meta["user_agent"] = user_agent;
     meta["accept_language"] = "ru";
@@ -192,15 +200,13 @@ string download(json& meta, bool follow_redirects = true) {
     meta["pause_seconds"] = 2;
     meta["status"] = "network_error";
     try {
-        auto response = cpr::Get(cpr::Url{meta.at("source_url").get<string>()},
-                                 cpr::Timeout{30000},
+        auto response = cpr::Get(cpr::Url{meta.at("source_url").get<string>()}, cpr::Timeout{30000},
                                  cpr::Redirect{5L, follow_redirects, false, cpr::PostRedirectFlags::POST_ALL},
                                  cpr::Header{{"Accept-Language", "ru"}, {"User-Agent", user_agent}});
         meta["fetched_at"] = now_utc();
         meta["http_status"] = response.status_code;
         meta["final_url"] = response.url.str();
-        if (response.error.code != cpr::ErrorCode::OK)
-            meta["error"] = response.error.message;
+        if (response.error.code != cpr::ErrorCode::OK) meta["error"] = response.error.message;
         const auto location = response.header.find("location");
         if (response.url.str().find("/showcaptcha") != string::npos ||
             (location != response.header.end() && location->second.find("/showcaptcha") != string::npos))
@@ -217,9 +223,7 @@ string download(json& meta, bool follow_redirects = true) {
     }
 }
 
-bool success(const json& result) {
-    return result.at("status") == "ok" || result.at("status") == "empty";
-}
+bool success(const json& result) { return result.at("status") == "ok" || result.at("status") == "empty"; }
 
 bool blocked(const json& result) {
     return result.at("status") == "captcha" || result.at("status") == "http_429" ||
@@ -247,19 +251,22 @@ void extract(json& result, const string& html) {
     }
     result["parsed_at"] = now_utc();
     result["storage_status"] = success(result) || result.at("status") == "parse_error"
-                               ? result.at("status") : json("download_error");
+                                   ? result.at("status")
+                                   : json("download_error");
 }
 
-// Только поля §7.1. В старых срезах короткие списки дополнялись null.
 json parser_record(const json& result) {
     json top = json::array();
     if (!result.at("top5").is_array() || !result.at("ads").is_array())
         throw std::runtime_error("В результате нужны массивы top5 и ads");
     for (const auto& card : result.at("top5"))
         if (!card.is_null()) top.push_back(card);
-    return {{"city", result.at("city")}, {"source_url", result.at("source_url")},
-            {"parsed_at", result.at("parsed_at")}, {"status", result.at("status")},
-            {"top5", std::move(top)}, {"ads", result.at("ads")}};
+    return {{"city", result.at("city")},
+            {"source_url", result.at("source_url")},
+            {"parsed_at", result.at("parsed_at")},
+            {"status", result.at("status")},
+            {"top5", std::move(top)},
+            {"ads", result.at("ads")}};
 }
 
 void save(const fs::path& dir, json& output, const json& result) {
@@ -267,7 +274,6 @@ void save(const fs::path& dir, json& output, const json& result) {
     entry.erase("ads");
     entry.erase("top5");
     const auto log = dir / "downloads.jsonl";
-    // Атомарная замена не оставляет оборванную строку при остановке процесса.
     string history = fs::exists(log) ? read_file(log) : "";
     if (!history.empty() && history.back() != '\n') history += '\n';
     history += entry.dump(-1, ' ', false, json::error_handler_t::replace) + "\n";
@@ -284,8 +290,9 @@ json history_from(const fs::path& dir, const Platform& platform, const string& m
     for (string line; std::getline(in, line);) {
         auto entry = parse_json(line);
         const string query = entry.at("query");
-        if (entry.at("platform") != platform.title || entry.value("platform_id", platform.id) != platform.id ||
-            entry.value("mode", mode) != mode || entry.at("city") != "Санкт-Петербург" ||
+        if (entry.at("platform") != platform.title ||
+            entry.value("platform_id", platform.id) != platform.id || entry.value("mode", mode) != mode ||
+            entry.at("city") != "Санкт-Петербург" ||
             entry.value("round_date", dir.filename().string()) != dir.filename().string())
             throw std::runtime_error("Несовместимые условия сбора в " + log.string());
         entry["platform_id"] = platform.id;
@@ -310,7 +317,6 @@ string checked_html(const fs::path& dir, const json& entry) {
     return html;
 }
 
-// Журнал фиксируется раньше результата. Восстановление не обращается к сайту.
 bool restore(const fs::path& dir, json& output, json& latest) {
     bool changed = false;
     bool stop = false;
@@ -319,9 +325,9 @@ bool restore(const fs::path& dir, json& output, json& latest) {
         auto entry = parse_json(read_file(pending));
         const string name = entry.at("query");
         const auto raw = fs::path(entry.at("raw_file").get<string>());
-        if (raw.parent_path() != dir / "raw")
-            throw std::runtime_error("Неверный путь в pending.json");
-        if (fs::exists(raw) && (!latest.contains(name) || latest.at(name).value("raw_file", "") != raw.string())) {
+        if (raw.parent_path() != dir / "raw") throw std::runtime_error("Неверный путь в pending.json");
+        if (fs::exists(raw) &&
+            (!latest.contains(name) || latest.at(name).value("raw_file", "") != raw.string())) {
             extract(entry, checked_html(dir, entry));
             save(dir, output, entry);
             latest[name] = entry;
@@ -331,7 +337,8 @@ bool restore(const fs::path& dir, json& output, json& latest) {
     }
     for (auto& [name, entry] : latest.items()) {
         const auto html = checked_html(dir, entry);
-        const bool current = output.contains(name) && output.at(name).at("parsed_at") == entry.at("parsed_at") &&
+        const bool current = output.contains(name) &&
+                             output.at(name).at("parsed_at") == entry.at("parsed_at") &&
                              output.at(name).at("city") == entry.at("city") &&
                              output.at(name).at("status") == entry.at("status") &&
                              output.at(name).at("source_url") == entry.at("source_url");
@@ -352,8 +359,8 @@ bool restore(const fs::path& dir, json& output, json& latest) {
     return stop;
 }
 
-int batch(const Platform& platform, const fs::path& config, const string& mode,
-          const fs::path& source = {}, const string& captured_on = {}, unsigned daily_limit = 0) {
+int batch(const Platform& platform, const fs::path& config, const string& mode, const fs::path& source = {},
+          const string& captured_on = {}, unsigned daily_limit = 0) {
     const auto scenarios = scenarios_from(config, platform, mode);
     const auto date = captured_on.empty() ? now_utc().substr(0, 10) : captured_on;
     const auto dir = fs::path(mode == "replay" ? "replays" : "snapshots") / platform.id / date;
@@ -379,7 +386,6 @@ int batch(const Platform& platform, const fs::path& config, const string& mode,
         }
     }
 
-    // Проверяем весь план до первого запроса, даже если изменился только последний URL.
     for (const auto& [name, url] : scenarios.items()) {
         if ((latest.contains(name) && latest.at(name).at("source_url") != url) ||
             (output.contains(name) && output.at(name).at("source_url") != url))
@@ -388,7 +394,8 @@ int batch(const Platform& platform, const fs::path& config, const string& mode,
     if (fs::exists(pending)) {
         const auto entry = parse_json(read_file(pending));
         const string name = entry.at("query");
-        if (entry.at("mode") != mode || entry.at("platform_id") != platform.id || entry.at("round_date") != date ||
+        if (entry.at("mode") != mode || entry.at("platform_id") != platform.id ||
+            entry.at("round_date") != date ||
             (scenarios.contains(name) && scenarios.at(name) != entry.at("source_url")))
             throw std::runtime_error("Условия сбора не совпадают с незавершённым запросом");
     }
@@ -410,7 +417,8 @@ int batch(const Platform& platform, const fs::path& config, const string& mode,
         return 1;
     }
 
-    bool requested = false, failed = false;
+    bool requested = false;
+    bool failed = false;
     unsigned number = 0;
     for (const auto& [name, url] : scenarios.items()) {
         if (output.contains(name) && success(output.at(name))) {
@@ -419,7 +427,6 @@ int batch(const Platform& platform, const fs::path& config, const string& mode,
         }
         json result = context(platform, name, url.get<string>(), mode, date);
         if (latest.contains(name) && latest.at(name).at("status") == "parse_error") {
-            // После исправления извлечения используем тот же ответ и время загрузки.
             result = latest.at(name);
             extract(result, checked_html(dir, result));
             if (result.at("status") != "parse_error" ||
@@ -440,7 +447,6 @@ int batch(const Platform& platform, const fs::path& config, const string& mode,
                         std::cerr << "День UTC закончился, запустите новую партию\n";
                         return 1;
                     }
-                    // Резервируем попытку до обращения к серверу. Обрыв расходует слот.
                     write_json(quota, ++used);
                 }
                 requested = true;
@@ -485,7 +491,8 @@ int single(const Platform& platform, const fs::path& input) {
     const SnapshotLock lock(dir);
     const bool online = input.empty();
     const string name = online ? "Услуги сантехника" : input.filename().string();
-    auto result = context(platform, name, online ? search_url(platform, name) : "file://" + fs::absolute(input).string(),
+    auto result = context(platform, name,
+                          online ? search_url(platform, name) : "file://" + fs::absolute(input).string(),
                           online ? "online" : "single", date);
     string html;
     if (online) {
@@ -540,14 +547,17 @@ int main(int argc, char** argv) {
                 throw std::runtime_error("--daily-limit: число вне диапазона");
             return batch(*platform, argv[2], "online", {}, {}, static_cast<unsigned>(value));
         }
-        if (argc == 4 && command == "--replay" && *argv[3]) return batch(*platform, argv[2], "replay", argv[3]);
-        if (command == "--import" && (argc == 4 || (argc == 6 && string(argv[4]) == "--captured-on")) && *argv[3])
+        if (argc == 4 && command == "--replay" && *argv[3])
+            return batch(*platform, argv[2], "replay", argv[3]);
+        if (command == "--import" && (argc == 4 || (argc == 6 && string(argv[4]) == "--captured-on")) &&
+            *argv[3])
             return batch(*platform, argv[2], "import", argv[3], argc == 6 ? capture_date(argv[5]) : "");
         if (argc == 1 || (argc == 2 && !command.empty() && command.rfind("--", 0) != 0))
             return single(*platform, command);
-        throw std::runtime_error("Запуск: parser [--profi | --2gis] "
-                                 "[page.html | --batch config.json [--daily-limit N] | "
-                                 "--import config.json каталог [--captured-on YYYY-MM-DD] | --replay config.json page.html]");
+        throw std::runtime_error(
+            "Запуск: parser [--profi | --2gis] "
+            "[page.html | --batch config.json [--daily-limit N] | "
+            "--import config.json каталог [--captured-on YYYY-MM-DD] | --replay config.json page.html]");
     } catch (const std::exception& e) {
         std::cerr << e.what() << '\n';
         return 1;

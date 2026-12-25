@@ -62,13 +62,13 @@ def make_experiments(binary, work, anchor):
          ("2", "7", "9", "10", "11")),
     )
     phases = []
-    for offset, exceptions, full in experiment_specs:
+    for offset, profiles_by_remainder, default_profiles in experiment_specs:
         label = f"experiment-d{offset:02}"
         cwd = work / label
         cwd.mkdir()
         groups = {}
-        for i, (query, url) in enumerate(scenarios.items()):
-            profiles = exceptions.get(i % 10, full)
+        for scenario_index, (query, url) in enumerate(scenarios.items()):
+            profiles = profiles_by_remainder.get(scenario_index % 10, default_profiles)
             groups.setdefault(profiles, {})[query] = url
         measurements = []
         for index, (profiles, queries) in enumerate(groups.items()):
@@ -123,11 +123,11 @@ def benchmark(binary, historical, replay_root):
 
         real_rows = sum(map(count, historical))
         real_dates = [path.name for path in historical]
-        emit = []
+        measurements = []
 
         def record(name, provenance, observations, command_line):
-            emit.append({"name": name, "provenance": provenance, "observations": observations,
-                         **measure(command_line)})
+            measurements.append({"name": name, "provenance": provenance, "observations": observations,
+                                 **measure(command_line)})
 
         record("one_date", "snapshot", count(historical[0]),
                command("one.sqlite") + [historical[0]])
@@ -140,16 +140,16 @@ def benchmark(binary, historical, replay_root):
                command("one.sqlite") + ["--rebuild", *historical])
         first_date = historical[0]
         if (first_date / "raw").is_dir():
-            emit.append({"name": "reparse_one_date", "provenance": "snapshot",
-                         "observations": count(first_date),
-                         **reparse_archive_day(binary, first_date, Path(work))})
+            measurements.append({"name": "reparse_one_date", "provenance": "snapshot",
+                                 "observations": count(first_date),
+                                 **reparse_archive_day(binary, first_date, Path(work))})
 
         replay_root.mkdir(parents=True, exist_ok=True)
         run_root = Path(tempfile.mkdtemp(prefix="run-", dir=replay_root))
         replays = make_replays(binary, run_root)
         for spec, n, run in replays:
-            emit.append({"name": "parse_" + spec.split("=", 1)[0], "provenance": "replay",
-                         "observations": n, **run})
+            measurements.append({"name": "parse_" + spec.split("=", 1)[0], "provenance": "replay",
+                                 "observations": n, **run})
         first, second, third = [spec for spec, _, _ in replays]
         first_count, second_count, third_count = [n for _, n, _ in replays]
         total = first_count + second_count + third_count
@@ -160,8 +160,8 @@ def benchmark(binary, historical, replay_root):
         record("full_rebuild", "replay", total, replay + ["--rebuild", first, second, third])
         experiments = make_experiments(binary, run_root, date.fromisoformat(real_dates[-1]))
         for spec, n, run, _ in experiments:
-            emit.append({"name": "parse_" + spec.split("=", 1)[0], "provenance": "experiment",
-                         "observations": n, **run})
+            measurements.append({"name": "parse_" + spec.split("=", 1)[0], "provenance": "experiment",
+                                 "observations": n, **run})
         (initial, n_initial, _, _), (followup, n_followup, _, _) = experiments
         experiment = command("experiment.sqlite") + ["--replay"]
         record("one_batch", "experiment", n_initial, experiment + [initial])
@@ -173,7 +173,7 @@ def benchmark(binary, historical, replay_root):
             "snapshot_dates": real_dates,
             "experiment_batches": [dict(batch_id=spec.split("=", 1)[0], observations=n, **metadata)
                                    for spec, n, _, metadata in experiments],
-            "measurements": emit}, [phase[0] for phase in (*replays, *experiments)]
+            "measurements": measurements}, [phase[0] for phase in (*replays, *experiments)]
 
 
 def main():
